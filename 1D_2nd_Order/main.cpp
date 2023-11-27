@@ -39,6 +39,8 @@ int main(){
 	// choice of iterative method 
 	//std::string iterative_method = "jacobi"; 
 	std::string iterative_method = "gauss-seidel"; 
+        // std::string scheme_order = "second"; 
+        std::string scheme_order = "fourth"; 
 
 
 	float dx; 
@@ -47,6 +49,15 @@ int main(){
 	float A_mat[grid_size][grid_size], B_mat[grid_size]; 
 	
 	dx = 1.0/grid_size; 
+
+	t_old[0] = t0;
+        t_old[grid_size-1] = t1;
+
+        // initialize the t_old
+
+        for (int i(1); i < grid_size-1; i++){
+        t_old[i] = 0;
+        }
 
 
 	std::fill_n(t, grid_size, 1); 
@@ -58,6 +69,12 @@ int main(){
 		}}
 	
 	//create the matrix A and B
+
+
+	if (scheme_order == "second"){
+
+
+	std::cout << "Using a second-order scheme. \n"; 
 
 	A_mat[0][0] = 1.0; 
 	A_mat[grid_size-1][grid_size-1] = 1.0; 
@@ -77,16 +94,52 @@ int main(){
 
 	B_mat[0] = t0;
 	B_mat[grid_size-1] = t1; 
-
-	t_old[0] = t0; 
-	t_old[grid_size-1] = t1; 
-
-	// initialize the t_old 
-	
-	for (int i(1); i < grid_size-1; i++){
-	t_old[i] = 0; 
 	}
 
+	else if (scheme_order == "fourth")
+	{
+	
+	// A matrix 
+
+	std::cout << "Using a fourth-order scheme. \n";
+
+        A_mat[0][0] = 1.0;
+        A_mat[grid_size-1][grid_size-1] = 1.0;
+
+	for (int i(1); i<grid_size-1; i++){
+        if (i==1){
+                A_mat[i][i-1] = 16.0;
+                A_mat[i][i] = -30.0;
+                A_mat[i][i+1] = 16.0;
+                A_mat[i][i+2] = -1;
+        }
+        else if (i == grid_size-2){
+                A_mat[i][i-2] = -1.0;
+                A_mat[i][i-1] = 16.0;
+                A_mat[i][i] = -30.0;
+                A_mat[i][i+1] = 16;
+        }
+        else{
+                A_mat[i][i-2] = -1;
+                A_mat[i][i-1] = 16.0;
+                A_mat[i][i] = -30.0;
+                A_mat[i][i+1] = 16.0;
+                A_mat[i][i+2] = -1;
+        }}
+
+	// B matrix 
+
+	// filling matrix B
+        //TODO: add a separate q(x) that
+        //could be added from the input file.
+        for (int i(0); i< grid_size; i++){
+                B_mat[i] = -0.1*dx*dx*12/k;
+        }
+
+        B_mat[0] = t0;
+        B_mat[grid_size-1] = t1;	
+
+	}	
 
 	int while_counter = 0; 
 	float row_accum = 0; 
