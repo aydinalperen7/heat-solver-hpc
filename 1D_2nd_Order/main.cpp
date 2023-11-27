@@ -36,7 +36,10 @@ int main(){
 	float k = 1.0; 
 	//init temp profile 
 	float t0(1.0), t1(1.0);
-       
+	// choice of iterative method 
+	//std::string iterative_method = "jacobi"; 
+	std::string iterative_method = "gauss-seidel"; 
+
 
 	float dx; 
 	float t[grid_size]; 
@@ -89,6 +92,10 @@ int main(){
 	float row_accum = 0; 
 	float t_av(0.0), eps(1e-4); 
 
+
+	if (iterative_method == "jacobi"){
+		std:: cout << "Using the jacobi iterative method for solving the heat equation. \n";
+
 	while (fabs(t_av - arithmetic_mean(t_old, grid_size)) > eps)
 	{
 
@@ -114,15 +121,54 @@ int main(){
 	for (int k(0); k < grid_size; k++){
 		t_old[k] = t_new[k]; 
 	}
+	
 
 	while_counter++; 
 	}
+	}
+
+	else if (iterative_method == "gauss-seidel"){
+	
+		std:: cout << "Using the gauss-seidel iterative method for solving the heat equation. \n"; 
+
+	while (fabs(t_av - arithmetic_mean(t_old, grid_size)) > eps)
+        {
+
+        t_av = arithmetic_mean(t_old, grid_size);
+
+        // Gauss-Seidel Iterative Method
+	// only the t_old is updated by using the latest values 
+        for (int i(0); i<grid_size; i++){
+
+                //get the new row accum
+                row_accum = 0;
+                for (int j(0); j < grid_size; j++){
+                        if (i != j){
+                        row_accum += A_mat[i][j]*t_old[j];
+                        }
+                }
+
+                t_old[i] = 1.0/A_mat[i][i]*(B_mat[i] - row_accum);
+        }
+        while_counter++;
+        }
+	}
+	else{
+		std::cout << iterative_method << " is undefined; use 'jacobi' or 'gauss-seidel'. \n"; 
+	}
+
+
 
 
 	std::cout << "Final T: \n"; 
         print_arr_1d(t_old, grid_size);
 	std::cout << "\n"; 	
 	std::cout << "It took " << while_counter << " iterations to converge :) \n"; 
+
+ 
+	// delete t_old, t_new, A_mat, B_mat, row_accum, t_av, eps, while_counter, t0, t1, t, dx, grid_size, k; 
+
+	// delete[] t_old; 
 
         return 0;
 }
