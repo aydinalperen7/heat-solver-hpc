@@ -5,7 +5,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-int print_arr_1d(float arr[], int len){
+int print_arr_1d(double arr[], int len){
         for (int i(0); i < len; i++){
                 std::cout << arr[i] << " ";
         }
@@ -13,7 +13,7 @@ int print_arr_1d(float arr[], int len){
         return 0;
 }
 
-int print_arr_2d(float arr[][16], int len1, int len2){
+int print_arr_2d(double arr[][16], int len1, int len2){
 	for (int i(0); i < len1; i++){
 		for (int j(0); j < len2; j++){
                 std::cout << arr[i][j] << " ";
@@ -23,8 +23,8 @@ int print_arr_2d(float arr[][16], int len1, int len2){
         return 0;
 }
 
-float arithmetic_mean(float data[], int size) {
-   float sum = 0;
+double arithmetic_mean(double data[], int size) {
+   double sum = 0;
    for(int i = 0; i<size; i++) {
       sum += data[i];
    }
@@ -41,15 +41,15 @@ int main(int argc, char *argv[]){
 	//number of points in the grid 
 	// int grid_size = 100; 
 	// thermal conductivity 
-	float k;
-        k = std::stof(argv[4]);
+	double k;
+        k = std::stod(argv[4]);
 	std::cout << "k: " << k << "\n"; 
 
 	//init temp profile 
-	float t0, t1;
+	double t0, t1;
 
-	t0 = std::stof(argv[2]); 
-	t1 = std::stof(argv[3]);
+	t0 = std::stod(argv[2]); 
+	t1 = std::stod(argv[3]);
 
 	std::cout << "t0: " << t0 << "\n";
 	std::cout << "t1: " << t1 << "\n";
@@ -68,22 +68,22 @@ int main(int argc, char *argv[]){
 
 
 	//eps-tolerance for convergence 
-	float eps;
-	eps = std::stof(argv[8]); 
+	double eps;
+	eps = std::stod(argv[8]); 
 	std::cout << "tolerance: " << eps << "\n";
 
-	float q_in; 
-	q_in = std::stof(argv[9]); 
+	double q_in; 
+	q_in = std::stod(argv[9]); 
 	std::cout << "q_in: " << q_in << "\n";
 
 	int while_counter = 0;
-        float row_accum = 0;
-        float t_av(0.0);
+        double row_accum = 0;
+        double t_av(0.0);
 
-	float dx; 
-	float t[grid_size]; 
-	float t_old[grid_size], t_new[grid_size]; 
-	float A_mat[grid_size][grid_size], B_mat[grid_size]; 
+	double dx; 
+	double t[grid_size]; 
+	double t_old[grid_size], t_new[grid_size]; 
+	double A_mat[grid_size][grid_size], B_mat[grid_size]; 
 	
 	dx = 1.0/(grid_size-1); 
 
@@ -124,7 +124,7 @@ int main(int argc, char *argv[]){
 
 	// filling matrix B 
 	for (int i(0); i< grid_size; i++){
-		B_mat[i] = -q_in*dx*dx/(k); 
+		B_mat[i] = -q_in*dx*dx/k; 
 	}
 
 	B_mat[0] = t0;
