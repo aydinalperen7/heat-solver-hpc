@@ -154,7 +154,7 @@ int main(int argc, char *argv[]){
     std::cout << "K: " << k << "\n"; 
 
     double dx; 
-    dx = 1.0/nx; 
+    dx = 1.0/(nx-1); 
 
     std::string iterative_method;
     std::string scheme_order; 
@@ -178,7 +178,10 @@ int main(int argc, char *argv[]){
 
      std::vector<std::vector<double>> A_mat;
      std::vector<double> B_mat;
-    //creating the A, B matrices of appropriate order 
+    
+
+
+     //creating the A, B matrices of appropriate order 
  
     if (scheme_order == "SECOND"){
 	    std::cout << "Creating the 2nd order A and B matrices. \n"; 
@@ -187,9 +190,9 @@ int main(int argc, char *argv[]){
     }
     else if (scheme_order == "FOURTH"){
 	    std:: cout << "Creating the 4th order A and B matrices. \n"; 
-	    AB_4th_order = matrices_A_B_4th_order(nx, 1, tb, q_in);
-	  A_mat = AB_4th_order.first; 
-	B_mat = AB_4th_order.second;   
+	    auto results = matrices_A_B_4th_order(nx, 1, tb, q_in);
+	    A_mat = results.first; 
+	    B_mat = results.second;   
     }
 
     //Using the appropriate iterative scheme for solving Ax=b.
