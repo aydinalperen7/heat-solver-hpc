@@ -16,5 +16,6 @@ gcc -o main1d solver_1d_main.cpp -lstdc++
 elif [ $dim -eq 2 ]
 then 
 echo "Working on 2D case."
-echo "TBD."
+gcc -o main2d solver_2d_main.cpp -lstdc++
+./main2d ${inp_str}
 fi 
