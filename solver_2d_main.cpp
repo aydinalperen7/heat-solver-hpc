@@ -53,8 +53,8 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
     return {A, B};
 }
 
-
-std::pair<int, int> G2L_2D(int idxx, int nx, int ny) {
+typedef std::pair<int, int> IntPair;
+IntPair G2L_2D(int idxx, int nx, int ny) {
     int j = idxx / nx;
     int i = idxx - j * nx;
     return std::make_pair(i, j);
