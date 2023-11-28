@@ -2,9 +2,13 @@
 #include <vector>
 #include <cstdlib>  // for std::atoi, std::strtod
 
-std::pair<std::vector<std::vector<double>>, std::vector<double>> create_matrix(int n, double grid_size, double T_b, const std::vector<double>& q) {
+std::pair<std::vector<std::vector<double>>, std::vector<double>> create_matrix(int n, double grid_size, double T_b, double q_value) {
     std::vector<std::vector<double>> A(n * n, std::vector<double>(n * n, 0.0));
     std::vector<double> B(n * n, 0.0);
+    double dx = grid_size / n;
+
+    // Calculate the q matrix as a constant matrix with the size of n*n and with q_value as their values
+    std::vector<std::vector<double>> q(n, std::vector<double>(n, q_value));
 
     for (int x = 0; x < n * n; ++x) {
         int i = x / n;
@@ -16,8 +20,8 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> create_matrix(i
             B[x] = T_b;
         } else {
             // Put the inside nodes
-            double a = (grid_size * grid_size) / (30 * (grid_size * grid_size + grid_size * grid_size));
-            double b = (grid_size * grid_size) / (30 * (grid_size * grid_size + grid_size * grid_size));
+            double a = (dx * dx) / (30 * (dx * dx + dx * dx));
+            double b = (dx * dx) / (30 * (dx * dx + dx * dx));
             A[x][x] = -1;
 
             if ((i + 2) * n + j <= n - 1)
@@ -38,7 +42,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> create_matrix(i
             if (i * n + j - 2 >= 0)
                 A[x][i * n + j - 2] = -b;
 
-            B[x] = (12 * grid_size * grid_size * grid_size * grid_size * q[i * n + j]) / (30 * (grid_size * grid_size + grid_size * grid_size));
+            B[x] = (12 * dx * dx * dx * dx * q[i][j]) / (30 * (dx * dx + dx * dx));
         }
     }
 
@@ -48,7 +52,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> create_matrix(i
 int main(int argc, char* argv[]) {
     // Check if the correct number of arguments is provided
     if (argc != 5) {
-        std::cerr << "Usage: " << argv[0] << " <n> <grid_size> <T_b> <q_values>" << std::endl;
+        std::cerr << "Usage: " << argv[0] << " <n> <grid_size> <T_b> <q_value>" << std::endl;
         return 1;  // Return an error code
     }
 
@@ -56,15 +60,10 @@ int main(int argc, char* argv[]) {
     int n = std::atoi(argv[1]);
     double grid_size = std::strtod(argv[2], nullptr);
     double T_b = std::strtod(argv[3], nullptr);
-
-    // Parse q values
-    std::vector<double> q_values;
-    for (int i = 0; i < n * n; ++i) {
-        q_values.push_back(std::strtod(argv[4 + i], nullptr));
-    }
+    double q_value = std::strtod(argv[4], nullptr);
 
     // Call the function to create matrices A and B
-    auto result = create_matrix(n, grid_size, T_b, q_values);
+    auto result = create_matrix(n, grid_size, T_b, q_value);
 
     // Print matrices A and B (for debugging purposes)
     std::cout << "Matrix A:" << std::endl;
