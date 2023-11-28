@@ -85,7 +85,7 @@ int main(int argc, char *argv[]){
 	float t_old[grid_size], t_new[grid_size]; 
 	float A_mat[grid_size][grid_size], B_mat[grid_size]; 
 	
-	dx = 1.0/grid_size; 
+	dx = 1.0/(grid_size-1); 
 
 	t_old[0] = t0;
         t_old[grid_size-1] = t1;
