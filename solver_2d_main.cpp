@@ -68,7 +68,9 @@ std::vector<std::vector<double>> shape_back_2d(const std::vector<double>& u, int
     std::vector<std::vector<double>> result(nx, std::vector<double>(ny, 0.0));
 
     for (int idx = 0; idx < nx * ny; ++idx) {
-        auto [i, j] = G2L_2D(idx, nx, ny);
+	IntPair indices = G2L_2D(idx, nx, ny);
+        int i = indices.first;
+        int j = indices.second;
         result[i][j] = u[idx];
     }
 
@@ -79,7 +81,9 @@ std::vector<std::vector<double>> Laplacian2d(int nx, int ny) {
     std::vector<std::vector<double>> A(nx * ny, std::vector<double>(nx * ny, 0.0));
 
     for (int idx = 0; idx < nx * ny; ++idx) {
-        auto [i, j] = G2L_2D(idx, nx, ny);
+	IntPair indices = G2L_2D(idx, nx, ny);
+        int i = indices.first;
+        int j = indices.second;
         int loc0 = L2G_2D(i, j, nx, ny);
         int loc1 = L2G_2D(i + 1, j, nx, ny);
         int loc2 = L2G_2D(i - 1, j, nx, ny);
@@ -104,7 +108,9 @@ std::vector<double> build_rhs_2d(int nx, int ny, double k, double T_b, double h,
     std::vector<double> b(nx * ny, 0.0);
 
     for (int idx = 0; idx < nx * ny; ++idx) {
-        auto [i, j] = G2L_2D(idx, nx, ny);
+	IntPair indices = G2L_2D(idx, nx, ny);
+        int i = indices.first;
+        int j = indices.second;
         if (i != 0 && i != nx - 1 && j != 0 && j != ny - 1) {
             b[idx] = (-q / k) * h * h;
         } else {
