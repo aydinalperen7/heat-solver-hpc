@@ -1,0 +1,20 @@
+#!/bin/bash
+input="input.txt"
+inp_str=""
+while IFS== read -r f1 f2
+do
+inp_str+=" ${f2}"
+done < "$input"
+# echo "${inp_str}"
+dim_=$(sed '5q;d' $input )
+dim=${dim_: -1}
+if [ $dim -eq "1" ]
+then
+echo "Working on 1D case."
+gcc -o main1d solver_1d_main.cpp -lstdc++
+./main1d ${inp_str}
+elif [ $dim -eq 2 ]
+then 
+echo "Working on 2D case."
+echo "TBD."
+fi 
