@@ -6,6 +6,54 @@
 #include<bits/stdc++.h>
 using namespace std;
 
+std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4th_order(int n, double grid_size, double T_b, double q_value) {
+    std::vector<std::vector<double>> A(n * n, std::vector<double>(n * n, 0.0));
+    std::vector<double> B(n * n, 0.0);
+    double dx = grid_size / n;
+
+    // Calculate the q matrix as a constant matrix with the size of n*n and with q_value as their values
+    std::vector<std::vector<double>> q(n, std::vector<double>(n, q_value));
+
+    for (int x = 0; x < n * n; ++x) {
+        int i = x / n;
+        int j = x % n;
+
+        // Put boundary conditions first
+        if (i == 0 || i == n - 1 || j == 0 || j == n - 1) {
+            A[x][x] = 1;
+            B[x] = T_b;
+        } else {
+            // Put the inside nodes
+            double a = (dx * dx) / (30 * (dx * dx + dx * dx));
+            double b = (dx * dx) / (30 * (dx * dx + dx * dx));
+            A[x][x] = -1;
+
+            if ((i + 2) * n + j <= n - 1)
+                A[x][(i + 2) * n + j] = -a;
+
+            A[x][(i + 1) * n + j] = 16 * a;
+            A[x][(i - 1) * n + j] = 16 * a;
+
+            if ((i - 2) * n + j >= 0)
+                A[x][(i - 2) * n + j] = -a;
+
+            if (i * n + j + 2 <= n - 1)
+                A[x][i * n + j + 2] = -b;
+
+            A[x][i * n + j + 1] = 16 * b;
+            A[x][i * n + j - 1] = 16 * b;
+
+            if (i * n + j - 2 >= 0)
+                A[x][i * n + j - 2] = -b;
+
+            B[x] = (12 * dx * dx * dx * dx * q[i][j]) / (30 * (dx * dx + dx * dx));
+        }
+    }
+
+    return {A, B};
+}
+
+
 std::pair<int, int> G2L_2D(int idxx, int nx, int ny) {
     int j = idxx / nx;
     int i = idxx - j * nx;
@@ -139,7 +187,9 @@ int main(int argc, char *argv[]){
     }
     else if (scheme_order == "FOURTH"){
 	    std:: cout << "Creating the 4th order A and B matrices. \n"; 
-	    std:: cout << "TBD."; 
+	    AB_4th_order = matrices_A_B_4th_order(nx, 1, tb, q_in);
+	  A_mat = AB_4th_order.first; 
+	B_mat = AB_4th_order.second;   
     }
 
     //Using the appropriate iterative scheme for solving Ax=b.
