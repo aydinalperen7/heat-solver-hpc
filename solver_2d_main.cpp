@@ -114,7 +114,7 @@ std::vector<double> build_rhs_2d(int nx, int ny, double k, double T_b, double h,
         if (i != 0 && i != nx - 1 && j != 0 && j != ny - 1) {
             b[idx] = (-q / k) * h * h;
         } else {
-            b[idx] = T_b* h * h;
+            b[idx] = T_b;
         }
     }
 
