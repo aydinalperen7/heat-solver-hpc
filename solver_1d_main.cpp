@@ -171,7 +171,9 @@ int main(int argc, char *argv[]){
 
         B_mat[0] = t0;
         B_mat[grid_size-1] = t1;	
-
+        // Accomodate ghost nodes
+	B_mat[1] += t0;
+	B_mat[grid_size-2] += t1;
 	}	
 
 	if (iterative_method == "JACOBI"){
