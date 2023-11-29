@@ -34,6 +34,10 @@ double arithmetic_mean(double data[], int size) {
 int main(int argc, char *argv[]){
 	
 
+	clock_t start_time, break_1_time, break_2_time, break_3_time, end_time; 
+
+        start_time = clock(); 
+
 	int grid_size = stoi(argv[1]); 
 	std::cout << "grid size: " << grid_size << "\n"; 
 
@@ -58,7 +62,7 @@ int main(int argc, char *argv[]){
 	
 	std::string iterative_method;
 	iterative_method = argv[7];
-       std::cout << "iterative method: " << iterative_method << "\n";	
+        std::cout << "iterative method: " << iterative_method << "\n";	
 
         
 	// std::string scheme_order = "second"; 
@@ -108,6 +112,8 @@ int main(int argc, char *argv[]){
 	//create the matrix A and B
 
 
+	break_1_time = clock(); 
+
 	if (scheme_order == "SECOND"){
 
 
@@ -122,6 +128,9 @@ int main(int argc, char *argv[]){
 	A_mat[i][i+1] = 1.0; 
 	}	
 
+
+	break_2_time = clock(); 
+
 	// filling matrix B 
 	for (int i(0); i< grid_size; i++){
 		B_mat[i] = -q_in*dx*dx/k; 
@@ -129,8 +138,9 @@ int main(int argc, char *argv[]){
 
 	B_mat[0] = t0;
 	B_mat[grid_size-1] = t1; 
-	}
 
+	break_3_time = clock(); 
+	}
 	else if (scheme_order == "FOURTH")
 	{
 	
@@ -162,6 +172,7 @@ int main(int argc, char *argv[]){
                 A_mat[i][i+2] = -1;
         }}
 
+	break_2_time = clock(); 
 	// B matrix 
 
 	// filling matrix B
@@ -175,6 +186,8 @@ int main(int argc, char *argv[]){
 	B_mat[1] += t0;
 	B_mat[grid_size-2] += t1;
 	}	
+
+	break_3_time = clock(); 
 
 	if (iterative_method == "JACOBI"){
 		std:: cout << "Using the jacobi iterative method for solving the heat equation. \n";
@@ -249,6 +262,20 @@ int main(int argc, char *argv[]){
 	std::cout << "It took " << while_counter << " iterations to converge :) \n"; 
 
  
+	end_time = clock();
+
+        double time_taken = double(end_time - start_time)/double(CLOCKS_PER_SEC);
+
+        double time_taken_A = double(break_2_time-break_1_time)/double(CLOCKS_PER_SEC); 
+	double time_taken_B = double(break_3_time-break_2_time)/double(CLOCKS_PER_SEC);
+        double time_taken_iterative_scheme = double(end_time - break_3_time)/double(CLOCKS_PER_SEC); 
+
+
+	cout << "Time taken by program is : " << fixed << time_taken << setprecision(5) << " secs. \n"; 
+	cout << "Time taken to create A : " << fixed << time_taken_A << setprecision(5) << "secs. \n";
+	cout << "Time taken to create B : " << fixed << time_taken_B << setprecision(5) << "secs. \n";
+	cout << "Time taken for the iterative scheme to converge : " << fixed << time_taken_iterative_scheme << setprecision(5) << "secs. \n";
+
 	// delete t_old, t_new, A_mat, B_mat, row_accum, t_av, eps, while_counter, t0, t1, t, dx, grid_size, k; 
 
 	// delete[] t_old; 
