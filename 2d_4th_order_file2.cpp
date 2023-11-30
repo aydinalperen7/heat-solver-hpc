@@ -132,6 +132,8 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> create_matrix(i
             A[loc2][loc6] = 16;
             A[loc2][loc7] = 16;
             A[loc2][loc8] = -1;
+
+
 	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + T_b;
 	    }
 	    else if (j == n-2){
