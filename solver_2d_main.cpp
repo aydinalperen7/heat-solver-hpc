@@ -12,8 +12,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
     double dx = grid_size / n;
 
     // Calculate the q matrix as a constant matrix with the size of n*n and with q_value as their values
-    std::vector<std::vector<double>> q(n, q_values);
-
+std::vector<std::vector<double>> q(n, std::vector<double>(n, 12));
 
     for (int x = 0; x < n * n; ++x) {
         int j = x / n;
@@ -50,7 +49,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             A[loc2][loc8] = -1;
 
 
-            B[loc2] = (-q[i][j] * dx * dx ) / 1; // replace this one with k ;
+            B[loc2] = (-q[i][j] * dx * dx) / 1; // replace this one with k ;
         }
 
 	else if (i == 1 || i == n - 2 || j == 1 || j == n - 2) {
@@ -65,7 +64,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             A[loc2][loc6] = 16;
             A[loc2][loc7] = 16;
             A[loc2][loc8] = -1;
-	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + 2*T_b; // replace this one with k ;   
+	    B[loc2] = ((-q[i][j] * dx * dx) / 1) + 2*T_b; // replace this one with k ;   
 	    }
 	    else if (i == 1 && j == n-2){
 	    //A[loc2][loc0] = -1;
@@ -76,7 +75,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             A[loc2][loc5] = -1;
             A[loc2][loc6] = 16;
             A[loc2][loc7] = 16;
-	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + 2*T_b; // replace this one with k ;
+	    B[loc2] = ((-q[i][j] * dx * dx) / 1) + 2*T_b; // replace this one with k ;
             //A[loc2][loc8] = -1;
 	    }
 	    else if (i == n-2 && j == n-2){
@@ -89,11 +88,11 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             A[loc2][loc6] = 16;
 	    
             A[loc2][loc7] = 16;
-	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + 2*T_b; // replace this one with k ;
+	    B[loc2] = ((-q[i][j] * dx * dx) / 1) + 2*T_b; // replace this one with k ;
             //A[loc2][loc8] = -1;
 	    }
 	    else if (i == n-2 && j == 1){
-	    //A[loc2][loc0] = -1222;
+	    A[loc2][loc0] = -1;
             A[loc2][loc1] = 16;
             A[loc2][loc2] = -60;
             A[loc2][loc3] = 16;
@@ -102,7 +101,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             A[loc2][loc6] = 16;
             A[loc2][loc7] = 16;
             A[loc2][loc8] = -1;
-	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + 2*T_b; // replace this one with k ;
+	    B[loc2] = ((-q[i][j] * dx * dx) / 1) + 2*T_b; // replace this one with k ;
 	    }
 	    else if (i ==1) {           
             A[loc2][loc1] = 16;
@@ -113,9 +112,9 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             A[loc2][loc6] = 16;
             A[loc2][loc7] = 16;
             A[loc2][loc8] = -1;
-            B[loc2] = ((-q[i][j] * dx * dx ) / 1) + T_b; // replace this one with k ;
+            B[loc2] = ((-q[i][j] * dx * dx) / 1) + T_b; // replace this one with k ;
 	    }
-	    else if (i != n-2){
+	    else if (i== n-2){
 	    A[loc2][loc0] = -1;
             A[loc2][loc1] = 16;
             A[loc2][loc2] = -60;
@@ -125,7 +124,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             A[loc2][loc6] = 16;
             A[loc2][loc7] = 16;
             A[loc2][loc8] = -1;
-	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + T_b;
+	    B[loc2] = ((-q[i][j] * dx * dx) / 1) + T_b;
 	    }
 	    else if (j == 1){
 	    A[loc2][loc0] = -1;
@@ -139,7 +138,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             A[loc2][loc8] = -1;
 
 
-	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + T_b;
+	    B[loc2] = ((-q[i][j] * dx * dx) / 1) + T_b;
 	    }
 	    else if (j == n-2){
 	    A[loc2][loc0] = -1;
@@ -151,7 +150,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             A[loc2][loc6] = 16;
             A[loc2][loc7] = 16;
             //A[loc2][loc8] = -1;
-	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + T_b;
+	    B[loc2] = ((-q[i][j] * dx * dx) / 1) + T_b;
 	    }
 
 	
@@ -330,7 +329,7 @@ int main(int argc, char *argv[]){
 
     //for (int i(0); i < nx*ny; i++){
     //for (int j(0); j<nx*ny; j++){
-    //	    std::cout << A_mat[i][j] << " "; 
+    	    //std::cout << A_mat[i][j] << " "; 
      //}
     //std::cout << "\n"; 
      //}
