@@ -14,44 +14,153 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
     // Calculate the q matrix as a constant matrix with the size of n*n and with q_value as their values
     std::vector<std::vector<double>> q(n, std::vector<double>(n, q_value));
 
+
     for (int x = 0; x < n * n; ++x) {
-        int i = x / n;
-        int j = x % n;
-
-        // Put boundary conditions first
-        if (i == 0 || i == n - 1 || j == 0 || j == n - 1) {
-            A[x][x] = 1;
-            B[x] = T_b;
-        } else {
+        int j = x / n;
+        int i = x - j*n;
+        int loc0 = (j) * n + (i-2);
+        int loc1 = (j) * n + (i-1);
+	int loc2 = (j) * n + (i);
+        int loc3 = (j) * n + (i+1);
+        int loc4 = (j) * n + (i+2);
+        int loc5 = (j-2) * n + (i);
+	int loc6 = (j-1) * n + (i);
+        int loc7 = (j+1) * n + (i);
+        int loc8 = (j+2) * n + (i);
+	    
+	// Put boundary conditions first
+	if (i == 0 || i == n - 1 || j == 0 || j == n - 1) {
+     
+	    //std::cout << "j: " << j << "\n"; 
+	    //std::cout << "i: " << i << "\n";
+	    A[loc2][loc2] = 1;
+            B[loc2] = T_b;
+	  
+        } else if (i != 1 && i != n - 2 && j != 1 && j != n - 2) {
             // Put the inside nodes
-            double a = (dx * dx) / (30 * (dx * dx + dx * dx));
-            double b = (dx * dx) / (30 * (dx * dx + dx * dx));
-            A[x][x] = -1;
+	      
+            A[loc2][loc0] = -1;
+            A[loc2][loc1] = 16;
+            A[loc2][loc2] = -60;
+            A[loc2][loc3] = 16;
+            A[loc2][loc4] = -1;
+            A[loc2][loc5] = -1;
+            A[loc2][loc6] = 16;
+            A[loc2][loc7] = 16;
+            A[loc2][loc8] = -1;
 
-            if ((i + 2) * n + j <= n - 1)
-                A[x][(i + 2) * n + j] = -a;
 
-            A[x][(i + 1) * n + j] = 16 * a;
-            A[x][(i - 1) * n + j] = 16 * a;
-
-            if ((i - 2) * n + j >= 0)
-                A[x][(i - 2) * n + j] = -a;
-
-            if (i * n + j + 2 <= n - 1)
-                A[x][i * n + j + 2] = -b;
-
-            A[x][i * n + j + 1] = 16 * b;
-            A[x][i * n + j - 1] = 16 * b;
-
-            if (i * n + j - 2 >= 0)
-                A[x][i * n + j - 2] = -b;
-
-            B[x] = (12 * dx * dx * dx * dx * q[i][j]) / (30 * (dx * dx + dx * dx));
+            B[loc2] = (-q[i][j] * dx * dx ) / 1; // replace this one with k ;
         }
+
+	else if (i == 1 || i == n - 2 || j == 1 || j == n - 2) {
+           
+	    if (i == 1 && j==1){
+            //A[loc2][loc0] = -1;
+            A[loc2][loc1] = 16;
+            A[loc2][loc2] = -60;
+            A[loc2][loc3] = 16;
+            A[loc2][loc4] = -1;
+            //A[loc2][loc5] = -1;
+            A[loc2][loc6] = 16;
+            A[loc2][loc7] = 16;
+            A[loc2][loc8] = -1;
+	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + 2*T_b; // replace this one with k ;   
+	    }
+	    else if (i == 1 && j == n-2){
+	    //A[loc2][loc0] = -1;
+            A[loc2][loc1] = 16;
+            A[loc2][loc2] = -60;
+            A[loc2][loc3] = 16;
+            A[loc2][loc4] = -1;
+            A[loc2][loc5] = -1;
+            A[loc2][loc6] = 16;
+            A[loc2][loc7] = 16;
+	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + 2*T_b; // replace this one with k ;
+            //A[loc2][loc8] = -1;
+	    }
+	    else if (i == n-2 && j == n-2){
+	    A[loc2][loc0] = -1;
+            A[loc2][loc1] = 16;
+            A[loc2][loc2] = -60;
+            A[loc2][loc3] = 16;
+            
+            A[loc2][loc5] = -1;
+            A[loc2][loc6] = 16;
+            A[loc2][loc7] = 16;
+	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + 2*T_b; // replace this one with k ;
+            //A[loc2][loc8] = -1;
+	    }
+	    else if (i == n-2 && j == 1){
+	    //A[loc2][loc0] = -1222;
+            A[loc2][loc1] = 16;
+            A[loc2][loc2] = -60;
+            A[loc2][loc3] = 16;
+            //A[loc2][loc4] = -1;
+            //A[loc2][loc5] = -1;
+            A[loc2][loc6] = 16;
+            A[loc2][loc7] = 16;
+            A[loc2][loc8] = -1;
+	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + 2*T_b; // replace this one with k ;
+	    }
+	    else if (i ==1) {           
+            A[loc2][loc1] = 16;
+            A[loc2][loc2] = -60;
+            A[loc2][loc3] = 16;
+            A[loc2][loc4] = -1;
+            A[loc2][loc5] = -1;
+            A[loc2][loc6] = 16;
+            A[loc2][loc7] = 16;
+            A[loc2][loc8] = -1;
+            B[loc2] = ((-q[i][j] * dx * dx ) / 1) + T_b; // replace this one with k ;
+	    }
+	    else if (i != n-2){
+	    A[loc2][loc0] = -1;
+            A[loc2][loc1] = 16;
+            A[loc2][loc2] = -60;
+            A[loc2][loc3] = 16;
+            //A[loc2][loc4] = -1;
+            A[loc2][loc5] = -1;
+            A[loc2][loc6] = 16;
+            A[loc2][loc7] = 16;
+            A[loc2][loc8] = -1;
+	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + T_b;
+	    }
+	    else if (j == 1){
+	    A[loc2][loc0] = -1;
+            A[loc2][loc1] = 16;
+            A[loc2][loc2] = -60;
+            A[loc2][loc3] = 16;
+            A[loc2][loc4] = -1;
+            //A[loc2][loc5] = -1;
+            A[loc2][loc6] = 16;
+            A[loc2][loc7] = 16;
+            A[loc2][loc8] = -1;
+
+
+	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + T_b;
+	    }
+	    else if (j == n-2){
+	    A[loc2][loc0] = -1;
+            A[loc2][loc1] = 16;
+            A[loc2][loc2] = -60;
+            A[loc2][loc3] = 16;
+            A[loc2][loc4] = -1;
+            A[loc2][loc5] = -1;
+            A[loc2][loc6] = 16;
+            A[loc2][loc7] = 16;
+            //A[loc2][loc8] = -1;
+	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + T_b;
+	    }
+
+	
+	
+	}
     }
 
     return {A, B};
 }
+
 
 typedef std::pair<int, int> IntPair;
 IntPair G2L_2D(int idxx, int nx, int ny) {
@@ -140,7 +249,9 @@ double arithmetic_mean(double data[], int size) {
 
 
 int main(int argc, char *argv[]){
-    
+    clock_t start_time, break_1_time, break_2_time, break_3_time, end_time;
+
+    start_time = clock(); 
 
     int nx;
     nx = stoi(argv[1]);
@@ -191,14 +302,21 @@ int main(int argc, char *argv[]){
  
     if (scheme_order == "SECOND"){
 	    std::cout << "Creating the 2nd order A and B matrices. \n"; 
+
+	    break_1_time = clock(); 
 	    A_mat = Laplacian2d(nx, ny);
+	    break_2_time = clock(); 
 	    B_mat = build_rhs_2d(nx, ny, k, tb, dx, q_in);
+	    break_3_time = clock(); 
     }
     else if (scheme_order == "FOURTH"){
-	    std:: cout << "Creating the 4th order A and B matrices. \n"; 
+	    std:: cout << "Creating the 4th order A and B matrices. \n";
+	    break_1_time = clock();  
 	    auto results = matrices_A_B_4th_order(nx, 1, tb, q_in);
 	    A_mat = results.first; 
-	    B_mat = results.second;   
+	    B_mat = results.second; 
+	    break_2_time = clock(); 
+	    break_3_time = clock();  
     }
 
     //Using the appropriate iterative scheme for solving Ax=b.
@@ -283,12 +401,24 @@ int main(int argc, char *argv[]){
 	}
 
 
-
+	end_time = clock(); 
 
 	std::cout << "Final T: \n"; 
         print_arr_1d(t_old, grid_size);
 	std::cout << "\n"; 	
-	std::cout << "It took " << while_counter << " iterations to converge :) \n"; 
+	std::cout <<"It took " << while_counter << " iterations to converge :) \n"; 
+
+	double time_taken = double(end_time - start_time)/double(CLOCKS_PER_SEC);
+
+        double time_taken_A = double(break_2_time-break_1_time)/double(CLOCKS_PER_SEC);
+	double time_taken_B = double(break_3_time-break_2_time)/double(CLOCKS_PER_SEC);
+        double time_taken_iterative_scheme = double(end_time - break_3_time)/double(CLOCKS_PER_SEC);
+
+
+	cout << "Time taken by program is : " << fixed << time_taken << setprecision(5) << " secs. \n";
+	cout << "Time taken to create A : " << fixed << time_taken_A << setprecision(5) << "secs. \n";
+	cout << "Time taken to create B : " << fixed << time_taken_B << setprecision(5) << "secs. \n";
+	cout << "Time taken for the iterative scheme to converge : " << fixed << time_taken_iterative_scheme << setprecision(5) << "secs. \n";
 
 
     return 0;
