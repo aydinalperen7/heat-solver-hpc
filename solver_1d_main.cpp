@@ -34,6 +34,7 @@ double arithmetic_mean(double data[], int size) {
 int main(int argc, char *argv[]){
 	
 
+	std::cout << "number of args: " << argc; 
 	clock_t start_time, break_1_time, break_2_time, break_3_time, end_time; 
 
         start_time = clock(); 
@@ -76,10 +77,35 @@ int main(int argc, char *argv[]){
 	eps = std::stod(argv[8]); 
 	std::cout << "tolerance: " << eps << "\n";
 
-	double q_in; 
-	q_in = std::stod(argv[9]); 
-	std::cout << "q_in: " << q_in << "\n";
+	std::string q_string; 
+	q_string = argv[9];
+        
+	
+	std::istringstream iss(q_string); 
+	std::vector<double> q_values; 
+	double num; 
+	while (iss >> num){
+	q_values.push_back(num);
+	iss.ignore();
+	}
+	
+	
+	//double q_in[grid_size];
+        //for (int i(0); i<grid_size; i++){		
+	//	q_in[i] = std::stod(q_string[i]);
+	//}
+	
+	//double q_in = 1; 	
 
+	//std::cout << "printing the q array: \n"; 
+	
+	//for (int j(0); j<grid_size; j++){
+	//	std::cout << q_values[j] << " "; 
+	//}
+
+	//std::cout << "q printed. \n"; 
+	
+	double q_in(q_values[0]); 
 	int while_counter = 0;
         double row_accum = 0;
         double t_av(0.0);
@@ -133,7 +159,7 @@ int main(int argc, char *argv[]){
 
 	// filling matrix B 
 	for (int i(0); i< grid_size; i++){
-		B_mat[i] = -q_in*dx*dx/k; 
+		B_mat[i] = -q_values[i]*dx*dx/k; 
 	}
 
 	B_mat[0] = t0;
@@ -177,7 +203,7 @@ int main(int argc, char *argv[]){
 
 	// filling matrix B
         for (int i(0); i< grid_size; i++){
-                B_mat[i] = -q_in*dx*dx*12/k;
+                B_mat[i] = -q_values[i]*dx*dx*12/k;
         }
 
         B_mat[0] = t0;
