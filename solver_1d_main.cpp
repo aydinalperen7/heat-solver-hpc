@@ -234,11 +234,36 @@ int main(int argc, char *argv[]){
 
         // Gauss-Seidel Iterative Method
 	// only the t_old is updated by using the latest values 
-        for (int i(0); i<grid_size; i++){
+	
+
+	//i=0, N-1 we dont update 
+	
+	//i=1
+	int i(1);
+	row_accum = 0;
+	for(int j(0); j< grid_size; j++){
+	if(i!=j){
+	row_accum += A_mat[i][j]*t_old[j];}
+	}
+	t_old[i] = 1.0/A_mat[i][i]*(B_mat[i]-row_accum); 
+
+	//i=N-2
+	i = grid_size-2; 
+	row_accum=0;
+	for(int j(0); j<grid_size; j++){
+	if(i!=j){
+	row_accum+=A_mat[i][j]*t_old[j];
+	}
+	}
+	t_old[i]=1.0/A_mat[i][i]*(B_mat[i]-row_accum); 
+
+
+	//i=2:N-2
+        for (int i(2); i<grid_size-2; i++){
 
                 //get the new row accum
                 row_accum = 0;
-                for (int j(0); j < grid_size; j++){
+                for (int j(i-2); j < i+3; j++){
                         if (i != j){
                         row_accum += A_mat[i][j]*t_old[j];
                         }
