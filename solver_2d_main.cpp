@@ -6,13 +6,13 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4th_order(int n, double grid_size, double T_b, double q_value) {
+std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4th_order(int n, double grid_size, double T_b, vector<double> q_values) {
     std::vector<std::vector<double>> A(n * n, std::vector<double>(n * n, 0.0));
     std::vector<double> B(n * n, 0.0);
     double dx = grid_size / n;
 
     // Calculate the q matrix as a constant matrix with the size of n*n and with q_value as their values
-    std::vector<std::vector<double>> q(n, std::vector<double>(n, q_value));
+    std::vector<std::vector<double>> q(n, q_values);
 
 
     for (int x = 0; x < n * n; ++x) {
@@ -214,7 +214,7 @@ std::vector<std::vector<double>> Laplacian2d(int nx, int ny) {
     return A;
 }
 
-std::vector<double> build_rhs_2d(int nx, int ny, double k, double T_b, double h, double q) {
+std::vector<double> build_rhs_2d(int nx, int ny, double k, double T_b, double h, vector<double> q) {
     std::vector<double> b(nx * ny, 0.0);
 
     for (int idx = 0; idx < nx * ny; ++idx) {
@@ -222,7 +222,7 @@ std::vector<double> build_rhs_2d(int nx, int ny, double k, double T_b, double h,
         int i = indices.first;
         int j = indices.second;
         if (i != 0 && i != nx - 1 && j != 0 && j != ny - 1) {
-            b[idx] = (-q / k) * h * h;
+            b[idx] = (-q[idx] / k) * h * h;
         } else {
             b[idx] = T_b;
         }
@@ -288,11 +288,16 @@ int main(int argc, char *argv[]){
     eps = std::stod(argv[8]); 
     std:: cout << "Tolerance: " << eps << "\n";
 
-    double q_in; 
-    q_in = std::stod(argv[9]);
-    std:: cout << "Q(x): " << q_in << "\n";
-
-
+    std::string q_string; 
+    q_string = argv[9];
+        	
+    std::istringstream iss(q_string);  
+    std::vector<double> q_values; 
+    double num; 
+    while (iss >> num){
+	q_values.push_back(num);
+	iss.ignore();
+    }
 
      std::vector<std::vector<double>> A_mat;
      std::vector<double> B_mat;
@@ -307,13 +312,13 @@ int main(int argc, char *argv[]){
 	    break_1_time = clock(); 
 	    A_mat = Laplacian2d(nx, ny);
 	    break_2_time = clock(); 
-	    B_mat = build_rhs_2d(nx, ny, k, tb, dx, q_in);
+	    B_mat = build_rhs_2d(nx, ny, k, tb, dx, q_values);
 	    break_3_time = clock(); 
     }
     else if (scheme_order == "FOURTH"){
 	    std:: cout << "Creating the 4th order A and B matrices. \n";
 	    break_1_time = clock();  
-	    auto results = matrices_A_B_4th_order(nx, 1, tb, q_in);
+	    auto results = matrices_A_B_4th_order(nx, 1, tb, q_values);
 	    A_mat = results.first; 
 	    B_mat = results.second; 
 	    break_2_time = clock(); 
@@ -321,14 +326,14 @@ int main(int argc, char *argv[]){
     }
 
 
-    std::cout << "printing A: \n"; 
+    //std::cout << "printing A: \n"; 
 
-    for (int i(0); i < nx*ny; i++){
-    for (int j(0); j<nx*ny; j++){
-    	    std::cout << A_mat[i][j] << " "; 
-     }
-    std::cout << "\n"; 
-     }
+    //for (int i(0); i < nx*ny; i++){
+    //for (int j(0); j<nx*ny; j++){
+    //	    std::cout << A_mat[i][j] << " "; 
+     //}
+    //std::cout << "\n"; 
+     //}
 
     //collect the non-zero elements in a vec of vec for A 
     vector<vector<int>> non_zero_rows{}; 
@@ -343,15 +348,15 @@ int main(int argc, char *argv[]){
     }
 
 
-     std::cout << "printing the non - zero indices now: \n"; 
-    for (int i(0); i<non_zero_rows.size(); i++){
-    
-	     std::cout << "num in row: " << non_zero_rows[i].size() << "\n"; 
-	  for (int j(0); j<non_zero_rows[i].size(); j++){
-	    std::cout << non_zero_rows[i][j] << " ";
-    }
-    std::cout << "\n"; 
-    }
+    //std::cout << "printing the non - zero indices now: \n"; 
+    //for (int i(0); i<non_zero_rows.size(); i++){
+    //
+//	     std::cout << "num in row: " << non_zero_rows[i].size() << "\n"; 
+//	  for (int j(0); j<non_zero_rows[i].size(); j++){
+//	    std::cout << non_zero_rows[i][j] << " ";
+ //   }
+  //  std::cout << "\n"; 
+   // }
 
 
     //Using the appropriate iterative scheme for solving Ax=b.
