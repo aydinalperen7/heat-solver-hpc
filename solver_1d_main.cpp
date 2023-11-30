@@ -199,11 +199,11 @@ int main(int argc, char *argv[]){
 
 	// Jacobi Iterative Method 
 	
-	for (int i(0); i<grid_size; i++){
+	for (int i(1); i<grid_size-1; i++){
 	
 		//get the new row accum 
 		row_accum = 0; 
-		for (int j(0); j < grid_size; j++){
+		for (int j(i-1); j < i+2; j++){
 			if (i != j){
 			row_accum += A_mat[i][j]*t_old[j];
 			}
