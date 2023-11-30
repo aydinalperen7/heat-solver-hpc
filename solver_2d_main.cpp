@@ -6,36 +6,13 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4th_order(int n, double grid_size, double T_b, double q_value, int verification_mode) {
+std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4th_order(int n, double grid_size, double T_b, double q_value) {
     std::vector<std::vector<double>> A(n * n, std::vector<double>(n * n, 0.0));
     std::vector<double> B(n * n, 0.0);
     double dx = grid_size / n;
 
     // Calculate the q matrix as a constant matrix with the size of n*n and with q_value as their values
     std::vector<std::vector<double>> q(n, std::vector<double>(n, q_value));
-	
-	if (verification_mode == 1) {
-        // Create a matrix f of size n x n
-        double** f = new double*[n];
-        for (int i = 0; i < n; ++i) {
-            f[i] = new double[n];
-        }
-
-        // Populate the f matrix using the given formula
-        for (int i = 0; i < n; ++i) {
-            for (int j = 0; j < n; ++j) {
-                f[i][j] = std::pow(M_PI, 2) * std::sin(M_PI * i) + std::pow(M_PI, 2) * std::cos(M_PI * j) - q[i][j];
-            }
-        }
-
-        // Transfer the f matrix to a vector of size n^2 by 1
-        std::vector<double> f_vector;
-        for (int i = 0; i < n; ++i) {
-            for (int j = 0; j < n; ++j) {
-                f_vector.push_back(f[i][j]);
-            }
-        }
-    }
 
 
     for (int x = 0; x < n * n; ++x) {
@@ -110,6 +87,7 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
             
             A[loc2][loc5] = -1;
             A[loc2][loc6] = 16;
+	    
             A[loc2][loc7] = 16;
 	    B[loc2] = ((-q[i][j] * dx * dx ) / 1) + 2*T_b; // replace this one with k ;
             //A[loc2][loc8] = -1;
@@ -180,12 +158,6 @@ std::pair<std::vector<std::vector<double>>, std::vector<double>> matrices_A_B_4t
 	
 	}
     }
-	if (verification_mode == 1) {
-		B = B + f_vector;
-        
-        }
-    
-
 
     return {A, B};
 }
@@ -242,7 +214,7 @@ std::vector<std::vector<double>> Laplacian2d(int nx, int ny) {
     return A;
 }
 
-std::vector<double> build_rhs_2d(int nx, int ny, double k, double T_b, double h, double q, int verification_mode) {
+std::vector<double> build_rhs_2d(int nx, int ny, double k, double T_b, double h, double q) {
     std::vector<double> b(nx * ny, 0.0);
 
     for (int idx = 0; idx < nx * ny; ++idx) {
@@ -255,32 +227,6 @@ std::vector<double> build_rhs_2d(int nx, int ny, double k, double T_b, double h,
             b[idx] = T_b;
         }
     }
-	
-	if (verification_mode == 1) {
-        // Create a matrix f of size n x n
-        double** f = new double*[nx];
-        for (int i = 0; i < n; ++i) {
-            f[i] = new double[nx];
-        }
-
-        // Populate the f matrix using the given formula
-        for (int i = 0; i < nx; ++i) {
-            for (int j = 0; j < nx; ++j) {
-                f[i][j] = std::pow(M_PI, 2) * std::sin(M_PI * i) + std::pow(M_PI, 2) * std::cos(M_PI * j) - q[i][j];
-            }
-        }
-
-        // Transfer the f matrix to a vector of size n^2 by 1
-        std::vector<double> f_vector;
-        for (int i = 0; i < nx; ++i) {
-            for (int j = 0; j < nx; ++j) {
-                f_vector.push_back(f[i][j]);
-            }
-        }
-	   b = b + f_vector;
-    }
-
-	
 
     return b;
 }
@@ -324,7 +270,6 @@ int main(int argc, char *argv[]){
     double k; 
     k = std::stod(argv[4]); 
     std::cout << "K: " << k << "\n"; 
-	
 
     double dx; 
     dx = 1.0/(nx-1); 
@@ -346,10 +291,7 @@ int main(int argc, char *argv[]){
     double q_in; 
     q_in = std::stod(argv[9]);
     std:: cout << "Q(x): " << q_in << "\n";
-	
-    int verification_mode;
-    verification_mode = std::stod(argv[10]); 
-    std::cout << “verification_mode: " << verification_mode << "\n"; 
+
 
 
      std::vector<std::vector<double>> A_mat;
@@ -363,20 +305,54 @@ int main(int argc, char *argv[]){
 	    std::cout << "Creating the 2nd order A and B matrices. \n"; 
 
 	    break_1_time = clock(); 
-	    A_mat = Laplacian2d(nx, ny,verification_mode);
+	    A_mat = Laplacian2d(nx, ny);
 	    break_2_time = clock(); 
-	    B_mat = build_rhs_2d(nx, ny, k, tb, dx, q_in,verification_mode);
+	    B_mat = build_rhs_2d(nx, ny, k, tb, dx, q_in);
 	    break_3_time = clock(); 
     }
     else if (scheme_order == "FOURTH"){
 	    std:: cout << "Creating the 4th order A and B matrices. \n";
 	    break_1_time = clock();  
-	    auto results = matrices_A_B_4th_order(nx, 1, tb, q_in,verification_mode);
+	    auto results = matrices_A_B_4th_order(nx, 1, tb, q_in);
 	    A_mat = results.first; 
 	    B_mat = results.second; 
 	    break_2_time = clock(); 
 	    break_3_time = clock();  
     }
+
+
+    std::cout << "printing A: \n"; 
+
+    for (int i(0); i < nx*ny; i++){
+    for (int j(0); j<nx*ny; j++){
+    	    std::cout << A_mat[i][j] << " "; 
+     }
+    std::cout << "\n"; 
+     }
+
+    //collect the non-zero elements in a vec of vec for A 
+    vector<vector<int>> non_zero_rows{}; 
+    for (int i(0); i<nx*ny; i++){
+    vector<int> non_zero_temp_col{}; 
+	for (int j(0); j<nx*ny; j++){
+	if (A_mat[i][j] != 0){
+	non_zero_temp_col.push_back(j); 
+	}
+	}
+	non_zero_rows.push_back(non_zero_temp_col); 
+    }
+
+
+     std::cout << "printing the non - zero indices now: \n"; 
+    for (int i(0); i<non_zero_rows.size(); i++){
+    
+	     std::cout << "num in row: " << non_zero_rows[i].size() << "\n"; 
+	  for (int j(0); j<non_zero_rows[i].size(); j++){
+	    std::cout << non_zero_rows[i][j] << " ";
+    }
+    std::cout << "\n"; 
+    }
+
 
     //Using the appropriate iterative scheme for solving Ax=b.
 
@@ -409,9 +385,10 @@ int main(int argc, char *argv[]){
 	
 		//get the new row accum 
 		row_accum = 0; 
-		for (int j(0); j < grid_size; j++){
-			if (i != j){
-			row_accum += A_mat[i][j]*t_old[j];
+		for (int _j(0); _j < non_zero_rows[i].size(); _j++){
+			//non_zero_rows[i][_j]; 
+			if (i != non_zero_rows[i][_j]){
+			row_accum += A_mat[i][non_zero_rows[i][_j]]*t_old[non_zero_rows[i][_j]];
 			}
 		}
 		
@@ -440,13 +417,14 @@ int main(int argc, char *argv[]){
 
         // Gauss-Seidel Iterative Method
 	// only the t_old is updated by using the latest values 
+	
         for (int i(0); i<grid_size; i++){
 
                 //get the new row accum
                 row_accum = 0;
-                for (int j(0); j < grid_size; j++){
-                        if (i != j){
-                        row_accum += A_mat[i][j]*t_old[j];
+                for (int j(0); j < non_zero_rows[i].size(); j++){
+                        if (i != non_zero_rows[i][j]){
+                        row_accum += A_mat[i][non_zero_rows[i][j]]*t_old[non_zero_rows[i][j]];
                         }
                 }
 
@@ -478,48 +456,7 @@ int main(int argc, char *argv[]){
 	cout << "Time taken to create A : " << fixed << time_taken_A << setprecision(5) << "secs. \n";
 	cout << "Time taken to create B : " << fixed << time_taken_B << setprecision(5) << "secs. \n";
 	cout << "Time taken for the iterative scheme to converge : " << fixed << time_taken_iterative_scheme << setprecision(5) << "secs. \n";
-	
-	// verification mode is 1, then, compare T(x,y) with sin(pix)+cos(piy)
-	
-	if (verification_mode == 1) {
-     // Create a matrix T_x of size nx x nx
-        double** T_x = new double*[nx];
-            for (int i = 0; i < nx; ++i) {
-                 T_x[i] = new double[nx];
-        }
 
-        // Populate the T_x matrix using the given formula
-        for (int i = 0; i < nx; ++i) {
-            for (int j = 0; j < nx; ++j) {
-                T_x[i][j] = std::sin(M_PI * i) + std::cos(M_PI * j);
-            }
-        }
-
-        // Transfer the T_x matrix to a vector of size nx^2 by 1
-        std::vector<double> T_x_vector;
-        for (int i = 0; i < nx; ++i) {
-            for (int j = 0; j < nx; ++j) {
-                T_x_vector.push_back(T_x[i][j]);
-            }
-        }
- 	   std::vector<double> t_vector;
-        for (int i = 0; i < nx; ++i) {
-            for (int j = 0; j < nx; ++j) {
-                t_vector.push_back(/* assign the element of t at (i, j) */);
-            }
-        }
-	   double norm_diff = 0.0;
-        for (int i = 0; i < T_x_vector.size(); ++i) {
-            double diff = T_x_vector[i] - t_vector[i];
-            norm_diff += std::pow(diff, 2);
-        }
-
-        // Scale the norm by 1/nx
-        double scaled_norm = std::sqrt(norm_diff / nx);
-
-        // Display the scaled L2 norm
-        std::cout << "Scaled L2 Norm of (T_x - t): " << scaled_norm << std::endl;
-    }
 
     return 0;
 }
