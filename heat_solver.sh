@@ -11,7 +11,7 @@ dim=${dim_: -1}
 if [ $dim -eq "1" ]
 then
 echo "Working on 1D case."
-gcc -o main1d solver_1d_main.cpp -lstdc++
+gcc -o main1d main.cpp ./creating_matrices/create_matrices_1d.cpp -lstdc++
 ./main1d ${inp_str}
 elif [ $dim -eq 2 ]
 then 

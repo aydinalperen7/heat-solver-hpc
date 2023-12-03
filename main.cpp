@@ -70,6 +70,9 @@ int main(int argc, char *argv[]){
 	}
 
 
+	int debug = std::stoi(argv[10]); 
+	std::cout << "Debugging Mode: " << debug << "\n"; 
+	
 	double q_in(q_values[0]);
 	int while_counter = 0;
         double row_accum = 0;
@@ -91,17 +94,19 @@ int main(int argc, char *argv[]){
 	double** A =0; 
 
 	if (dimension == 1){
-		std::cout << "acquiring the 1D A matrix. " << "\n"; 
 		A = create_A_matrix_1D(grid_size, scheme_order); 
 	}
 
 
 
-	for (int i(0); i<grid_size; i++){
+	if (debug){
+		std::cout << "A Matrix: " << "\n"; 
+		for (int i(0); i<grid_size; i++){
 		for (int j(0); j < grid_size; j++){
 			std::cout << A[i][j] << " "; 
 		}
 		std::cout << "\n"; 
+	}
 	}
 
 	return 0; 
