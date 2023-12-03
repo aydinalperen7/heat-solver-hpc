@@ -93,8 +93,10 @@ int main(int argc, char *argv[]){
 	
 	double** A =0; 
 
+	double* B = 0;
 	if (dimension == 1){
 		A = create_A_matrix_1D(grid_size, scheme_order); 
+	        B = create_B_matrix_1D(grid_size, t0, t1, q_values, scheme_order, k);
 	}
 
 
@@ -106,8 +108,18 @@ int main(int argc, char *argv[]){
 			std::cout << A[i][j] << " "; 
 		}
 		std::cout << "\n"; 
-	}
+
+		}
+
+		std::cout << "B Matrix: " << "\n"; 
+		for (int i(0); i<grid_size; i++){
+			std:: cout << B[i] << " "; 
+		}
+
+		std:: cout << "\n"; 
+	
 	}
 
 	return 0; 
-}
+	}
+
