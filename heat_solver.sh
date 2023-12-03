@@ -1,5 +1,5 @@
 #!/bin/bash
-input="input.txt"
+input="inputs/input.txt"
 inp_str=""
 while IFS== read -r f1 f2
 do
