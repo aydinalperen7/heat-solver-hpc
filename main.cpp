@@ -1,5 +1,6 @@
-#include<iostream>
 #include"creating_matrices/create_matrices_1d.h"
+#include"iterative_methods/iterative_methods.h"
+#include<iostream>
 #include <cmath>
 #include <string>
 #include <fstream>     
@@ -79,24 +80,26 @@ int main(int argc, char *argv[]){
         double t_av(0.0);
 
 	double dx;
-	double t[grid_size];
-	double t_old[grid_size], t_new[grid_size];
-
+	double* t_init= 0; 
+	
 	dx = 1.0/(grid_size-1);
 
-	t_old[0] = t0;
-        t_old[grid_size-1] = t1;
+	t_init = new double[grid_size]; 
+	t_init[0] = t0;
+        t_init[grid_size-1] = t1;
+
+	
 
 
-
-	//print the A matrix 
+	//Loading the A, B matrices based on the scheme and the dimension.  
 	
 	double** A =0; 
 
 	double* B = 0;
 	if (dimension == 1){
 		A = create_A_matrix_1D(grid_size, scheme_order); 
-	        B = create_B_matrix_1D(grid_size, t0, t1, q_values, scheme_order, k);
+	        std::cout << "Printing A is good. \n"; 
+	      	B = create_B_matrix_1D(grid_size, t0, t1, q_values, scheme_order, k);
 	}
 
 
@@ -119,6 +122,17 @@ int main(int argc, char *argv[]){
 		std:: cout << "\n"; 
 	
 	}
+
+	//iterative solver 
+	
+	double* t_sol = iterative_solver(iterative_method, A, B, t_init, eps, grid_size);
+
+	std::cout << "iter complete \n"; 
+
+	for (int i(0); i< grid_size; i++){
+		std::cout << t_init[i] << " "; 
+	}
+	std::cout << "\n"; 
 
 	return 0; 
 	}
