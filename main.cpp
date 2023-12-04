@@ -156,7 +156,7 @@ int main(int argc, char *argv[]){
 	std::cout << "iter complete \n"; 
 
 	for (int i(0); i< grid_size*dim_factor; i++){
-		std::cout << t_init[i] << " "; 
+		std::cout << t_sol[i] << " "; 
 	}
 	std::cout << "\n"; 
 
