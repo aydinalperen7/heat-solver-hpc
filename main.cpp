@@ -1,4 +1,5 @@
 #include"creating_matrices/create_matrices_1d.h"
+#include"creating_matrices/create_matrices_2d.h"
 #include"iterative_methods/iterative_methods.h"
 #include<iostream>
 #include <cmath>
@@ -93,21 +94,46 @@ int main(int argc, char *argv[]){
 
 	//Loading the A, B matrices based on the scheme and the dimension.  
 	
-	double** A =0; 
 
-	double* B = 0;
+	std::vector<std::vector<double>> A; 
+	std::vector<double> B; 
+
+
 	if (dimension == 1){
-		A = create_A_matrix_1D(grid_size, scheme_order); 
-	        std::cout << "Printing A is good. \n"; 
-	      	B = create_B_matrix_1D(grid_size, t0, t1, q_values, scheme_order, k);
+		
+		double** A_mat  = create_A_matrix_1D(grid_size, scheme_order); 
+	      	double* B_mat = create_B_matrix_1D(grid_size, t0, t1, q_values, scheme_order, k);
+		//convert to vectors 
+
+		for (int i(0); i<grid_size; i++){
+		A.push_back(std::vector<double>()); 
+			for(int j(0); j<grid_size; j++){
+			A[i].push_back(A_mat[i][j]);
+		}
+		B.push_back(B_mat[i]); 
+		}
+		
+	}
+	else if (dimension == 2 and scheme_order == 2){
+
+	A = Laplacian2d(grid_size, grid_size); 
+	B = build_rhs_2d(grid_size, grid_size, k, t1, dx, q_values); 
+	}
+	else if (dimension == 2 and scheme_order == 4){
+	auto results = matrices_A_B_4th_order(grid_size, 1, t1, q_values);
+	A = results.first; 
+	B = results.second; 
 	}
 
+	
+	int dim_factor = 1; 
 
+	if (dimension == 2){dim_factor = grid_size;}
 
 	if (debug){
 		std::cout << "A Matrix: " << "\n"; 
-		for (int i(0); i<grid_size; i++){
-		for (int j(0); j < grid_size; j++){
+		for (int i(0); i<grid_size*dim_factor; i++){
+		for (int j(0); j < grid_size*dim_factor; j++){
 			std::cout << A[i][j] << " "; 
 		}
 		std::cout << "\n"; 
@@ -115,7 +141,7 @@ int main(int argc, char *argv[]){
 		}
 
 		std::cout << "B Matrix: " << "\n"; 
-		for (int i(0); i<grid_size; i++){
+		for (int i(0); i<grid_size*dim_factor; i++){
 			std:: cout << B[i] << " "; 
 		}
 
@@ -125,11 +151,11 @@ int main(int argc, char *argv[]){
 
 	//iterative solver 
 	
-	double* t_sol = iterative_solver(iterative_method, A, B, t_init, eps, grid_size);
+	double* t_sol = iterative_solver(iterative_method, A, B, t_init, eps, grid_size, dimension, scheme_order);
 
 	std::cout << "iter complete \n"; 
 
-	for (int i(0); i< grid_size; i++){
+	for (int i(0); i< grid_size*dim_factor; i++){
 		std::cout << t_init[i] << " "; 
 	}
 	std::cout << "\n"; 
