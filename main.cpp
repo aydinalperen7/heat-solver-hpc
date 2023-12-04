@@ -125,7 +125,7 @@ int main(int argc, char *argv[]){
 
 	//iterative solver 
 	
-	double* t_sol = iterative_solver(iterative_method, A, B, t_init, eps, grid_size);
+	double* t_sol = iterative_solver(iterative_method, A, B, t_init, eps, grid_size, dimension, scheme_order);
 
 	std::cout << "iter complete \n"; 
 
