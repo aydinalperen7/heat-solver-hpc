@@ -11,6 +11,20 @@ double arithmetic_mean(double data[], int size) {
    return sum/size;
 }
 
+double norm_abs_error(double* t_old, double* t_new, int arr_len){
+    
+    double res = 0.0; 
+    
+
+    for (int i(0); i<arr_len; i++){
+        res += pow(std::fabs(t_old[i])-std::fabs(t_new[i]), 2); 
+    }
+    
+    return sqrt(res/arr_len); 
+    
+}
+
+
 double* jac_1d(std::vector<std::vector<double>> A_mat, std::vector<double> B_mat, double* t_old, double eps, int grid_size){
 
 	double t_av(1.0); 
@@ -19,11 +33,10 @@ double* jac_1d(std::vector<std::vector<double>> A_mat, std::vector<double> B_mat
 	int while_counter(0); 
 	double row_accum; 
 
-while (fabs(t_av - arithmetic_mean(t_old, grid_size)) > eps)
+	double rel_error = 1.0; 
+
+while (rel_error > eps)
 	{
-
-	t_av = arithmetic_mean(t_old, grid_size); 
-
 	// Jacobi Iterative Method 
 	
 	for (int i(0); i<grid_size; i++){
@@ -41,13 +54,16 @@ while (fabs(t_av - arithmetic_mean(t_old, grid_size)) > eps)
 
 	// replace t_old with t_new 
 	
+	rel_error = norm_abs_error(t_old, t_new, grid_size); 
+
 	for (int k(0); k < grid_size; k++){
 		t_old[k] = t_new[k]; 
 	}
 	
 	while_counter++; 
 	}
-std::cout << "It took " << while_counter << " iterations to converge :) \n"; 
+std::cout << "It took " << while_counter << " iterations to converge :) \n";
+std::cout << "Absolute Norm Error : " << rel_error << ". \n"; 
 
 return t_new; 
 
@@ -58,14 +74,21 @@ double* gauss_seidel_1d(std::vector<std::vector<double>> A_mat, std::vector<doub
 	double t_av(0.0); 
 	double row_accum; 
 
+	double* t_new; 
 	int while_counter(0); 
 
-	while (fabs(t_av - arithmetic_mean(t_old, grid_size)) > eps)
+	double rel_error (1.0); 
+
+	t_new = new double[grid_size]; 
+	while ( rel_error > eps)
         {
 
-        t_av = arithmetic_mean(t_old, grid_size);
 
-        // Gauss-Seidel Iterative Method
+        for (int i(0); i<grid_size; i++){
+	t_new[i] = t_old[i]; 
+	}
+
+	// Gauss-Seidel Iterative Method
 	
 
 	//i=0, N-1 we dont update 
@@ -103,9 +126,16 @@ double* gauss_seidel_1d(std::vector<std::vector<double>> A_mat, std::vector<doub
 
                 t_old[i] = 1.0/A_mat[i][i]*(B_mat[i] - row_accum);
         }
+
+
+
+
+	rel_error = norm_abs_error(t_old, t_new, grid_size); 
+
         while_counter++;
 	}
-	std::cout << "It took " << while_counter << " iterations to converge. \n"; 
+	std::cout << "It took " << while_counter << " iterations to converge. \n";
+        std::cout << "Absolute Norm Error: " << rel_error << ". \n"; 	
         return t_old; 
 	}
 
@@ -135,6 +165,7 @@ double* solver_2d(std::vector<std::vector<double>> A_mat, std::vector<double> B_
     int while_counter = 0;
     float row_accum = 0;
 
+    double rel_error(1.0); 
 
     std::string iterative_method = solver_name; 
 
@@ -146,7 +177,7 @@ double* solver_2d(std::vector<std::vector<double>> A_mat, std::vector<double> B_
     if (iterative_method == "JACOBI"){
 		std:: cout << "Using the jacobi iterative method for solving the heat equation. \n";
 
-	while (std::abs(t_av - arithmetic_mean(t_old, grid_size)) > eps)
+	while (rel_error > eps)
 	{
 
 	t_av = arithmetic_mean(t_old, grid_size); 
@@ -169,22 +200,31 @@ double* solver_2d(std::vector<std::vector<double>> A_mat, std::vector<double> B_
 
 	// replace t_old with t_new 
 	
+	rel_error = norm_abs_error(t_old, t_new, grid_size); 
+
 	for (int k(0); k < grid_size; k++){
 		t_old[k] = t_new[k]; 
 	}
-	
+	//std::cout << "Abs norm - " << rel_error << "\n"; 
+
 	while_counter++; 
 	}
-        std::cout << "2D GS: solved in " << while_counter << " iterations. \n";}
+        std::cout << "2D GS: solved in " << while_counter << " iterations. \n";
+
+    	std::cout << "Absolute Norm Error: " << rel_error << ". \n";  
+    }
 
 	else if (iterative_method == "GAUSS-SEIDEL"){
 	
 		std:: cout << "Using the gauss-seidel iterative method for solving the heat equation. \n"; 
 
-	while (fabs(t_av - arithmetic_mean(t_old, grid_size)) > eps)
+	while (rel_error > eps)
         {
 
-        t_av = arithmetic_mean(t_old, grid_size);
+
+	for (int i(0); i<grid_size; i++){
+	t_new[i] = t_old[i]; 
+	}
 
         // Gauss-Seidel Iterative Method
 	// only the t_old is updated by using the latest values 
@@ -202,8 +242,13 @@ double* solver_2d(std::vector<std::vector<double>> A_mat, std::vector<double> B_
                 t_old[i] = 1.0/A_mat[i][i]*(B_mat[i] - row_accum);
         }
         while_counter++;
+
+
+	rel_error = norm_abs_error(t_old, t_new, grid_size); 
+
         }
 	std::cout << "2D GS: solved in " << while_counter << " iterations. \n";
+	std::cout << "Absolute Norm Error: " << rel_error << ". \n"; 
 	}
 
 return t_old; 
