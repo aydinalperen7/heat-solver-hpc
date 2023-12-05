@@ -1,6 +1,6 @@
 n = 100
-Converged after 67 iterations with a norm of the residual residual equal to 0.000206565
+Converged after 257 iterations with a norm of the residual residual equal to 2.13887e-12
 
-real    0m0.654s
-user    0m0.079s
-sys     0m0.129s
+real    0m0.699s
+user    0m0.117s
+sys     0m0.138s
