@@ -37,8 +37,8 @@ x5 = np.linspace(0,1,grid_size5)
 x6 = np.linspace(0,1,grid_size6)
 x7 = np.linspace(0,1,grid_size7)
 
-C2 = 1/k * your_function(0) + 1
-C1 = 1 + 1/k*your_function(1) - C2
+#C2 = 1/k * your_function(0) + 1
+#C1 = 1 + 1/k*your_function(1) - C2
 
 anal2 = (-1/(2*k)) * your_function(x2) + 1
 anal3 = (-1/(2*k)) * your_function(x3) + 1
