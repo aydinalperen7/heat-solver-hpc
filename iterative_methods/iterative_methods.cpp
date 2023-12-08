@@ -2,7 +2,7 @@
 #include<cmath>
 #include<string>
 #include<vector>
-
+#include <cassert>
 double arithmetic_mean(double data[], int size) {
    double sum = 0;
    for(int i = 0; i<size; i++) {
@@ -25,7 +25,7 @@ double norm_abs_error(double* t_old, double* t_new, int arr_len){
 }
 
 
-double* jac_1d(std::vector<std::vector<double>> A_mat, std::vector<double> B_mat, double* t_old, double eps, int grid_size){
+double* jac_1d(std::vector<std::vector<double>> A_mat, std::vector<double> B_mat, double* t_old, double eps, int grid_size, int debugging_mode, int verification_mode){
 
 	double t_av(1.0); 
 	double* t_new = new double[grid_size]; 
@@ -62,14 +62,21 @@ while (rel_error > eps)
 	
 	while_counter++; 
 	}
+if (debugging_mode == 1){
 std::cout << "It took " << while_counter << " iterations to converge :) \n";
 std::cout << "Absolute Norm Error : " << rel_error << ". \n"; 
+}
+
+if (verification_mode == 1){
+assert ((rel_error < eps)); 
+std::cout << "In Verification Mode - absolute error is less than tolerance. \n"; 
+}
 
 return t_new; 
 
 }
 
-double* gauss_seidel_1d(std::vector<std::vector<double>> A_mat, std::vector<double> B_mat, double* t_old, double eps, int grid_size){
+double* gauss_seidel_1d(std::vector<std::vector<double>> A_mat, std::vector<double> B_mat, double* t_old, double eps, int grid_size, int debugging_mode, int verification_mode){
 
 	double t_av(0.0); 
 	double row_accum; 
@@ -134,12 +141,21 @@ double* gauss_seidel_1d(std::vector<std::vector<double>> A_mat, std::vector<doub
 
         while_counter++;
 	}
-	std::cout << "It took " << while_counter << " iterations to converge. \n";
-        std::cout << "Absolute Norm Error: " << rel_error << ". \n"; 	
-        return t_old; 
+        
+	if (debugging_mode == 1){
+std::cout << "It took " << while_counter << " iterations to converge :) \n";
+std::cout << "Absolute Norm Error : " << rel_error << ". \n";
+}
+
+if (verification_mode == 1){
+assert ((rel_error < eps));
+std::cout << "In Verification Mode - absolute error is less than tolerance. \n";
+}
+
+	return t_old; 
 	}
 
-double* solver_2d(std::vector<std::vector<double>> A_mat, std::vector<double> B_mat, double* t_init, double eps, int nx, std::string solver_name){
+double* solver_2d(std::vector<std::vector<double>> A_mat, std::vector<double> B_mat, double* t_init, double eps, int nx, std::string solver_name, int debugging_mode, int verification_mode){
 
 	int ny(nx); 
 	
@@ -209,9 +225,16 @@ double* solver_2d(std::vector<std::vector<double>> A_mat, std::vector<double> B_
 
 	while_counter++; 
 	}
-        std::cout << "2D GS: solved in " << while_counter << " iterations. \n";
 
-    	std::cout << "Absolute Norm Error: " << rel_error << ". \n";  
+	if (debugging_mode == 1){
+std::cout << "It took " << while_counter << " iterations to converge :) \n";
+std::cout << "Absolute Norm Error : " << rel_error << ". \n";
+}
+
+if (verification_mode == 1){
+assert ((rel_error < eps));
+std::cout << "In Verification Mode - absolute error is less than tolerance. \n";
+}
     }
 
 	else if (iterative_method == "GAUSS-SEIDEL"){
@@ -247,28 +270,37 @@ double* solver_2d(std::vector<std::vector<double>> A_mat, std::vector<double> B_
 	rel_error = norm_abs_error(t_old, t_new, grid_size); 
 
         }
-	std::cout << "2D GS: solved in " << while_counter << " iterations. \n";
-	std::cout << "Absolute Norm Error: " << rel_error << ". \n"; 
+
+	if (debugging_mode == 1){
+std::cout << "It took " << while_counter << " iterations to converge :) \n";
+std::cout << "Absolute Norm Error : " << rel_error << ". \n";
+}
+
+if (verification_mode == 1){
+assert ((rel_error < eps));
+std::cout << "In Verification Mode - absolute error is less than tolerance. \n";
+}
+
 	}
 
 return t_old; 
 }
 
 
-double* iterative_solver(std::string solver_type, std::vector<std::vector<double>> A, std::vector<double> B, double* t_old, double eps, int grid_size, int dimension, int order){
+double* iterative_solver(std::string solver_type, std::vector<std::vector<double>> A, std::vector<double> B, double* t_old, double eps, int grid_size, int dimension, int order, int debugging_mode, int verification_mode){
 
 double* t_sol = 0; 
 
 t_sol = new double[grid_size]; 
 
 if (solver_type == "JACOBI" and dimension == 1){
-t_sol = jac_1d(A, B, t_old, eps, grid_size); 
+t_sol = jac_1d(A, B, t_old, eps, grid_size, debugging_mode, verification_mode); 
 }
 else if (solver_type == "GAUSS-SEIDEL" and dimension == 1){
-t_sol = gauss_seidel_1d(A, B, t_old, eps, grid_size); 
+t_sol = gauss_seidel_1d(A, B, t_old, eps, grid_size, debugging_mode, verification_mode); 
 }
 else if (dimension == 2)
-{t_sol = solver_2d(A, B, t_old, eps, grid_size, solver_type);}
+{t_sol = solver_2d(A, B, t_old, eps, grid_size, solver_type, debugging_mode, verification_mode);}
 
 return t_sol; 
 

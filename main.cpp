@@ -72,9 +72,12 @@ int main(int argc, char *argv[]){
 	}
 
 
-	int debug = std::stoi(argv[10]); 
-	std::cout << "Debugging Mode: " << debug << "\n"; 
+	int debugging_mode = std::stoi(argv[10]); 
+	std::cout << "Debugging Mode: " << debugging_mode << "\n"; 
 	
+	int verification_mode = std::stoi(argv[11]);
+	std::cout << "Verification Mode: " << verification_mode << "\n";
+
 	double q_in(q_values[0]);
 	int while_counter = 0;
         double row_accum = 0;
@@ -130,7 +133,7 @@ int main(int argc, char *argv[]){
 
 	if (dimension == 2){dim_factor = grid_size;}
 
-	if (debug){
+	if (debugging_mode){
 		std::cout << "A Matrix: " << "\n"; 
 		for (int i(0); i<grid_size*dim_factor; i++){
 		for (int j(0); j < grid_size*dim_factor; j++){
@@ -151,7 +154,7 @@ int main(int argc, char *argv[]){
 
 	//iterative solver 
 	
-	double* t_sol = iterative_solver(iterative_method, A, B, t_init, eps, grid_size, dimension, scheme_order);
+	double* t_sol = iterative_solver(iterative_method, A, B, t_init, eps, grid_size, dimension, scheme_order, debugging_mode, verification_mode);
 
 	std::cout << "iter complete \n"; 
 
