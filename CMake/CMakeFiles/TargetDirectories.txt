@@ -1,3 +1,0 @@
-/home1/09461/arya_chavoshi/final-project-team1/CMake/CMakeFiles/final.dir
-/home1/09461/arya_chavoshi/final-project-team1/CMake/CMakeFiles/edit_cache.dir
-/home1/09461/arya_chavoshi/final-project-team1/CMake/CMakeFiles/rebuild_cache.dir
