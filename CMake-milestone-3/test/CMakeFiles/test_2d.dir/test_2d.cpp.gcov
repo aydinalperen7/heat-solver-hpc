@@ -1,0 +1,52 @@
+        -:    0:Source:/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/test/test_2d.cpp
+        -:    0:Graph:test_2d.gcno
+        -:    0:Data:test_2d.gcda
+        -:    0:Runs:1
+        -:    1:#include <iostream>
+        -:    2:#include <cassert>
+        -:    3:#include <cmath>  // Include your main program file here
+        -:    4:#include "hdf5.h"
+        1:    5:int main() {
+        -:    6:    // Run the main program with the specified input
+        -:    7:    // Modify the input parameters as needed
+        1:    8:    system("../src/final.exe 6 1 1 1 2 2 JACOBI 1E-12 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1");
+        -:    9:
+        -:   10:    // Open the HDF5 file and check its values
+        -:   11:    // Modify the file name as needed
+        -:   12:    // This assumes your HDF5 write function is correct
+        1:   13:    hid_t file = H5Fopen("../final.h5", H5F_ACC_RDONLY, H5P_DEFAULT);
+       1*:   14:    assert(file >= 0 && "Failed to open HDF5 file.");
+        -:   15:
+        -:   16:    // Assume your dataset is named "numerical_field"
+        1:   17:    hid_t dataset = H5Dopen2(file, "numerical_field", H5P_DEFAULT);
+       1*:   18:    assert(dataset >= 0 && "Failed to open dataset.");
+        -:   19:
+        -:   20:    // Get dataspace and datatype
+        1:   21:    hid_t dataspace = H5Dget_space(dataset);
+        1:   22:    hid_t datatype = H5Dget_type(dataset);
+        -:   23:
+        -:   24:    // Get the dimensions of the dataset
+        -:   25:    hsize_t dims[2];
+        1:   26:    H5Sget_simple_extent_dims(dataspace, dims, nullptr);
+        -:   27:
+        -:   28:    // Read data into a buffer
+       1*:   29:    double* data = new double[dims[0] * dims[1]];
+        1:   30:    H5Dread(dataset, datatype, H5S_ALL, H5S_ALL, H5P_DEFAULT, data);
+        -:   31:
+        -:   32:    // Check if all values are in the range of 1 to 10
+       37:   33:    for (hsize_t i = 0; i < dims[0] * dims[1]; ++i) {
+      36*:   34:        assert(data[i] >= 1.0 && data[i] <= 10.0 && "Value out of range.");
+        -:   35:    }
+        -:   36:
+        -:   37:    // Clean up
+        1:   38:    delete[] data;
+        1:   39:    H5Sclose(dataspace);
+        1:   40:    H5Tclose(datatype);
+        1:   41:    H5Dclose(dataset);
+        1:   42:    H5Fclose(file);
+        -:   43:
+        1:   44:    std::cout << "Test passed." << std::endl;
+        -:   45:
+        1:   46:    return 0;
+        -:   47:}
+        -:   48:

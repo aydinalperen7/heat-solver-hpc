@@ -65,6 +65,7 @@ CMAKE_BINARY_DIR = /home1/09461/arya_chavoshi/final-project-team1/CMake-mileston
 # The main recursive "all" target.
 all: CMakeFiles/test_create_matrices_1d.dir/all
 all: CMakeFiles/test_create_matrices_2d.dir/all
+all: CMakeFiles/test_2d.dir/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
@@ -74,6 +75,7 @@ preinstall:
 # The main recursive "clean" target.
 clean: CMakeFiles/test_create_matrices_1d.dir/clean
 clean: CMakeFiles/test_create_matrices_2d.dir/clean
+clean: CMakeFiles/test_2d.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -83,7 +85,7 @@ clean: CMakeFiles/test_create_matrices_2d.dir/clean
 CMakeFiles/test_create_matrices_1d.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_create_matrices_1d.dir/build.make CMakeFiles/test_create_matrices_1d.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_create_matrices_1d.dir/build.make CMakeFiles/test_create_matrices_1d.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/test/CMakeFiles --progress-num=1,2,3 "Built target test_create_matrices_1d"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/test/CMakeFiles --progress-num=3,4,5 "Built target test_create_matrices_1d"
 .PHONY : CMakeFiles/test_create_matrices_1d.dir/all
 
 # Build rule for subdir invocation for target.
@@ -109,7 +111,7 @@ CMakeFiles/test_create_matrices_1d.dir/clean:
 CMakeFiles/test_create_matrices_2d.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_create_matrices_2d.dir/build.make CMakeFiles/test_create_matrices_2d.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_create_matrices_2d.dir/build.make CMakeFiles/test_create_matrices_2d.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/test/CMakeFiles --progress-num=4,5,6 "Built target test_create_matrices_2d"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/test/CMakeFiles --progress-num=6,7,8 "Built target test_create_matrices_2d"
 .PHONY : CMakeFiles/test_create_matrices_2d.dir/all
 
 # Build rule for subdir invocation for target.
@@ -127,6 +129,32 @@ test_create_matrices_2d: CMakeFiles/test_create_matrices_2d.dir/rule
 CMakeFiles/test_create_matrices_2d.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_create_matrices_2d.dir/build.make CMakeFiles/test_create_matrices_2d.dir/clean
 .PHONY : CMakeFiles/test_create_matrices_2d.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_2d.dir
+
+# All Build rule for target.
+CMakeFiles/test_2d.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_2d.dir/build.make CMakeFiles/test_2d.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_2d.dir/build.make CMakeFiles/test_2d.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/test/CMakeFiles --progress-num=1,2 "Built target test_2d"
+.PHONY : CMakeFiles/test_2d.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_2d.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/test/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_2d.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/test/CMakeFiles 0
+.PHONY : CMakeFiles/test_2d.dir/rule
+
+# Convenience name for target.
+test_2d: CMakeFiles/test_2d.dir/rule
+.PHONY : test_2d
+
+# clean rule for target.
+CMakeFiles/test_2d.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_2d.dir/build.make CMakeFiles/test_2d.dir/clean
+.PHONY : CMakeFiles/test_2d.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

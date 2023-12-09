@@ -152,6 +152,19 @@ test_create_matrices_2d/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_create_matrices_2d.dir/build.make CMakeFiles/test_create_matrices_2d.dir/build
 .PHONY : test_create_matrices_2d/fast
 
+#=============================================================================
+# Target rules for targets named test_2d
+
+# Build rule for target.
+test_2d: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_2d
+.PHONY : test_2d
+
+# fast build rule for target.
+test_2d/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_2d.dir/build.make CMakeFiles/test_2d.dir/build
+.PHONY : test_2d/fast
+
 # target to build an object file
 home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_create_matrices_1d.dir/build.make CMakeFiles/test_create_matrices_1d.dir/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.o
@@ -181,6 +194,21 @@ home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matri
 home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_create_matrices_2d.dir/build.make CMakeFiles/test_create_matrices_2d.dir/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.s
 .PHONY : home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.s
+
+# target to build an object file
+test_2d.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_2d.dir/build.make CMakeFiles/test_2d.dir/test_2d.o
+.PHONY : test_2d.o
+
+# target to preprocess a source file
+test_2d.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_2d.dir/build.make CMakeFiles/test_2d.dir/test_2d.i
+.PHONY : test_2d.i
+
+# target to generate assembly for a file
+test_2d.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_2d.dir/build.make CMakeFiles/test_2d.dir/test_2d.s
+.PHONY : test_2d.s
 
 # target to build an object file
 test_create_matrices_1d.o:
@@ -221,6 +249,7 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... test_2d"
 	@echo "... test_create_matrices_1d"
 	@echo "... test_create_matrices_2d"
 	@echo "... home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.o"
@@ -229,6 +258,9 @@ help:
 	@echo "... home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.o"
 	@echo "... home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.i"
 	@echo "... home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.s"
+	@echo "... test_2d.o"
+	@echo "... test_2d.i"
+	@echo "... test_2d.s"
 	@echo "... test_create_matrices_1d.o"
 	@echo "... test_create_matrices_1d.i"
 	@echo "... test_create_matrices_1d.s"
