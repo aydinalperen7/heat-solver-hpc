@@ -1,0 +1,135 @@
+        -:    0:Source:/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.cpp
+        -:    0:Graph:create_matrices_1d.cpp.gcno
+        -:    0:Data:create_matrices_1d.cpp.gcda
+        -:    0:Runs:1
+        -:    1:#include<iostream>
+        -:    2:#include<vector>
+    #####:    3:double** create_A_1d_2nd_order(int grid_size){
+        -:    4:
+    #####:    5:double** A = 0; 
+    #####:    6:A=new double*[grid_size]; 
+        -:    7:
+        -:    8://init A 
+    #####:    9:for (int i(0); i<grid_size; i++){
+    #####:   10:	A[i] = new double[grid_size]; 
+    #####:   11:	for (int j(0); j<grid_size; j++){
+    #####:   12:	A[i][j] =0; 
+        -:   13:	}
+        -:   14:}
+        -:   15:
+        -:   16://fill A 
+    #####:   17:A[0][0]=1.0; 
+    #####:   18:A[grid_size-1][grid_size-1]=1.0; 
+        -:   19:
+    #####:   20:for (int i(1); i<grid_size-1; i++){
+    #####:   21:A[i][i-1]=1.0;
+    #####:   22:A[i][i] = -2.0;
+    #####:   23:A[i][i+1]=1.0; 
+        -:   24:}
+        -:   25:
+    #####:   26:return A; 
+        -:   27:}
+        -:   28:
+        -:   29:
+    #####:   30:double** create_A_1d_4th_order(int grid_size){
+    #####:   31:double** A = 0;
+    #####:   32:A=new double*[grid_size];
+        -:   33:
+        -:   34://init A
+    #####:   35:for (int i(0); i<grid_size; i++){
+    #####:   36:        A[i] = new double[grid_size];
+    #####:   37:        for (int j(0); j<grid_size; j++){
+    #####:   38:        A[i][j] =0;
+        -:   39:        }
+        -:   40:}
+        -:   41:
+        -:   42://fill A
+    #####:   43:A[0][0]=1.0;
+    #####:   44:A[grid_size-1][grid_size-1]=1.0;
+        -:   45:
+        -:   46:
+    #####:   47:for (int i(1); i<grid_size-1; i++){
+    #####:   48:        if (i==1){
+    #####:   49:                A[i][i-1] = 16.0;
+    #####:   50:                A[i][i] = -30.0;
+    #####:   51:                A[i][i+1] = 16.0;
+    #####:   52:                A[i][i+2] = -1;
+        -:   53:        }
+    #####:   54:        else if (i == grid_size-2){
+    #####:   55:                A[i][i-2] = -1.0;
+    #####:   56:                A[i][i-1] = 16.0;
+    #####:   57:                A[i][i] = -30.0;
+    #####:   58:                A[i][i+1] = 16;
+        -:   59:        }
+        -:   60:        else{
+    #####:   61:                A[i][i-2] = -1;
+    #####:   62:                A[i][i-1] = 16.0;
+    #####:   63:                A[i][i] = -30.0;
+    #####:   64:                A[i][i+1] = 16.0;
+    #####:   65:                A[i][i+2] = -1;
+        -:   66:        }}
+        -:   67:
+    #####:   68:return A; 
+        -:   69:}
+        -:   70:
+    #####:   71:double** create_A_matrix_1D(int grid_size, int order){ 
+        -:   72:
+    #####:   73:if (order == 2){
+    #####:   74:return create_A_1d_2nd_order(grid_size);
+        -:   75:}
+    #####:   76:return create_A_1d_4th_order(grid_size);
+        -:   77:}
+        -:   78:
+    #####:   79:double* create_B_1d_2nd_order(int grid_size, double t0, double t1, std::vector<double> q_values, double k){
+        -:   80:
+    #####:   81:	double dx = 1.0/grid_size; 
+        -:   82:
+    #####:   83:	double* B_mat = new double[grid_size];
+        -:   84:
+    #####:   85:	for (int i(0); i< grid_size; i++){
+    #####:   86:                B_mat[i] = -q_values[i]*dx*dx/k;
+        -:   87:        }
+        -:   88:
+    #####:   89:        B_mat[0] = t0;
+    #####:   90:        B_mat[grid_size-1] = t1;	
+        -:   91:
+    #####:   92:	return B_mat; 
+        -:   93:
+        -:   94:}
+        -:   95:
+        -:   96:
+        -:   97:
+    #####:   98:double* create_B_1d_4th_order(int grid_size, double t0, double t1, std::vector<double> q_values, double k){
+        -:   99:
+        -:  100:
+    #####:  101:        double dx = 1.0/grid_size;
+        -:  102:
+    #####:  103:        double* B_mat = new double[grid_size];
+        -:  104:
+    #####:  105:        for (int i(0); i< grid_size; i++){
+    #####:  106:                B_mat[i] = -q_values[i]*dx*dx*12/k;
+        -:  107:        }
+        -:  108:
+    #####:  109:        B_mat[0] = t0;
+    #####:  110:        B_mat[grid_size-1] = t1;
+        -:  111:        // Accomodate ghost nodes
+    #####:  112:        B_mat[1] += t0;
+    #####:  113:        B_mat[grid_size-2] += t1;
+        -:  114:
+    #####:  115:        return B_mat;
+        -:  116:
+        -:  117:}
+        -:  118:
+        -:  119:
+    #####:  120:double* create_B_matrix_1D(int grid_size, double t0, double t1, std::vector<double> q_vals, int order, double k){
+    #####:  121:if (order ==2){
+    #####:  122:return create_B_1d_2nd_order(grid_size, t0, t1, q_vals, k);
+        -:  123:}
+    #####:  124:return create_B_1d_4th_order(grid_size, t0, t1, q_vals, k);
+        -:  125:
+        -:  126:}
+        -:  127:
+        -:  128:
+        -:  129:
+        -:  130:
+        -:  131:

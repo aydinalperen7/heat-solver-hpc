@@ -39,7 +39,7 @@ endif()
 
 # Set default install directory permissions.
 if(NOT DEFINED CMAKE_OBJDUMP)
-  set(CMAKE_OBJDUMP "/opt/apps/gcc/9.4.0/bin/objdump")
+  set(CMAKE_OBJDUMP "/opt/apps/gcc/11.2.0/bin/objdump")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)

@@ -1,0 +1,257 @@
+        -:    0:Source:/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/hdf-main.cpp
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:2
+        -:    1:#include"create_matrices_1d.h"
+        -:    2:#include"create_matrices_2d.h"
+        -:    3:#include"iterative_methods.h"
+        -:    4:#include<iostream>
+        -:    5:#include <cmath>
+        -:    6:#include <string>
+        -:    7:#include <fstream>     
+        -:    8:#include<bits/stdc++.h>
+        -:    9:#include "hdf5.h"
+        -:   10:using namespace std;
+        2:   11:void write_to_hdf5_2d(double* t_sol, int grid_size, int dimension) {
+        2:   12:    std::cout<<"entering right";
+        -:   13:    hid_t file, dataset, dataspace;
+        -:   14:    hsize_t dimsf[2];
+        -:   15:    herr_t status;
+        -:   16:
+        -:   17:    // Initialize data buffer
+       2*:   18:    double* data = new double[grid_size*grid_size];
+        2:   19:    std::fill(data, data + grid_size * grid_size, 0.0);
+        -:   20:    // Fill data buffer
+       14:   21:    for (int j = 0; j < grid_size; j++) {
+       84:   22:        for (int i = 0; i < grid_size; i++) {
+       72:   23:            data[j*grid_size+i] = t_sol[j * grid_size + i];
+        -:   24:        }
+        -:   25:    }
+       14:   26:    for (int j = 0; j < grid_size; j++) {
+       84:   27:        for (int i = 0; i < grid_size; i++) {
+       72:   28:            std::cout<< data[j*grid_size+i]<<" ";
+        -:   29:        }
+       12:   30:std::cout << "\n"; 
+        -:   31:    }
+        -:   32:
+        -:   33:    // Create a new HDF5 file with default properties
+        2:   34:    file = H5Fcreate("final.h5", H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
+        -:   35:
+        2:   36:    dimsf[0] = grid_size;
+        2:   37:    dimsf[1] = grid_size;
+        2:   38:    dataspace = H5Screate_simple(2, dimsf,NULL);
+        -:   39:
+        -:   40:    // Create dataset using defined dataspace and default properties
+        2:   41:    dataset = H5Dcreate(file, "numerical_field", H5T_NATIVE_DOUBLE, dataspace, H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
+        -:   42:
+        -:   43:    // Write the data to the dataset using default transfer properties
+        2:   44:    H5Dwrite(dataset,H5T_NATIVE_DOUBLE, H5S_ALL, H5S_ALL, H5P_DEFAULT, data);
+        -:   45:
+        -:   46:    // Close resources
+        2:   47:    H5Sclose(dataspace);
+        2:   48:    H5Dclose(dataset);
+        2:   49:    H5Fclose(file);
+        -:   50:
+        -:   51:    // Cleanup
+        -:   52:    
+        2:   53:}
+    #####:   54:void write_to_hdf5_1d(double* t_sol, int grid_size, int dimension) {
+        -:   55:    hid_t file, dataset, dataspace;
+        -:   56:    hsize_t dimsf[1];
+        -:   57:    herr_t status;
+        -:   58:
+        -:   59:    // Initialize data buffer
+    #####:   60:    double* data = new double[grid_size];
+        -:   61:
+        -:   62:    
+        -:   63:    // Fill data buffer
+    #####:   64:    for (int j = 0; j < grid_size; j++) {
+    #####:   65:        data[j] = t_sol[j];
+        -:   66:        
+        -:   67:        
+        -:   68:        }
+        -:   69:    
+        -:   70:
+        -:   71:    // Create a new HDF5 file with default properties
+    #####:   72:    file = H5Fcreate("data.h5", H5F_ACC_TRUNC, H5P_DEFAULT, H5P_DEFAULT);
+        -:   73:
+    #####:   74:    dimsf[1] = grid_size;
+    #####:   75:    dataspace = H5Screate_simple(1, dimsf, NULL);
+        -:   76:
+        -:   77:    // Create dataset using defined dataspace and default properties
+    #####:   78:    dataset = H5Dcreate2(file, "my_variable", H5T_NATIVE_DOUBLE, dataspace, H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
+        -:   79:
+        -:   80:    // Write the data to the dataset using default transfer properties
+    #####:   81:    status = H5Dwrite(dataset, H5T_NATIVE_DOUBLE, H5S_ALL, H5S_ALL, H5P_DEFAULT, data);
+        -:   82:
+        -:   83:    // Close resources
+    #####:   84:    H5Sclose(dataspace);
+    #####:   85:    H5Dclose(dataset);
+    #####:   86:    H5Fclose(file);
+        -:   87:
+        -:   88:    // Cleanup
+    #####:   89:}
+        -:   90:
+        -:   91:
+        2:   92:int main(int argc, char *argv[]){
+        -:   93:
+        -:   94:	//load the input arguments 
+        -:   95:	
+        2:   96:	std::cout << "number of args: " << argc;
+        -:   97:	clock_t start_time, break_1_time, break_2_time, break_3_time, end_time;
+        -:   98:
+        2:   99:        start_time = clock();
+        -:  100:
+        2:  101:	int grid_size = stoi(argv[1]);
+        2:  102:	std::cout << "grid size: " << grid_size << "\n";
+        -:  103:
+        -:  104:	//input variables
+        -:  105:	//number of points in the grid
+        -:  106:	// int grid_size = 100;
+        -:  107:	// thermal conductivity
+        -:  108:	double k;
+        2:  109:        k = std::stod(argv[4]);
+        2:  110:	std::cout << "k: " << k << "\n";
+        -:  111:
+        -:  112:	//init temp profile
+        -:  113:	double t0, t1;
+        -:  114:
+        2:  115:	t0 = std::stod(argv[2]);
+        2:  116:	t1 = std::stod(argv[3]);
+        -:  117:
+        2:  118:	std::cout << "t0: " << t0 << "\n";
+        2:  119:	std::cout << "t1: " << t1 << "\n";
+        -:  120:	// choice of iterative method
+        -:  121:	//std::string iterative_method = "jacobi";
+        -:  122:
+        -:  123:	int dimension; 
+        2:  124:	dimension = std::stoi(argv[5]); 
+        2:  125:	std::cout << "Dimension: " << dimension << "\n";
+        -:  126:
+        2:  127:	std::string iterative_method;
+        2:  128:	iterative_method = argv[7];
+        2:  129:        std::cout << "iterative method: " << iterative_method << "\n";
+        -:  130:
+        -:  131:
+        -:  132:	// std::string scheme_order = "second";
+        -:  133:        int scheme_order;
+        2:  134:	scheme_order = std::stoi(argv[6]);
+        2:  135:	std::cout << "schme_order: " << scheme_order << "\n";
+        -:  136:
+        -:  137:
+        -:  138:	//eps-tolerance for convergence
+        -:  139:	double eps;
+        2:  140:	eps = std::stod(argv[8]);
+        2:  141:	std::cout << "tolerance: " << eps << "\n";
+        -:  142:
+        2:  143:	std::string q_string;
+        2:  144:	q_string = argv[9];
+        -:  145:
+        -:  146:
+        2:  147:	std::istringstream iss(q_string);
+        2:  148:	std::vector<double> q_values;
+        -:  149:	double num;
+       74:  150:	while (iss >> num){
+       72:  151:	q_values.push_back(num);
+       72:  152:	iss.ignore();
+        -:  153:	}
+        -:  154:
+        -:  155:
+        2:  156:	int debug = std::stoi(argv[10]); 
+        2:  157:	std::cout << "Debugging Mode: " << debug << "\n"; 
+        -:  158:	
+        2:  159:	double q_in(q_values[0]);
+        2:  160:	int while_counter = 0;
+        2:  161:        double row_accum = 0;
+        2:  162:        double t_av(0.0);
+        -:  163:
+        -:  164:	double dx;
+        2:  165:	double* t_init= 0; 
+        -:  166:	
+        2:  167:	dx = 1.0/(grid_size-1);
+        -:  168:
+       2*:  169:	t_init = new double[grid_size]; 
+        2:  170:	t_init[0] = t0;
+        2:  171:        t_init[grid_size-1] = t1;
+        -:  172:
+        -:  173:	
+        -:  174:
+        -:  175:
+        -:  176:	//Loading the A, B matrices based on the scheme and the dimension.  
+        -:  177:	
+        -:  178:
+        2:  179:	std::vector<std::vector<double>> A; 
+        2:  180:	std::vector<double> B; 
+        -:  181:
+        -:  182:
+        2:  183:	if (dimension == 1){
+        -:  184:		
+    #####:  185:		double** A_mat  = create_A_matrix_1D(grid_size, scheme_order); 
+    #####:  186:	      	double* B_mat = create_B_matrix_1D(grid_size, t0, t1, q_values, scheme_order, k);
+        -:  187:		//convert to vectors 
+        -:  188:
+    #####:  189:		for (int i(0); i<grid_size; i++){
+    #####:  190:		A.push_back(std::vector<double>()); 
+    #####:  191:			for(int j(0); j<grid_size; j++){
+    #####:  192:			A[i].push_back(A_mat[i][j]);
+        -:  193:		}
+    #####:  194:		B.push_back(B_mat[i]); 
+        -:  195:		}
+        -:  196:		
+        -:  197:	}
+        2:  198:	else if (dimension == 2 and scheme_order == 2){
+        -:  199:
+        2:  200:	A = Laplacian2d(grid_size, grid_size); 
+        2:  201:	B = build_rhs_2d(grid_size, grid_size, k, t1, dx, q_values); 
+        -:  202:	}
+    #####:  203:	else if (dimension == 2 and scheme_order == 4){
+    #####:  204:	auto results = matrices_A_B_4th_order(grid_size, 1, t1, q_values);
+    #####:  205:	A = results.first; 
+    #####:  206:	B = results.second; 
+    #####:  207:	}
+        -:  208:
+        -:  209:	
+        2:  210:	int dim_factor = 1; 
+        -:  211:
+        2:  212:	if (dimension == 2){dim_factor = grid_size;}
+        -:  213:
+        2:  214:	if (debug){
+        2:  215:		std::cout << "A Matrix: " << "\n"; 
+       74:  216:		for (int i(0); i<grid_size*dim_factor; i++){
+     2664:  217:		for (int j(0); j < grid_size*dim_factor; j++){
+     2592:  218:			std::cout << A[i][j] << " "; 
+        -:  219:		}
+       72:  220:		std::cout << "\n"; 
+        -:  221:
+        -:  222:		}
+        -:  223:
+        2:  224:		std::cout << "B Matrix: " << "\n"; 
+       74:  225:		for (int i(0); i<grid_size*dim_factor; i++){
+       72:  226:			std:: cout << B[i] << " "; 
+        -:  227:		}
+        -:  228:
+        2:  229:		std:: cout << "\n"; 
+        -:  230:	
+        -:  231:	}
+        -:  232:
+        -:  233:	//iterative solver 
+        -:  234:	
+        2:  235:	double* t_sol = iterative_solver(iterative_method, A, B, t_init, eps, grid_size, dimension, scheme_order);
+        2:  236:	if (dimension == 1){
+    #####:  237:	    write_to_hdf5_1d(t_sol, grid_size, dimension);
+        -:  238:	}
+        2:  239:	if (dimension == 2){
+        2:  240:	    write_to_hdf5_2d(t_sol, grid_size, dimension);
+        -:  241:	}
+        -:  242:	
+        2:  243:	std::cout << "iter complete \n"; 
+        -:  244:
+       74:  245:	for (int i(0); i< grid_size*dim_factor; i++){
+       72:  246:		std::cout << t_sol[i] << " "; 
+        -:  247:	}
+        2:  248:	std::cout << "\n"; 
+        -:  249:
+        2:  250:	return 0; 
+        2:  251:	}
+        -:  252:	
+        -:  253:

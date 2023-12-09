@@ -73,57 +73,57 @@ CMakeFiles/final.exe.dir/src/hdf-main.cpp.o: CMakeFiles/final.exe.dir/flags.make
 CMakeFiles/final.exe.dir/src/hdf-main.cpp.o: src/hdf-main.cpp
 CMakeFiles/final.exe.dir/src/hdf-main.cpp.o: CMakeFiles/final.exe.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/final.exe.dir/src/hdf-main.cpp.o"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/final.exe.dir/src/hdf-main.cpp.o -MF CMakeFiles/final.exe.dir/src/hdf-main.cpp.o.d -o CMakeFiles/final.exe.dir/src/hdf-main.cpp.o -c /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/hdf-main.cpp
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/final.exe.dir/src/hdf-main.cpp.o -MF CMakeFiles/final.exe.dir/src/hdf-main.cpp.o.d -o CMakeFiles/final.exe.dir/src/hdf-main.cpp.o -c /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/hdf-main.cpp
 
 CMakeFiles/final.exe.dir/src/hdf-main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/final.exe.dir/src/hdf-main.cpp.i"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/hdf-main.cpp > CMakeFiles/final.exe.dir/src/hdf-main.cpp.i
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/hdf-main.cpp > CMakeFiles/final.exe.dir/src/hdf-main.cpp.i
 
 CMakeFiles/final.exe.dir/src/hdf-main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/final.exe.dir/src/hdf-main.cpp.s"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/hdf-main.cpp -o CMakeFiles/final.exe.dir/src/hdf-main.cpp.s
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/hdf-main.cpp -o CMakeFiles/final.exe.dir/src/hdf-main.cpp.s
 
 CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o: CMakeFiles/final.exe.dir/flags.make
 CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o: src/create_matrices_1d.cpp
 CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o: CMakeFiles/final.exe.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o -MF CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o.d -o CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o -c /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.cpp
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o -MF CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o.d -o CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o -c /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.cpp
 
 CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.i"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.cpp > CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.i
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.cpp > CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.i
 
 CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.s"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.cpp -o CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.s
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_1d.cpp -o CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.s
 
 CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o: CMakeFiles/final.exe.dir/flags.make
 CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o: src/create_matrices_2d.cpp
 CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o: CMakeFiles/final.exe.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o -MF CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o.d -o CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o -c /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.cpp
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o -MF CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o.d -o CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o -c /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.cpp
 
 CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.i"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.cpp > CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.i
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.cpp > CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.i
 
 CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.s"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.cpp -o CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.s
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/create_matrices_2d.cpp -o CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.s
 
 CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o: CMakeFiles/final.exe.dir/flags.make
 CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o: src/iterative_methods.cpp
 CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o: CMakeFiles/final.exe.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o -MF CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o.d -o CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o -c /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/iterative_methods.cpp
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o -MF CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o.d -o CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o -c /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/iterative_methods.cpp
 
 CMakeFiles/final.exe.dir/src/iterative_methods.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/final.exe.dir/src/iterative_methods.cpp.i"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/iterative_methods.cpp > CMakeFiles/final.exe.dir/src/iterative_methods.cpp.i
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/iterative_methods.cpp > CMakeFiles/final.exe.dir/src/iterative_methods.cpp.i
 
 CMakeFiles/final.exe.dir/src/iterative_methods.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/final.exe.dir/src/iterative_methods.cpp.s"
-	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpiicpc $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/iterative_methods.cpp -o CMakeFiles/final.exe.dir/src/iterative_methods.cpp.s
+	/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/mpicxx $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home1/09461/arya_chavoshi/final-project-team1/CMake-milestone-3/src/iterative_methods.cpp -o CMakeFiles/final.exe.dir/src/iterative_methods.cpp.s
 
 # Object files for target final.exe
 final_exe_OBJECTS = \
@@ -140,11 +140,12 @@ final.exe: CMakeFiles/final.exe.dir/src/create_matrices_1d.cpp.o
 final.exe: CMakeFiles/final.exe.dir/src/create_matrices_2d.cpp.o
 final.exe: CMakeFiles/final.exe.dir/src/iterative_methods.cpp.o
 final.exe: CMakeFiles/final.exe.dir/build.make
-final.exe: /scratch/tacc/apps/intel19/impi19_0/petsc/3.19/milan/lib/libhdf5.so
+final.exe: /scratch/tacc/apps/gcc11_2/impi19_0/petsc/3.19/milan/lib/libhdf5.so
 final.exe: /usr/lib64/libz.so
 final.exe: /usr/lib64/libdl.so
 final.exe: /usr/lib64/libm.so
-final.exe: /scratch/tacc/apps/intel19/impi19_0/petsc/3.19/milan/lib/libhdf5.so
+final.exe: /usr/lib64/libm.so
+final.exe: /scratch/tacc/apps/gcc11_2/impi19_0/petsc/3.19/milan/lib/libhdf5.so
 final.exe: /usr/lib64/libz.so
 final.exe: /usr/lib64/libdl.so
 final.exe: /usr/lib64/libm.so
