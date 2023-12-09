@@ -157,8 +157,8 @@ int main(int argc,char **args)
   ierr = VecAssemblyBegin(b);CHKERRQ(ierr);
   ierr = VecAssemblyEnd(b);CHKERRQ(ierr);
   
-  displayVector(b, "b");
-  displayMatrix(A, "A");
+  //displayVector(b, "b");
+  //displayMatrix(A, "A");
 
   /* solve linear system */
   ierr = KSPCreate(PETSC_COMM_WORLD,&ksp);CHKERRQ(ierr);
@@ -166,7 +166,10 @@ int main(int argc,char **args)
   ierr = KSPSetTolerances(ksp, 1e-12, PETSC_DEFAULT, PETSC_DEFAULT, PETSC_DEFAULT);CHKERRQ(ierr);
   ierr = KSPSetType(ksp, KSPGMRES);
   ierr = KSPSetFromOptions(ksp);CHKERRQ(ierr);
+  PetscLogDouble startTime, endTime;
+  PetscTime(&startTime);
   ierr = KSPSolve(ksp,b,x);CHKERRQ(ierr);
+  PetscTime(&endTime);
 
   PetscErrorCode reason;
   PetscInt nits;
@@ -179,7 +182,8 @@ int main(int argc,char **args)
     printf("Converged after %i iterations with a norm of the residual residual equal to %g\n", nits, rnorm);
   else
     printf("Did not converge after %i iterations\n", nits);
-
+  
+  printf("Solver runtime: %f seconds\n", (double)(endTime - startTime));
 
   /* output solution */
   ierr = OutputSolution(n,&x);CHKERRQ(ierr);
