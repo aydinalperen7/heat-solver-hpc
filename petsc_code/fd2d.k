@@ -210,7 +210,7 @@ int main(int argc,char **args)
 
    printf("Did not converge after %i iterations\n", nits);
 
-
+  printf("Solver runtime: %f seconds\n", (double)(endTime - startTime));
 
   /* output solution */
   ierr = OutputSolution(n,&x);CHKERRQ(ierr);
