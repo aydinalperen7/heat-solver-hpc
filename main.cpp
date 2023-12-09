@@ -101,6 +101,9 @@ int main(int argc, char *argv[]){
 	std::vector<std::vector<double>> A; 
 	std::vector<double> B; 
 
+	clock_t t2, t3, t4, t5; 
+
+	t2 = clock(); 
 
 	if (dimension == 1){
 		
@@ -152,6 +155,7 @@ int main(int argc, char *argv[]){
 	
 	}
 
+	t3 = clock(); 
 	//iterative solver 
 	
 	double* t_sol = iterative_solver(iterative_method, A, B, t_init, eps, grid_size, dimension, scheme_order, debugging_mode, verification_mode);
@@ -162,6 +166,19 @@ int main(int argc, char *argv[]){
 		std::cout << t_sol[i] << " "; 
 	}
 	std::cout << "\n"; 
+
+
+	t4 = clock(); 
+
+
+	double mat_time = double(t3 - t2) / double(CLOCKS_PER_SEC);
+	double iter_time = double(t4-t3)/double(CLOCKS_PER_SEC); 
+
+	if (debugging_mode){
+		std::cout << "It took " << mat_time << " secs to create the matrices. \n"; 
+		std::cout << "It took " << iter_time << " secs to converge in the iterative scheme. \n"; 
+	}
+
 
 	return 0; 
 	}
