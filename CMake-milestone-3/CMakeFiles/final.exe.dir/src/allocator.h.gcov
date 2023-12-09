@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/bits/allocator.h
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// Allocators -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2001-2021 Free Software Foundation, Inc.
@@ -169,30 +169,26 @@
         -:  165:      // _GLIBCXX_RESOLVE_LIB_DEFECTS
         -:  166:      // 3035. std::allocator's constructors should be constexpr
         -:  167:      _GLIBCXX20_CONSTEXPR
-       74:  168:      allocator() _GLIBCXX_NOTHROW { }
+       18:  168:      allocator() _GLIBCXX_NOTHROW { }
 ------------------
-_ZNSaIiEC2Ev:
-       72:  168:      allocator() _GLIBCXX_NOTHROW { }
+_ZNSaISt6vectorIdSaIdEEEC2Ev:
+        6:  168:      allocator() _GLIBCXX_NOTHROW { }
 ------------------
-_ZNSaISt6vectorIiSaIiEEEC2Ev:
-        2:  168:      allocator() _GLIBCXX_NOTHROW { }
+_ZNSaIdEC2Ev:
+       12:  168:      allocator() _GLIBCXX_NOTHROW { }
 ------------------
         -:  169:
         -:  170:      _GLIBCXX20_CONSTEXPR
-     270*:  171:      allocator(const allocator& __a) _GLIBCXX_NOTHROW
-     270*:  172:      : __allocator_base<_Tp>(__a) { }
-------------------
-_ZNSaIiEC2ERKS_:
-      270:  171:      allocator(const allocator& __a) _GLIBCXX_NOTHROW
-      270:  172:      : __allocator_base<_Tp>(__a) { }
-------------------
-_ZNSaIdEC2ERKS_:
-    #####:  171:      allocator(const allocator& __a) _GLIBCXX_NOTHROW
-    #####:  172:      : __allocator_base<_Tp>(__a) { }
+      708:  171:      allocator(const allocator& __a) _GLIBCXX_NOTHROW
+      708:  172:      : __allocator_base<_Tp>(__a) { }
 ------------------
 _ZNSaISt6vectorIdSaIdEEEC2ERKS2_:
-    #####:  171:      allocator(const allocator& __a) _GLIBCXX_NOTHROW
-    #####:  172:      : __allocator_base<_Tp>(__a) { }
+       24:  171:      allocator(const allocator& __a) _GLIBCXX_NOTHROW
+       24:  172:      : __allocator_base<_Tp>(__a) { }
+------------------
+_ZNSaIdEC2ERKS_:
+      684:  171:      allocator(const allocator& __a) _GLIBCXX_NOTHROW
+      684:  172:      : __allocator_base<_Tp>(__a) { }
 ------------------
         -:  173:
         -:  174:#if __cplusplus >= 201103L
@@ -207,19 +203,13 @@ _ZNSaISt6vectorIdSaIdEEEC2ERKS2_:
         -:  183:#if __cpp_constexpr_dynamic_alloc
         -:  184:      constexpr
         -:  185:#endif
-     344*:  186:      ~allocator() _GLIBCXX_NOTHROW { }
-------------------
-_ZNSaIdED2Ev:
-    #####:  186:      ~allocator() _GLIBCXX_NOTHROW { }
+      726:  186:      ~allocator() _GLIBCXX_NOTHROW { }
 ------------------
 _ZNSaISt6vectorIdSaIdEEED2Ev:
-    #####:  186:      ~allocator() _GLIBCXX_NOTHROW { }
+       30:  186:      ~allocator() _GLIBCXX_NOTHROW { }
 ------------------
-_ZNSaIiED2Ev:
-      342:  186:      ~allocator() _GLIBCXX_NOTHROW { }
-------------------
-_ZNSaISt6vectorIiSaIiEEED2Ev:
-        2:  186:      ~allocator() _GLIBCXX_NOTHROW { }
+_ZNSaIdED2Ev:
+      696:  186:      ~allocator() _GLIBCXX_NOTHROW { }
 ------------------
         -:  187:
         -:  188:#if __cplusplus > 201703L
@@ -255,8 +245,17 @@ _ZNSaISt6vectorIiSaIiEEED2Ev:
         -:  218:
         -:  219:#if __cpp_impl_three_way_comparison < 201907L
         -:  220:      friend _GLIBCXX20_CONSTEXPR bool
-        -:  221:      operator!=(const allocator&, const allocator&) _GLIBCXX_NOTHROW
-        -:  222:      { return false; }
+    #####:  221:      operator!=(const allocator&, const allocator&) _GLIBCXX_NOTHROW
+    #####:  222:      { return false; }
+------------------
+_ZStneRKSaIdES1_:
+    #####:  221:      operator!=(const allocator&, const allocator&) _GLIBCXX_NOTHROW
+    #####:  222:      { return false; }
+------------------
+_ZStneRKSaISt6vectorIdSaIdEEES4_:
+    #####:  221:      operator!=(const allocator&, const allocator&) _GLIBCXX_NOTHROW
+    #####:  222:      { return false; }
+------------------
         -:  223:#endif
         -:  224:
         -:  225:      // Inherit everything else.

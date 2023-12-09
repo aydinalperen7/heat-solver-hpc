@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/bits/basic_string.tcc
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// Components for manipulating sequences of characters -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 1997-2021 Free Software Foundation, Inc.
@@ -207,6 +207,36 @@
         -:  203:  template<typename _CharT, typename _Traits, typename _Alloc>
         -:  204:    template<typename _InIterator>
         -:  205:      void
+      24*:  206:      basic_string<_CharT, _Traits, _Alloc>::
+        -:  207:      _M_construct(_InIterator __beg, _InIterator __end,
+        -:  208:		   std::forward_iterator_tag)
+        -:  209:      {
+        -:  210:	// NB: Not required, but considered best practice.
+      24*:  211:	if (__gnu_cxx::__is_null_pointer(__beg) && __beg != __end)
+    #####:  212:	  std::__throw_logic_error(__N("basic_string::"
+        -:  213:				       "_M_construct null not valid"));
+        -:  214:
+      24*:  215:	size_type __dnew = static_cast<size_type>(std::distance(__beg, __end));
+        -:  216:
+      24*:  217:	if (__dnew > size_type(_S_local_capacity))
+        -:  218:	  {
+    #####:  219:	    _M_data(_M_create(__dnew, size_type(0)));
+    #####:  220:	    _M_capacity(__dnew);
+        -:  221:	  }
+        -:  222:
+        -:  223:	// Check for out_of_range and length_error exceptions.
+        -:  224:	__try
+      24*:  225:	  { this->_S_copy_chars(_M_data(), __beg, __end); }
+    =====:  226:	__catch(...)
+        -:  227:	  {
+    =====:  228:	    _M_dispose();
+    =====:  229:	    __throw_exception_again;
+        -:  230:	  }
+        -:  231:
+      24*:  232:	_M_set_length(__dnew);
+      24*:  233:      }
+------------------
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPcEEvT_S7_St20forward_iterator_tag:
     #####:  206:      basic_string<_CharT, _Traits, _Alloc>::
         -:  207:      _M_construct(_InIterator __beg, _InIterator __end,
         -:  208:		   std::forward_iterator_tag)
@@ -235,6 +265,37 @@
         -:  231:
     #####:  232:	_M_set_length(__dnew);
     #####:  233:      }
+------------------
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructIPKcEEvT_S8_St20forward_iterator_tag:
+       24:  206:      basic_string<_CharT, _Traits, _Alloc>::
+        -:  207:      _M_construct(_InIterator __beg, _InIterator __end,
+        -:  208:		   std::forward_iterator_tag)
+        -:  209:      {
+        -:  210:	// NB: Not required, but considered best practice.
+      24*:  211:	if (__gnu_cxx::__is_null_pointer(__beg) && __beg != __end)
+    #####:  212:	  std::__throw_logic_error(__N("basic_string::"
+        -:  213:				       "_M_construct null not valid"));
+        -:  214:
+       24:  215:	size_type __dnew = static_cast<size_type>(std::distance(__beg, __end));
+        -:  216:
+       24:  217:	if (__dnew > size_type(_S_local_capacity))
+        -:  218:	  {
+    #####:  219:	    _M_data(_M_create(__dnew, size_type(0)));
+    #####:  220:	    _M_capacity(__dnew);
+        -:  221:	  }
+        -:  222:
+        -:  223:	// Check for out_of_range and length_error exceptions.
+        -:  224:	__try
+       24:  225:	  { this->_S_copy_chars(_M_data(), __beg, __end); }
+    =====:  226:	__catch(...)
+        -:  227:	  {
+    =====:  228:	    _M_dispose();
+    =====:  229:	    __throw_exception_again;
+        -:  230:	  }
+        -:  231:
+       24:  232:	_M_set_length(__dnew);
+       24:  233:      }
+------------------
         -:  234:
         -:  235:  template<typename _CharT, typename _Traits, typename _Alloc>
         -:  236:    void

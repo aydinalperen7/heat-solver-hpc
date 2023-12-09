@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/bits/basic_string.h
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// Components for manipulating sequences of characters -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 1997-2021 Free Software Foundation, Inc.
@@ -534,14 +534,14 @@
         -:  530:      // 3076. basic_string CTAD ambiguity
         -:  531:      template<typename = _RequireAllocator<_Alloc>>
         -:  532:#endif
-        -:  533:      basic_string(const _CharT* __s, const _Alloc& __a = _Alloc())
-        -:  534:      : _M_dataplus(_M_local_data(), __a)
+       24:  533:      basic_string(const _CharT* __s, const _Alloc& __a = _Alloc())
+       24:  534:      : _M_dataplus(_M_local_data(), __a)
         -:  535:      {
-        -:  536:	const _CharT* __end = __s ? __s + traits_type::length(__s)
+      24*:  536:	const _CharT* __end = __s ? __s + traits_type::length(__s)
         -:  537:	  // We just need a non-null pointer here to get an exception:
         -:  538:	  : reinterpret_cast<const _CharT*>(__alignof__(_CharT));
-        -:  539:	_M_construct(__s, __end, random_access_iterator_tag());
-        -:  540:      }
+       24:  539:	_M_construct(__s, __end, random_access_iterator_tag());
+       24:  540:      }
         -:  541:
         -:  542:      /**
         -:  543:       *  @brief  Construct string as multiple characters.
@@ -6248,9 +6248,9 @@
         -: 6244:   */
         -: 6245:  template<typename _CharT, typename _Traits, typename _Alloc>
         -: 6246:    inline bool
-        6: 6247:    operator==(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+        -: 6247:    operator==(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
         -: 6248:	       const _CharT* __rhs)
-        6: 6249:    { return __lhs.compare(__rhs) == 0; }
+        -: 6249:    { return __lhs.compare(__rhs) == 0; }
         -: 6250:
         -: 6251:#if __cpp_lib_three_way_comparison
         -: 6252:  /**
@@ -6619,9 +6619,9 @@
         -: 6615:#if _GLIBCXX_USE_C99_STDLIB
         -: 6616:  // 21.4 Numeric Conversions [string.conversions].
         -: 6617:  inline int
-        -: 6618:  stoi(const string& __str, size_t* __idx = 0, int __base = 10)
-        -: 6619:  { return __gnu_cxx::__stoa<long, int>(&std::strtol, "stoi", __str.c_str(),
-        -: 6620:					__idx, __base); }
+       12: 6618:  stoi(const string& __str, size_t* __idx = 0, int __base = 10)
+       12: 6619:  { return __gnu_cxx::__stoa<long, int>(&std::strtol, "stoi", __str.c_str(),
+       12: 6620:					__idx, __base); }
         -: 6621:
         -: 6622:  inline long
         -: 6623:  stol(const string& __str, size_t* __idx = 0, int __base = 10)
@@ -6649,8 +6649,8 @@
         -: 6645:  { return __gnu_cxx::__stoa(&std::strtof, "stof", __str.c_str(), __idx); }
         -: 6646:
         -: 6647:  inline double
-        -: 6648:  stod(const string& __str, size_t* __idx = 0)
-        -: 6649:  { return __gnu_cxx::__stoa(&std::strtod, "stod", __str.c_str(), __idx); }
+       12: 6648:  stod(const string& __str, size_t* __idx = 0)
+       12: 6649:  { return __gnu_cxx::__stoa(&std::strtod, "stod", __str.c_str(), __idx); }
         -: 6650:
         -: 6651:  inline long double
         -: 6652:  stold(const string& __str, size_t* __idx = 0)

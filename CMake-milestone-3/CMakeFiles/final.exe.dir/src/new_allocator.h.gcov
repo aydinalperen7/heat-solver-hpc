@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/ext/new_allocator.h
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// Allocator that wraps operator new -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2001-2021 Free Software Foundation, Inc.
@@ -80,26 +80,26 @@
         -:   76:#endif
         -:   77:
         -:   78:      _GLIBCXX20_CONSTEXPR
-       74:   79:      new_allocator() _GLIBCXX_USE_NOEXCEPT { }
+      18*:   79:      new_allocator() _GLIBCXX_USE_NOEXCEPT { }
 ------------------
-_ZN9__gnu_cxx13new_allocatorIiEC2Ev:
-       72:   79:      new_allocator() _GLIBCXX_USE_NOEXCEPT { }
+_ZN9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEEC2Ev:
+        6:   79:      new_allocator() _GLIBCXX_USE_NOEXCEPT { }
 ------------------
-_ZN9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEEC2Ev:
-        2:   79:      new_allocator() _GLIBCXX_USE_NOEXCEPT { }
+_ZN9__gnu_cxx13new_allocatorIdEC2Ev:
+       12:   79:      new_allocator() _GLIBCXX_USE_NOEXCEPT { }
+------------------
+_ZN9__gnu_cxx13new_allocatorIcEC2Ev:
+    #####:   79:      new_allocator() _GLIBCXX_USE_NOEXCEPT { }
 ------------------
         -:   80:
         -:   81:      _GLIBCXX20_CONSTEXPR
-     270*:   82:      new_allocator(const new_allocator&) _GLIBCXX_USE_NOEXCEPT { }
-------------------
-_ZN9__gnu_cxx13new_allocatorIiEC2ERKS1_:
-      270:   82:      new_allocator(const new_allocator&) _GLIBCXX_USE_NOEXCEPT { }
-------------------
-_ZN9__gnu_cxx13new_allocatorIdEC2ERKS1_:
-    #####:   82:      new_allocator(const new_allocator&) _GLIBCXX_USE_NOEXCEPT { }
+     708*:   82:      new_allocator(const new_allocator&) _GLIBCXX_USE_NOEXCEPT { }
 ------------------
 _ZN9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEEC2ERKS4_:
-    #####:   82:      new_allocator(const new_allocator&) _GLIBCXX_USE_NOEXCEPT { }
+       24:   82:      new_allocator(const new_allocator&) _GLIBCXX_USE_NOEXCEPT { }
+------------------
+_ZN9__gnu_cxx13new_allocatorIdEC2ERKS1_:
+      684:   82:      new_allocator(const new_allocator&) _GLIBCXX_USE_NOEXCEPT { }
 ------------------
 _ZN9__gnu_cxx13new_allocatorIcEC2ERKS1_:
     #####:   82:      new_allocator(const new_allocator&) _GLIBCXX_USE_NOEXCEPT { }
@@ -110,19 +110,13 @@ _ZN9__gnu_cxx13new_allocatorIcEC2ERKS1_:
         -:   86:	new_allocator(const new_allocator<_Tp1>&) _GLIBCXX_USE_NOEXCEPT { }
         -:   87:
         -:   88:#if __cplusplus <= 201703L
-     344*:   89:      ~new_allocator() _GLIBCXX_USE_NOEXCEPT { }
-------------------
-_ZN9__gnu_cxx13new_allocatorIdED2Ev:
-    #####:   89:      ~new_allocator() _GLIBCXX_USE_NOEXCEPT { }
+     726*:   89:      ~new_allocator() _GLIBCXX_USE_NOEXCEPT { }
 ------------------
 _ZN9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEED2Ev:
-    #####:   89:      ~new_allocator() _GLIBCXX_USE_NOEXCEPT { }
+       30:   89:      ~new_allocator() _GLIBCXX_USE_NOEXCEPT { }
 ------------------
-_ZN9__gnu_cxx13new_allocatorIiED2Ev:
-      342:   89:      ~new_allocator() _GLIBCXX_USE_NOEXCEPT { }
-------------------
-_ZN9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEED2Ev:
-        2:   89:      ~new_allocator() _GLIBCXX_USE_NOEXCEPT { }
+_ZN9__gnu_cxx13new_allocatorIdED2Ev:
+      696:   89:      ~new_allocator() _GLIBCXX_USE_NOEXCEPT { }
 ------------------
 _ZN9__gnu_cxx13new_allocatorIcED2Ev:
     #####:   89:      ~new_allocator() _GLIBCXX_USE_NOEXCEPT { }
@@ -140,7 +134,7 @@ _ZN9__gnu_cxx13new_allocatorIcED2Ev:
         -:  100:      // NB: __n is permitted to be 0.  The C++ standard says nothing
         -:  101:      // about what the return value is when __n == 0.
         -:  102:      _GLIBCXX_NODISCARD _Tp*
-     254*:  103:      allocate(size_type __n, const void* = static_cast<const void*>(0))
+      369:  103:      allocate(size_type __n, const void* = static_cast<const void*>(0))
         -:  104:      {
         -:  105:#if __cplusplus >= 201103L
         -:  106:	 // _GLIBCXX_RESOLVE_LIB_DEFECTS
@@ -148,7 +142,7 @@ _ZN9__gnu_cxx13new_allocatorIcED2Ev:
         -:  108:	 static_assert(sizeof(_Tp) != 0, "cannot allocate incomplete types");
         -:  109:#endif
         -:  110:
-     254*:  111:	if (__builtin_expect(__n > this->_M_max_size(), false))
+      369:  111:	if (__builtin_expect(__n > this->_M_max_size(), false))
         -:  112:	  {
         -:  113:	    // _GLIBCXX_RESOLVE_LIB_DEFECTS
         -:  114:	    // 3190. allocator::allocate sometimes returns too little storage
@@ -164,39 +158,11 @@ _ZN9__gnu_cxx13new_allocatorIcED2Ev:
         -:  124:	    return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp), __al));
         -:  125:	  }
         -:  126:#endif
-     254*:  127:	return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp)));
-        -:  128:      }
-------------------
-_ZN9__gnu_cxx13new_allocatorIdE8allocateEmPKv:
-    #####:  103:      allocate(size_type __n, const void* = static_cast<const void*>(0))
-        -:  104:      {
-        -:  105:#if __cplusplus >= 201103L
-        -:  106:	 // _GLIBCXX_RESOLVE_LIB_DEFECTS
-        -:  107:	 // 3308. std::allocator<void>().allocate(n)
-        -:  108:	 static_assert(sizeof(_Tp) != 0, "cannot allocate incomplete types");
-        -:  109:#endif
-        -:  110:
-    #####:  111:	if (__builtin_expect(__n > this->_M_max_size(), false))
-        -:  112:	  {
-        -:  113:	    // _GLIBCXX_RESOLVE_LIB_DEFECTS
-        -:  114:	    // 3190. allocator::allocate sometimes returns too little storage
-    #####:  115:	    if (__n > (std::size_t(-1) / sizeof(_Tp)))
-    #####:  116:	      std::__throw_bad_array_new_length();
-    #####:  117:	    std::__throw_bad_alloc();
-        -:  118:	  }
-        -:  119:
-        -:  120:#if __cpp_aligned_new
-        -:  121:	if (alignof(_Tp) > __STDCPP_DEFAULT_NEW_ALIGNMENT__)
-        -:  122:	  {
-        -:  123:	    std::align_val_t __al = std::align_val_t(alignof(_Tp));
-        -:  124:	    return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp), __al));
-        -:  125:	  }
-        -:  126:#endif
-    #####:  127:	return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp)));
+      369:  127:	return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp)));
         -:  128:      }
 ------------------
 _ZN9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEE8allocateEmPKv:
-    #####:  103:      allocate(size_type __n, const void* = static_cast<const void*>(0))
+        9:  103:      allocate(size_type __n, const void* = static_cast<const void*>(0))
         -:  104:      {
         -:  105:#if __cplusplus >= 201103L
         -:  106:	 // _GLIBCXX_RESOLVE_LIB_DEFECTS
@@ -204,7 +170,7 @@ _ZN9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEE8allocateEmPKv:
         -:  108:	 static_assert(sizeof(_Tp) != 0, "cannot allocate incomplete types");
         -:  109:#endif
         -:  110:
-    #####:  111:	if (__builtin_expect(__n > this->_M_max_size(), false))
+        9:  111:	if (__builtin_expect(__n > this->_M_max_size(), false))
         -:  112:	  {
         -:  113:	    // _GLIBCXX_RESOLVE_LIB_DEFECTS
         -:  114:	    // 3190. allocator::allocate sometimes returns too little storage
@@ -220,11 +186,11 @@ _ZN9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEE8allocateEmPKv:
         -:  124:	    return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp), __al));
         -:  125:	  }
         -:  126:#endif
-    #####:  127:	return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp)));
+        9:  127:	return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp)));
         -:  128:      }
 ------------------
-_ZN9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEE8allocateEmPKv:
-       14:  103:      allocate(size_type __n, const void* = static_cast<const void*>(0))
+_ZN9__gnu_cxx13new_allocatorIdE8allocateEmPKv:
+      360:  103:      allocate(size_type __n, const void* = static_cast<const void*>(0))
         -:  104:      {
         -:  105:#if __cplusplus >= 201103L
         -:  106:	 // _GLIBCXX_RESOLVE_LIB_DEFECTS
@@ -232,7 +198,7 @@ _ZN9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEE8allocateEmPKv:
         -:  108:	 static_assert(sizeof(_Tp) != 0, "cannot allocate incomplete types");
         -:  109:#endif
         -:  110:
-       14:  111:	if (__builtin_expect(__n > this->_M_max_size(), false))
+      360:  111:	if (__builtin_expect(__n > this->_M_max_size(), false))
         -:  112:	  {
         -:  113:	    // _GLIBCXX_RESOLVE_LIB_DEFECTS
         -:  114:	    // 3190. allocator::allocate sometimes returns too little storage
@@ -248,41 +214,13 @@ _ZN9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEE8allocateEmPKv:
         -:  124:	    return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp), __al));
         -:  125:	  }
         -:  126:#endif
-       14:  127:	return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp)));
-        -:  128:      }
-------------------
-_ZN9__gnu_cxx13new_allocatorIiE8allocateEmPKv:
-      240:  103:      allocate(size_type __n, const void* = static_cast<const void*>(0))
-        -:  104:      {
-        -:  105:#if __cplusplus >= 201103L
-        -:  106:	 // _GLIBCXX_RESOLVE_LIB_DEFECTS
-        -:  107:	 // 3308. std::allocator<void>().allocate(n)
-        -:  108:	 static_assert(sizeof(_Tp) != 0, "cannot allocate incomplete types");
-        -:  109:#endif
-        -:  110:
-      240:  111:	if (__builtin_expect(__n > this->_M_max_size(), false))
-        -:  112:	  {
-        -:  113:	    // _GLIBCXX_RESOLVE_LIB_DEFECTS
-        -:  114:	    // 3190. allocator::allocate sometimes returns too little storage
-    #####:  115:	    if (__n > (std::size_t(-1) / sizeof(_Tp)))
-    #####:  116:	      std::__throw_bad_array_new_length();
-    #####:  117:	    std::__throw_bad_alloc();
-        -:  118:	  }
-        -:  119:
-        -:  120:#if __cpp_aligned_new
-        -:  121:	if (alignof(_Tp) > __STDCPP_DEFAULT_NEW_ALIGNMENT__)
-        -:  122:	  {
-        -:  123:	    std::align_val_t __al = std::align_val_t(alignof(_Tp));
-        -:  124:	    return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp), __al));
-        -:  125:	  }
-        -:  126:#endif
-      240:  127:	return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp)));
+      360:  127:	return static_cast<_Tp*>(::operator new(__n * sizeof(_Tp)));
         -:  128:      }
 ------------------
         -:  129:
         -:  130:      // __p is not permitted to be a null pointer.
         -:  131:      void
-     254*:  132:      deallocate(_Tp* __p, size_type __t __attribute__ ((__unused__)))
+      369:  132:      deallocate(_Tp* __p, size_type __t __attribute__ ((__unused__)))
         -:  133:      {
         -:  134:#if __cpp_aligned_new
         -:  135:	if (alignof(_Tp) > __STDCPP_DEFAULT_NEW_ALIGNMENT__)
@@ -295,28 +233,7 @@ _ZN9__gnu_cxx13new_allocatorIiE8allocateEmPKv:
         -:  142:	    return;
         -:  143:	  }
         -:  144:#endif
-     254*:  145:	::operator delete(__p
-        -:  146:#if __cpp_sized_deallocation
-        -:  147:			  , __t * sizeof(_Tp)
-        -:  148:#endif
-        -:  149:			 );
-        -:  150:      }
-------------------
-_ZN9__gnu_cxx13new_allocatorIdE10deallocateEPdm:
-    #####:  132:      deallocate(_Tp* __p, size_type __t __attribute__ ((__unused__)))
-        -:  133:      {
-        -:  134:#if __cpp_aligned_new
-        -:  135:	if (alignof(_Tp) > __STDCPP_DEFAULT_NEW_ALIGNMENT__)
-        -:  136:	  {
-        -:  137:	    ::operator delete(__p,
-        -:  138:# if __cpp_sized_deallocation
-        -:  139:			      __t * sizeof(_Tp),
-        -:  140:# endif
-        -:  141:			      std::align_val_t(alignof(_Tp)));
-        -:  142:	    return;
-        -:  143:	  }
-        -:  144:#endif
-    #####:  145:	::operator delete(__p
+      369:  145:	::operator delete(__p
         -:  146:#if __cpp_sized_deallocation
         -:  147:			  , __t * sizeof(_Tp)
         -:  148:#endif
@@ -324,7 +241,7 @@ _ZN9__gnu_cxx13new_allocatorIdE10deallocateEPdm:
         -:  150:      }
 ------------------
 _ZN9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEE10deallocateEPS3_m:
-    #####:  132:      deallocate(_Tp* __p, size_type __t __attribute__ ((__unused__)))
+        9:  132:      deallocate(_Tp* __p, size_type __t __attribute__ ((__unused__)))
         -:  133:      {
         -:  134:#if __cpp_aligned_new
         -:  135:	if (alignof(_Tp) > __STDCPP_DEFAULT_NEW_ALIGNMENT__)
@@ -337,15 +254,15 @@ _ZN9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEE10deallocateEPS3_m:
         -:  142:	    return;
         -:  143:	  }
         -:  144:#endif
-    #####:  145:	::operator delete(__p
+        9:  145:	::operator delete(__p
         -:  146:#if __cpp_sized_deallocation
         -:  147:			  , __t * sizeof(_Tp)
         -:  148:#endif
         -:  149:			 );
         -:  150:      }
 ------------------
-_ZN9__gnu_cxx13new_allocatorIiE10deallocateEPim:
-      240:  132:      deallocate(_Tp* __p, size_type __t __attribute__ ((__unused__)))
+_ZN9__gnu_cxx13new_allocatorIdE10deallocateEPdm:
+      360:  132:      deallocate(_Tp* __p, size_type __t __attribute__ ((__unused__)))
         -:  133:      {
         -:  134:#if __cpp_aligned_new
         -:  135:	if (alignof(_Tp) > __STDCPP_DEFAULT_NEW_ALIGNMENT__)
@@ -358,28 +275,7 @@ _ZN9__gnu_cxx13new_allocatorIiE10deallocateEPim:
         -:  142:	    return;
         -:  143:	  }
         -:  144:#endif
-      240:  145:	::operator delete(__p
-        -:  146:#if __cpp_sized_deallocation
-        -:  147:			  , __t * sizeof(_Tp)
-        -:  148:#endif
-        -:  149:			 );
-        -:  150:      }
-------------------
-_ZN9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEE10deallocateEPS3_m:
-       14:  132:      deallocate(_Tp* __p, size_type __t __attribute__ ((__unused__)))
-        -:  133:      {
-        -:  134:#if __cpp_aligned_new
-        -:  135:	if (alignof(_Tp) > __STDCPP_DEFAULT_NEW_ALIGNMENT__)
-        -:  136:	  {
-        -:  137:	    ::operator delete(__p,
-        -:  138:# if __cpp_sized_deallocation
-        -:  139:			      __t * sizeof(_Tp),
-        -:  140:# endif
-        -:  141:			      std::align_val_t(alignof(_Tp)));
-        -:  142:	    return;
-        -:  143:	  }
-        -:  144:#endif
-       14:  145:	::operator delete(__p
+      360:  145:	::operator delete(__p
         -:  146:#if __cpp_sized_deallocation
         -:  147:			  , __t * sizeof(_Tp)
         -:  148:#endif
@@ -389,46 +285,41 @@ _ZN9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEE10deallocateEPS3_m:
         -:  151:
         -:  152:#if __cplusplus <= 201703L
         -:  153:      size_type
-      364:  154:      max_size() const _GLIBCXX_USE_NOEXCEPT
-      364:  155:      { return _M_max_size(); }
+       51:  154:      max_size() const _GLIBCXX_USE_NOEXCEPT
+       51:  155:      { return _M_max_size(); }
 ------------------
-_ZNK9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEE8max_sizeEv:
-       28:  154:      max_size() const _GLIBCXX_USE_NOEXCEPT
-       28:  155:      { return _M_max_size(); }
+_ZNK9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEE8max_sizeEv:
+        3:  154:      max_size() const _GLIBCXX_USE_NOEXCEPT
+        3:  155:      { return _M_max_size(); }
 ------------------
-_ZNK9__gnu_cxx13new_allocatorIiE8max_sizeEv:
-      336:  154:      max_size() const _GLIBCXX_USE_NOEXCEPT
-      336:  155:      { return _M_max_size(); }
+_ZNK9__gnu_cxx13new_allocatorIdE8max_sizeEv:
+       48:  154:      max_size() const _GLIBCXX_USE_NOEXCEPT
+       48:  155:      { return _M_max_size(); }
 ------------------
         -:  156:
         -:  157:#if __cplusplus >= 201103L
         -:  158:      template<typename _Up, typename... _Args>
         -:  159:	void
-      398:  160:	construct(_Up* __p, _Args&&... __args)
+     108*:  160:	construct(_Up* __p, _Args&&... __args)
         -:  161:	noexcept(std::is_nothrow_constructible<_Up, _Args...>::value)
-      398:  162:	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+     108*:  162:	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
 ------------------
-_ZN9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEE9constructIS3_JS3_EEEvPT_DpOT0_:
-      126:  160:	construct(_Up* __p, _Args&&... __args)
+_ZN9__gnu_cxx13new_allocatorISt6vectorIdSaIdEEE9constructIS3_JS3_EEEvPT_DpOT0_:
+    #####:  160:	construct(_Up* __p, _Args&&... __args)
         -:  161:	noexcept(std::is_nothrow_constructible<_Up, _Args...>::value)
-      126:  162:	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+    #####:  162:	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
 ------------------
-_ZN9__gnu_cxx13new_allocatorISt6vectorIiSaIiEEE9constructIS3_JRKS3_EEEvPT_DpOT0_:
-       72:  160:	construct(_Up* __p, _Args&&... __args)
+_ZN9__gnu_cxx13new_allocatorIdE9constructIdJRKdEEEvPT_DpOT0_:
+      108:  160:	construct(_Up* __p, _Args&&... __args)
         -:  161:	noexcept(std::is_nothrow_constructible<_Up, _Args...>::value)
-       72:  162:	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
-------------------
-_ZN9__gnu_cxx13new_allocatorIiE9constructIiJRKiEEEvPT_DpOT0_:
-      200:  160:	construct(_Up* __p, _Args&&... __args)
-        -:  161:	noexcept(std::is_nothrow_constructible<_Up, _Args...>::value)
-      200:  162:	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+      108:  162:	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
 ------------------
         -:  163:
         -:  164:      template<typename _Up>
         -:  165:	void
-      126:  166:	destroy(_Up* __p)
+    #####:  166:	destroy(_Up* __p)
         -:  167:	noexcept(std::is_nothrow_destructible<_Up>::value)
-      126:  168:	{ __p->~_Up(); }
+    #####:  168:	{ __p->~_Up(); }
         -:  169:#else
         -:  170:      // _GLIBCXX_RESOLVE_LIB_DEFECTS
         -:  171:      // 402. wrong new expression in [some_] allocator::construct
@@ -457,10 +348,10 @@ _ZN9__gnu_cxx13new_allocatorIiE9constructIiJRKiEEEvPT_DpOT0_:
         -:  194:
         -:  195:    private:
         -:  196:      _GLIBCXX_CONSTEXPR size_type
-     618*:  197:      _M_max_size() const _GLIBCXX_USE_NOEXCEPT
+      420:  197:      _M_max_size() const _GLIBCXX_USE_NOEXCEPT
         -:  198:      {
         -:  199:#if __PTRDIFF_MAX__ < __SIZE_MAX__
-     618*:  200:	return std::size_t(__PTRDIFF_MAX__) / sizeof(_Tp);
+      420:  200:	return std::size_t(__PTRDIFF_MAX__) / sizeof(_Tp);
         -:  201:#else
         -:  202:	return std::size_t(-1) / sizeof(_Tp);
         -:  203:#endif

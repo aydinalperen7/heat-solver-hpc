@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/new
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// The -*- C++ -*- dynamic memory management header.
         -:    2:
         -:    3:// Copyright (C) 1994-2021 Free Software Foundation, Inc.
@@ -175,8 +175,8 @@
         -:  171:#endif // __cpp_aligned_new
         -:  172:
         -:  173:// Default placement versions of operator new.
-    #####:  174:_GLIBCXX_NODISCARD inline void* operator new(std::size_t, void* __p) _GLIBCXX_USE_NOEXCEPT
-    #####:  175:{ return __p; }
+     1029:  174:_GLIBCXX_NODISCARD inline void* operator new(std::size_t, void* __p) _GLIBCXX_USE_NOEXCEPT
+     1029:  175:{ return __p; }
         -:  176:_GLIBCXX_NODISCARD inline void* operator new[](std::size_t, void* __p) _GLIBCXX_USE_NOEXCEPT
         -:  177:{ return __p; }
         -:  178:

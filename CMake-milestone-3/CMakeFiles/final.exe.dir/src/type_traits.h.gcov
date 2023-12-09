@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/ext/type_traits.h
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2005-2021 Free Software Foundation, Inc.
@@ -153,8 +153,17 @@
         -:  149:  // For use in string and vstring.
         -:  150:  template<typename _Type>
         -:  151:    inline bool
+      24*:  152:    __is_null_pointer(_Type* __ptr)
+      24*:  153:    { return __ptr == 0; }
+------------------
+_ZN9__gnu_cxx17__is_null_pointerIcEEbPT_:
     #####:  152:    __is_null_pointer(_Type* __ptr)
     #####:  153:    { return __ptr == 0; }
+------------------
+_ZN9__gnu_cxx17__is_null_pointerIKcEEbPT_:
+       24:  152:    __is_null_pointer(_Type* __ptr)
+       24:  153:    { return __ptr == 0; }
+------------------
         -:  154:
         -:  155:  template<typename _Type>
         -:  156:    inline bool

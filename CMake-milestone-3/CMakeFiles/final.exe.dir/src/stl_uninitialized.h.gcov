@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/bits/stl_uninitialized.h
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// Raw memory manipulators -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2001-2021 Free Software Foundation, Inc.
@@ -86,6 +86,42 @@
         -:   82:    {
         -:   83:      template<typename _InputIterator, typename _ForwardIterator>
         -:   84:        static _ForwardIterator
+       6*:   85:        __uninit_copy(_InputIterator __first, _InputIterator __last,
+        -:   86:		      _ForwardIterator __result)
+        -:   87:        {
+       6*:   88:	  _ForwardIterator __cur = __result;
+        -:   89:	  __try
+        -:   90:	    {
+     222*:   91:	      for (; __first != __last; ++__first, (void)++__cur)
+     216*:   92:		std::_Construct(std::__addressof(*__cur), *__first);
+       6*:   93:	      return __cur;
+        -:   94:	    }
+    =====:   95:	  __catch(...)
+        -:   96:	    {
+    =====:   97:	      std::_Destroy(__result, __cur);
+    =====:   98:	      __throw_exception_again;
+        -:   99:	    }
+        -:  100:	}
+------------------
+_ZNSt20__uninitialized_copyILb0EE13__uninit_copyIN9__gnu_cxx17__normal_iteratorIPKSt6vectorIdSaIdEES4_IS6_SaIS6_EEEEPS6_EET0_T_SE_SD_:
+        6:   85:        __uninit_copy(_InputIterator __first, _InputIterator __last,
+        -:   86:		      _ForwardIterator __result)
+        -:   87:        {
+        6:   88:	  _ForwardIterator __cur = __result;
+        -:   89:	  __try
+        -:   90:	    {
+      222:   91:	      for (; __first != __last; ++__first, (void)++__cur)
+      216:   92:		std::_Construct(std::__addressof(*__cur), *__first);
+        6:   93:	      return __cur;
+        -:   94:	    }
+    =====:   95:	  __catch(...)
+        -:   96:	    {
+    =====:   97:	      std::_Destroy(__result, __cur);
+    =====:   98:	      __throw_exception_again;
+        -:   99:	    }
+        -:  100:	}
+------------------
+_ZNSt20__uninitialized_copyILb0EE13__uninit_copyIPSt6vectorIdSaIdEES5_EET0_T_S7_S6_:
     #####:   85:        __uninit_copy(_InputIterator __first, _InputIterator __last,
         -:   86:		      _ForwardIterator __result)
         -:   87:        {
@@ -102,6 +138,7 @@
     =====:   98:	      __throw_exception_again;
         -:   99:	    }
         -:  100:	}
+------------------
         -:  101:    };
         -:  102:
         -:  103:  template<>
@@ -109,19 +146,19 @@
         -:  105:    {
         -:  106:      template<typename _InputIterator, typename _ForwardIterator>
         -:  107:        static _ForwardIterator
-      72*:  108:        __uninit_copy(_InputIterator __first, _InputIterator __last,
+     333*:  108:        __uninit_copy(_InputIterator __first, _InputIterator __last,
         -:  109:		      _ForwardIterator __result)
-      72*:  110:        { return std::copy(__first, __last, __result); }
+     333*:  110:        { return std::copy(__first, __last, __result); }
 ------------------
-_ZNSt20__uninitialized_copyILb1EE13__uninit_copyIN9__gnu_cxx17__normal_iteratorIPKiSt6vectorIiSaIiEEEEPiEET0_T_SC_SB_:
-       72:  108:        __uninit_copy(_InputIterator __first, _InputIterator __last,
-        -:  109:		      _ForwardIterator __result)
-       72:  110:        { return std::copy(__first, __last, __result); }
-------------------
-_ZNSt20__uninitialized_copyILb1EE13__uninit_copyIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEEPdEET0_T_SC_SB_:
+_ZNSt20__uninitialized_copyILb1EE13__uninit_copyIPdS2_EET0_T_S4_S3_:
     #####:  108:        __uninit_copy(_InputIterator __first, _InputIterator __last,
         -:  109:		      _ForwardIterator __result)
     #####:  110:        { return std::copy(__first, __last, __result); }
+------------------
+_ZNSt20__uninitialized_copyILb1EE13__uninit_copyIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEEPdEET0_T_SC_SB_:
+      333:  108:        __uninit_copy(_InputIterator __first, _InputIterator __last,
+        -:  109:		      _ForwardIterator __result)
+      333:  110:        { return std::copy(__first, __last, __result); }
 ------------------
         -:  111:    };
         -:  112:
@@ -138,7 +175,7 @@ _ZNSt20__uninitialized_copyILb1EE13__uninit_copyIN9__gnu_cxx17__normal_iteratorI
         -:  123:  */
         -:  124:  template<typename _InputIterator, typename _ForwardIterator>
         -:  125:    inline _ForwardIterator
-      72*:  126:    uninitialized_copy(_InputIterator __first, _InputIterator __last,
+     339*:  126:    uninitialized_copy(_InputIterator __first, _InputIterator __last,
         -:  127:		       _ForwardIterator __result)
         -:  128:    {
         -:  129:      typedef typename iterator_traits<_InputIterator>::value_type
@@ -157,74 +194,45 @@ _ZNSt20__uninitialized_copyILb1EE13__uninit_copyIN9__gnu_cxx17__normal_iteratorI
         -:  142:      typedef typename iterator_traits<_ForwardIterator>::reference _RefType2;
         -:  143:      // Trivial types can have deleted assignment, so using std::copy
         -:  144:      // would be ill-formed. Require assignability before using std::copy:
-      72*:  145:      const bool __assignable = is_assignable<_RefType2, _RefType1>::value;
+     339*:  145:      const bool __assignable = is_assignable<_RefType2, _RefType1>::value;
         -:  146:#endif
         -:  147:
         -:  148:      return std::__uninitialized_copy<__is_trivial(_ValueType1)
         -:  149:				       && __is_trivial(_ValueType2)
         -:  150:				       && __assignable>::
-      72*:  151:	__uninit_copy(__first, __last, __result);
-        -:  152:    }
-------------------
-_ZSt18uninitialized_copyIN9__gnu_cxx17__normal_iteratorIPKiSt6vectorIiSaIiEEEEPiET0_T_SA_S9_:
-       72:  126:    uninitialized_copy(_InputIterator __first, _InputIterator __last,
-        -:  127:		       _ForwardIterator __result)
-        -:  128:    {
-        -:  129:      typedef typename iterator_traits<_InputIterator>::value_type
-        -:  130:	_ValueType1;
-        -:  131:      typedef typename iterator_traits<_ForwardIterator>::value_type
-        -:  132:	_ValueType2;
-        -:  133:#if __cplusplus < 201103L
-        -:  134:      const bool __assignable = true;
-        -:  135:#else
-        -:  136:      // Trivial types can have deleted copy constructor, but the std::copy
-        -:  137:      // optimization that uses memmove would happily "copy" them anyway.
-        -:  138:      static_assert(is_constructible<_ValueType2, decltype(*__first)>::value,
-        -:  139:	  "result type must be constructible from value type of input range");
-        -:  140:
-        -:  141:      typedef typename iterator_traits<_InputIterator>::reference _RefType1;
-        -:  142:      typedef typename iterator_traits<_ForwardIterator>::reference _RefType2;
-        -:  143:      // Trivial types can have deleted assignment, so using std::copy
-        -:  144:      // would be ill-formed. Require assignability before using std::copy:
-       72:  145:      const bool __assignable = is_assignable<_RefType2, _RefType1>::value;
-        -:  146:#endif
-        -:  147:
-        -:  148:      return std::__uninitialized_copy<__is_trivial(_ValueType1)
-        -:  149:				       && __is_trivial(_ValueType2)
-        -:  150:				       && __assignable>::
-       72:  151:	__uninit_copy(__first, __last, __result);
-        -:  152:    }
-------------------
-_ZSt18uninitialized_copyIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEEPdET0_T_SA_S9_:
-    #####:  126:    uninitialized_copy(_InputIterator __first, _InputIterator __last,
-        -:  127:		       _ForwardIterator __result)
-        -:  128:    {
-        -:  129:      typedef typename iterator_traits<_InputIterator>::value_type
-        -:  130:	_ValueType1;
-        -:  131:      typedef typename iterator_traits<_ForwardIterator>::value_type
-        -:  132:	_ValueType2;
-        -:  133:#if __cplusplus < 201103L
-        -:  134:      const bool __assignable = true;
-        -:  135:#else
-        -:  136:      // Trivial types can have deleted copy constructor, but the std::copy
-        -:  137:      // optimization that uses memmove would happily "copy" them anyway.
-        -:  138:      static_assert(is_constructible<_ValueType2, decltype(*__first)>::value,
-        -:  139:	  "result type must be constructible from value type of input range");
-        -:  140:
-        -:  141:      typedef typename iterator_traits<_InputIterator>::reference _RefType1;
-        -:  142:      typedef typename iterator_traits<_ForwardIterator>::reference _RefType2;
-        -:  143:      // Trivial types can have deleted assignment, so using std::copy
-        -:  144:      // would be ill-formed. Require assignability before using std::copy:
-    #####:  145:      const bool __assignable = is_assignable<_RefType2, _RefType1>::value;
-        -:  146:#endif
-        -:  147:
-        -:  148:      return std::__uninitialized_copy<__is_trivial(_ValueType1)
-        -:  149:				       && __is_trivial(_ValueType2)
-        -:  150:				       && __assignable>::
-    #####:  151:	__uninit_copy(__first, __last, __result);
+     339*:  151:	__uninit_copy(__first, __last, __result);
         -:  152:    }
 ------------------
 _ZSt18uninitialized_copyIN9__gnu_cxx17__normal_iteratorIPKSt6vectorIdSaIdEES2_IS4_SaIS4_EEEEPS4_ET0_T_SC_SB_:
+        6:  126:    uninitialized_copy(_InputIterator __first, _InputIterator __last,
+        -:  127:		       _ForwardIterator __result)
+        -:  128:    {
+        -:  129:      typedef typename iterator_traits<_InputIterator>::value_type
+        -:  130:	_ValueType1;
+        -:  131:      typedef typename iterator_traits<_ForwardIterator>::value_type
+        -:  132:	_ValueType2;
+        -:  133:#if __cplusplus < 201103L
+        -:  134:      const bool __assignable = true;
+        -:  135:#else
+        -:  136:      // Trivial types can have deleted copy constructor, but the std::copy
+        -:  137:      // optimization that uses memmove would happily "copy" them anyway.
+        -:  138:      static_assert(is_constructible<_ValueType2, decltype(*__first)>::value,
+        -:  139:	  "result type must be constructible from value type of input range");
+        -:  140:
+        -:  141:      typedef typename iterator_traits<_InputIterator>::reference _RefType1;
+        -:  142:      typedef typename iterator_traits<_ForwardIterator>::reference _RefType2;
+        -:  143:      // Trivial types can have deleted assignment, so using std::copy
+        -:  144:      // would be ill-formed. Require assignability before using std::copy:
+        6:  145:      const bool __assignable = is_assignable<_RefType2, _RefType1>::value;
+        -:  146:#endif
+        -:  147:
+        -:  148:      return std::__uninitialized_copy<__is_trivial(_ValueType1)
+        -:  149:				       && __is_trivial(_ValueType2)
+        -:  150:				       && __assignable>::
+        6:  151:	__uninit_copy(__first, __last, __result);
+        -:  152:    }
+------------------
+_ZSt18uninitialized_copyIPdS0_ET0_T_S2_S1_:
     #####:  126:    uninitialized_copy(_InputIterator __first, _InputIterator __last,
         -:  127:		       _ForwardIterator __result)
         -:  128:    {
@@ -251,6 +259,64 @@ _ZSt18uninitialized_copyIN9__gnu_cxx17__normal_iteratorIPKSt6vectorIdSaIdEES2_IS
         -:  149:				       && __is_trivial(_ValueType2)
         -:  150:				       && __assignable>::
     #####:  151:	__uninit_copy(__first, __last, __result);
+        -:  152:    }
+------------------
+_ZSt18uninitialized_copyIPSt6vectorIdSaIdEES3_ET0_T_S5_S4_:
+    #####:  126:    uninitialized_copy(_InputIterator __first, _InputIterator __last,
+        -:  127:		       _ForwardIterator __result)
+        -:  128:    {
+        -:  129:      typedef typename iterator_traits<_InputIterator>::value_type
+        -:  130:	_ValueType1;
+        -:  131:      typedef typename iterator_traits<_ForwardIterator>::value_type
+        -:  132:	_ValueType2;
+        -:  133:#if __cplusplus < 201103L
+        -:  134:      const bool __assignable = true;
+        -:  135:#else
+        -:  136:      // Trivial types can have deleted copy constructor, but the std::copy
+        -:  137:      // optimization that uses memmove would happily "copy" them anyway.
+        -:  138:      static_assert(is_constructible<_ValueType2, decltype(*__first)>::value,
+        -:  139:	  "result type must be constructible from value type of input range");
+        -:  140:
+        -:  141:      typedef typename iterator_traits<_InputIterator>::reference _RefType1;
+        -:  142:      typedef typename iterator_traits<_ForwardIterator>::reference _RefType2;
+        -:  143:      // Trivial types can have deleted assignment, so using std::copy
+        -:  144:      // would be ill-formed. Require assignability before using std::copy:
+    #####:  145:      const bool __assignable = is_assignable<_RefType2, _RefType1>::value;
+        -:  146:#endif
+        -:  147:
+        -:  148:      return std::__uninitialized_copy<__is_trivial(_ValueType1)
+        -:  149:				       && __is_trivial(_ValueType2)
+        -:  150:				       && __assignable>::
+    #####:  151:	__uninit_copy(__first, __last, __result);
+        -:  152:    }
+------------------
+_ZSt18uninitialized_copyIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEEPdET0_T_SA_S9_:
+      333:  126:    uninitialized_copy(_InputIterator __first, _InputIterator __last,
+        -:  127:		       _ForwardIterator __result)
+        -:  128:    {
+        -:  129:      typedef typename iterator_traits<_InputIterator>::value_type
+        -:  130:	_ValueType1;
+        -:  131:      typedef typename iterator_traits<_ForwardIterator>::value_type
+        -:  132:	_ValueType2;
+        -:  133:#if __cplusplus < 201103L
+        -:  134:      const bool __assignable = true;
+        -:  135:#else
+        -:  136:      // Trivial types can have deleted copy constructor, but the std::copy
+        -:  137:      // optimization that uses memmove would happily "copy" them anyway.
+        -:  138:      static_assert(is_constructible<_ValueType2, decltype(*__first)>::value,
+        -:  139:	  "result type must be constructible from value type of input range");
+        -:  140:
+        -:  141:      typedef typename iterator_traits<_InputIterator>::reference _RefType1;
+        -:  142:      typedef typename iterator_traits<_ForwardIterator>::reference _RefType2;
+        -:  143:      // Trivial types can have deleted assignment, so using std::copy
+        -:  144:      // would be ill-formed. Require assignability before using std::copy:
+      333:  145:      const bool __assignable = is_assignable<_RefType2, _RefType1>::value;
+        -:  146:#endif
+        -:  147:
+        -:  148:      return std::__uninitialized_copy<__is_trivial(_ValueType1)
+        -:  149:				       && __is_trivial(_ValueType2)
+        -:  150:				       && __assignable>::
+      333:  151:	__uninit_copy(__first, __last, __result);
         -:  152:    }
 ------------------
         -:  153:
@@ -431,24 +497,29 @@ _ZSt18uninitialized_copyIN9__gnu_cxx17__normal_iteratorIPKSt6vectorIdSaIdEES2_IS
         -:  328:
         -:  329:  template<typename _InputIterator, typename _ForwardIterator, typename _Tp>
         -:  330:    inline _ForwardIterator
-      72*:  331:    __uninitialized_copy_a(_InputIterator __first, _InputIterator __last,
+     339*:  331:    __uninitialized_copy_a(_InputIterator __first, _InputIterator __last,
         -:  332:			   _ForwardIterator __result, allocator<_Tp>&)
-      72*:  333:    { return std::uninitialized_copy(__first, __last, __result); }
-------------------
-_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKiSt6vectorIiSaIiEEEEPiiET0_T_SA_S9_RSaIT1_E:
-       72:  331:    __uninitialized_copy_a(_InputIterator __first, _InputIterator __last,
-        -:  332:			   _ForwardIterator __result, allocator<_Tp>&)
-       72:  333:    { return std::uninitialized_copy(__first, __last, __result); }
-------------------
-_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEEPddET0_T_SA_S9_RSaIT1_E:
-    #####:  331:    __uninitialized_copy_a(_InputIterator __first, _InputIterator __last,
-        -:  332:			   _ForwardIterator __result, allocator<_Tp>&)
-    #####:  333:    { return std::uninitialized_copy(__first, __last, __result); }
+     339*:  333:    { return std::uninitialized_copy(__first, __last, __result); }
 ------------------
 _ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKSt6vectorIdSaIdEES2_IS4_SaIS4_EEEEPS4_S4_ET0_T_SC_SB_RSaIT1_E:
+        6:  331:    __uninitialized_copy_a(_InputIterator __first, _InputIterator __last,
+        -:  332:			   _ForwardIterator __result, allocator<_Tp>&)
+        6:  333:    { return std::uninitialized_copy(__first, __last, __result); }
+------------------
+_ZSt22__uninitialized_copy_aIPdS0_dET0_T_S2_S1_RSaIT1_E:
     #####:  331:    __uninitialized_copy_a(_InputIterator __first, _InputIterator __last,
         -:  332:			   _ForwardIterator __result, allocator<_Tp>&)
     #####:  333:    { return std::uninitialized_copy(__first, __last, __result); }
+------------------
+_ZSt22__uninitialized_copy_aIPSt6vectorIdSaIdEES3_S2_ET0_T_S5_S4_RSaIT1_E:
+    #####:  331:    __uninitialized_copy_a(_InputIterator __first, _InputIterator __last,
+        -:  332:			   _ForwardIterator __result, allocator<_Tp>&)
+    #####:  333:    { return std::uninitialized_copy(__first, __last, __result); }
+------------------
+_ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKdSt6vectorIdSaIdEEEEPddET0_T_SA_S9_RSaIT1_E:
+      333:  331:    __uninitialized_copy_a(_InputIterator __first, _InputIterator __last,
+        -:  332:			   _ForwardIterator __result, allocator<_Tp>&)
+      333:  333:    { return std::uninitialized_copy(__first, __last, __result); }
 ------------------
         -:  334:
         -:  335:  template<typename _InputIterator, typename _ForwardIterator,
@@ -1102,7 +1173,7 @@ _ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKSt6vectorIdSaIdEES
         -:  983:
         -:  984:  template<typename _Tp, typename _Up, typename _Allocator>
         -:  985:    inline void
-      126:  986:    __relocate_object_a(_Tp* __restrict __dest, _Up* __restrict __orig,
+    #####:  986:    __relocate_object_a(_Tp* __restrict __dest, _Up* __restrict __orig,
         -:  987:			_Allocator& __alloc)
         -:  988:    noexcept(noexcept(std::allocator_traits<_Allocator>::construct(__alloc,
         -:  989:			 __dest, std::move(*__orig)))
@@ -1110,9 +1181,9 @@ _ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKSt6vectorIdSaIdEES
         -:  991:			    __alloc, std::__addressof(*__orig))))
         -:  992:    {
         -:  993:      typedef std::allocator_traits<_Allocator> __traits;
-      126:  994:      __traits::construct(__alloc, __dest, std::move(*__orig));
-      126:  995:      __traits::destroy(__alloc, std::__addressof(*__orig));
-      126:  996:    }
+    #####:  994:      __traits::construct(__alloc, __dest, std::move(*__orig));
+    #####:  995:      __traits::destroy(__alloc, std::__addressof(*__orig));
+    #####:  996:    }
         -:  997:
         -:  998:  // This class may be specialized for specific types.
         -:  999:  // Also known as is_trivially_relocatable.
@@ -1122,19 +1193,19 @@ _ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKSt6vectorIdSaIdEES
         -: 1003:
         -: 1004:  template <typename _Tp, typename _Up>
         -: 1005:    inline __enable_if_t<std::__is_bitwise_relocatable<_Tp>::value, _Tp*>
-      336: 1006:    __relocate_a_1(_Tp* __first, _Tp* __last,
+       42: 1006:    __relocate_a_1(_Tp* __first, _Tp* __last,
         -: 1007:		   _Tp* __result, allocator<_Up>&) noexcept
         -: 1008:    {
-      336: 1009:      ptrdiff_t __count = __last - __first;
-      336: 1010:      if (__count > 0)
-       96: 1011:	__builtin_memmove(__result, __first, __count * sizeof(_Tp));
-      336: 1012:      return __result + __count;
+       42: 1009:      ptrdiff_t __count = __last - __first;
+       42: 1010:      if (__count > 0)
+       18: 1011:	__builtin_memmove(__result, __first, __count * sizeof(_Tp));
+       42: 1012:      return __result + __count;
         -: 1013:    }
         -: 1014:
         -: 1015:  template <typename _InputIterator, typename _ForwardIterator,
         -: 1016:	    typename _Allocator>
         -: 1017:    inline _ForwardIterator
-       28: 1018:    __relocate_a_1(_InputIterator __first, _InputIterator __last,
+    #####: 1018:    __relocate_a_1(_InputIterator __first, _InputIterator __last,
         -: 1019:		   _ForwardIterator __result, _Allocator& __alloc)
         -: 1020:    noexcept(noexcept(std::__relocate_object_a(std::addressof(*__result),
         -: 1021:					       std::addressof(*__first),
@@ -1146,25 +1217,25 @@ _ZSt22__uninitialized_copy_aIN9__gnu_cxx17__normal_iteratorIPKSt6vectorIdSaIdEES
         -: 1027:	_ValueType2;
         -: 1028:      static_assert(std::is_same<_ValueType, _ValueType2>::value,
         -: 1029:	  "relocation is only possible for values of the same type");
-       28: 1030:      _ForwardIterator __cur = __result;
-      154: 1031:      for (; __first != __last; ++__first, (void)++__cur)
-      126: 1032:	std::__relocate_object_a(std::__addressof(*__cur),
+    #####: 1030:      _ForwardIterator __cur = __result;
+    #####: 1031:      for (; __first != __last; ++__first, (void)++__cur)
+    #####: 1032:	std::__relocate_object_a(std::__addressof(*__cur),
         -: 1033:				 std::__addressof(*__first), __alloc);
-       28: 1034:      return __cur;
+    #####: 1034:      return __cur;
         -: 1035:    }
         -: 1036:
         -: 1037:  template <typename _InputIterator, typename _ForwardIterator,
         -: 1038:	    typename _Allocator>
         -: 1039:    inline _ForwardIterator
-      364: 1040:    __relocate_a(_InputIterator __first, _InputIterator __last,
+      42*: 1040:    __relocate_a(_InputIterator __first, _InputIterator __last,
         -: 1041:		 _ForwardIterator __result, _Allocator& __alloc)
         -: 1042:    noexcept(noexcept(__relocate_a_1(std::__niter_base(__first),
         -: 1043:				     std::__niter_base(__last),
         -: 1044:				     std::__niter_base(__result), __alloc)))
         -: 1045:    {
-      364: 1046:      return __relocate_a_1(std::__niter_base(__first),
+      42*: 1046:      return __relocate_a_1(std::__niter_base(__first),
         -: 1047:			    std::__niter_base(__last),
-      364: 1048:			    std::__niter_base(__result), __alloc);
+      42*: 1048:			    std::__niter_base(__result), __alloc);
         -: 1049:    }
         -: 1050:
         -: 1051:  /// @endcond

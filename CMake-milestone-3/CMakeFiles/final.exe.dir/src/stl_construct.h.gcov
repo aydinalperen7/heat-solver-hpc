@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/bits/stl_construct.h
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// nonstandard construct and destroy functions -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2001-2021 Free Software Foundation, Inc.
@@ -109,8 +109,17 @@
         -:  105:#if __cplusplus >= 201103L
         -:  106:  template<typename _Tp, typename... _Args>
         -:  107:    inline void
+     324*:  108:    _Construct(_Tp* __p, _Args&&... __args)
+     324*:  109:    { ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...); }
+------------------
+_ZSt10_ConstructISt6vectorIdSaIdEEJRKS2_EEvPT_DpOT0_:
+      324:  108:    _Construct(_Tp* __p, _Args&&... __args)
+      324:  109:    { ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...); }
+------------------
+_ZSt10_ConstructISt6vectorIdSaIdEEJRS2_EEvPT_DpOT0_:
     #####:  108:    _Construct(_Tp* __p, _Args&&... __args)
     #####:  109:    { ::new(static_cast<void*>(__p)) _Tp(std::forward<_Args>(__args)...); }
+------------------
         -:  110:#else
         -:  111:  template<typename _T1, typename _T2>
         -:  112:    inline void
@@ -136,60 +145,39 @@
         -:  132:   */
         -:  133:  template<typename _Tp>
         -:  134:    _GLIBCXX14_CONSTEXPR inline void
-      72*:  135:    _Destroy(_Tp* __pointer)
+      324:  135:    _Destroy(_Tp* __pointer)
         -:  136:    {
         -:  137:#if __cplusplus > 201703L
         -:  138:      std::destroy_at(__pointer);
         -:  139:#else
-      72*:  140:      __pointer->~_Tp();
+      324:  140:      __pointer->~_Tp();
         -:  141:#endif
-      72*:  142:    }
-------------------
-_ZSt8_DestroyISt6vectorIdSaIdEEEvPT_:
-    #####:  135:    _Destroy(_Tp* __pointer)
-        -:  136:    {
-        -:  137:#if __cplusplus > 201703L
-        -:  138:      std::destroy_at(__pointer);
-        -:  139:#else
-    #####:  140:      __pointer->~_Tp();
-        -:  141:#endif
-    #####:  142:    }
-------------------
-_ZSt8_DestroyISt6vectorIiSaIiEEEvPT_:
-       72:  135:    _Destroy(_Tp* __pointer)
-        -:  136:    {
-        -:  137:#if __cplusplus > 201703L
-        -:  138:      std::destroy_at(__pointer);
-        -:  139:#else
-       72:  140:      __pointer->~_Tp();
-        -:  141:#endif
-       72:  142:    }
-------------------
+      324:  142:    }
         -:  143:
         -:  144:  template<bool>
         -:  145:    struct _Destroy_aux
         -:  146:    {
         -:  147:      template<typename _ForwardIterator>
         -:  148:	static _GLIBCXX20_CONSTEXPR void
-       2*:  149:	__destroy(_ForwardIterator __first, _ForwardIterator __last)
+      15*:  149:	__destroy(_ForwardIterator __first, _ForwardIterator __last)
         -:  150:	{
-      74*:  151:	  for (; __first != __last; ++__first)
-      72*:  152:	    std::_Destroy(std::__addressof(*__first));
-       2*:  153:	}
+     339*:  151:	  for (; __first != __last; ++__first)
+     324*:  152:	    std::_Destroy(std::__addressof(*__first));
+      15*:  153:	}
 ------------------
-_ZNSt12_Destroy_auxILb0EE9__destroyIPSt6vectorIdSaIdEEEEvT_S6_:
+_ZNSt12_Destroy_auxILb0EE9__destroyIN9__gnu_cxx17__normal_iteratorIPSt6vectorIdSaIdEES4_IS6_SaIS6_EEEEEEvT_SB_:
     #####:  149:	__destroy(_ForwardIterator __first, _ForwardIterator __last)
         -:  150:	{
     #####:  151:	  for (; __first != __last; ++__first)
     #####:  152:	    std::_Destroy(std::__addressof(*__first));
     #####:  153:	}
 ------------------
-_ZNSt12_Destroy_auxILb0EE9__destroyIPSt6vectorIiSaIiEEEEvT_S6_:
-        2:  149:	__destroy(_ForwardIterator __first, _ForwardIterator __last)
+_ZNSt12_Destroy_auxILb0EE9__destroyIPSt6vectorIdSaIdEEEEvT_S6_:
+       15:  149:	__destroy(_ForwardIterator __first, _ForwardIterator __last)
         -:  150:	{
-       74:  151:	  for (; __first != __last; ++__first)
-       72:  152:	    std::_Destroy(std::__addressof(*__first));
-        2:  153:	}
+      339:  151:	  for (; __first != __last; ++__first)
+      324:  152:	    std::_Destroy(std::__addressof(*__first));
+       15:  153:	}
 ------------------
         -:  154:    };
         -:  155:
@@ -198,13 +186,13 @@ _ZNSt12_Destroy_auxILb0EE9__destroyIPSt6vectorIiSaIiEEEEvT_S6_:
         -:  158:    {
         -:  159:      template<typename _ForwardIterator>
         -:  160:        static void
-     270*:  161:        __destroy(_ForwardIterator, _ForwardIterator) { }
+     348*:  161:        __destroy(_ForwardIterator, _ForwardIterator) { }
 ------------------
-_ZNSt12_Destroy_auxILb1EE9__destroyIPdEEvT_S3_:
+_ZNSt12_Destroy_auxILb1EE9__destroyIN9__gnu_cxx17__normal_iteratorIPdSt6vectorIdSaIdEEEEEEvT_S9_:
     #####:  161:        __destroy(_ForwardIterator, _ForwardIterator) { }
 ------------------
-_ZNSt12_Destroy_auxILb1EE9__destroyIPiEEvT_S3_:
-      270:  161:        __destroy(_ForwardIterator, _ForwardIterator) { }
+_ZNSt12_Destroy_auxILb1EE9__destroyIPdEEvT_S3_:
+      348:  161:        __destroy(_ForwardIterator, _ForwardIterator) { }
 ------------------
         -:  162:    };
         -:  163:
@@ -215,7 +203,7 @@ _ZNSt12_Destroy_auxILb1EE9__destroyIPiEEvT_S3_:
         -:  168:   */
         -:  169:  template<typename _ForwardIterator>
         -:  170:    _GLIBCXX20_CONSTEXPR inline void
-     272*:  171:    _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+     363*:  171:    _Destroy(_ForwardIterator __first, _ForwardIterator __last)
         -:  172:    {
         -:  173:      typedef typename iterator_traits<_ForwardIterator>::value_type
         -:  174:                       _Value_type;
@@ -229,10 +217,28 @@ _ZNSt12_Destroy_auxILb1EE9__destroyIPiEEvT_S3_:
         -:  182:	return _Destroy_aux<false>::__destroy(__first, __last);
         -:  183:#endif
         -:  184:      std::_Destroy_aux<__has_trivial_destructor(_Value_type)>::
-     272*:  185:	__destroy(__first, __last);
-     272*:  186:    }
+     363*:  185:	__destroy(__first, __last);
+     363*:  186:    }
 ------------------
-_ZSt8_DestroyIPdEvT_S1_:
+_ZSt8_DestroyIN9__gnu_cxx17__normal_iteratorIPdSt6vectorIdSaIdEEEEEvT_S7_:
+    #####:  171:    _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+        -:  172:    {
+        -:  173:      typedef typename iterator_traits<_ForwardIterator>::value_type
+        -:  174:                       _Value_type;
+        -:  175:#if __cplusplus >= 201103L
+        -:  176:      // A deleted destructor is trivial, this ensures we reject such types:
+        -:  177:      static_assert(is_destructible<_Value_type>::value,
+        -:  178:		    "value type is destructible");
+        -:  179:#endif
+        -:  180:#if __cplusplus > 201703L && defined __cpp_lib_is_constant_evaluated
+        -:  181:      if (std::is_constant_evaluated())
+        -:  182:	return _Destroy_aux<false>::__destroy(__first, __last);
+        -:  183:#endif
+        -:  184:      std::_Destroy_aux<__has_trivial_destructor(_Value_type)>::
+    #####:  185:	__destroy(__first, __last);
+    #####:  186:    }
+------------------
+_ZSt8_DestroyIN9__gnu_cxx17__normal_iteratorIPSt6vectorIdSaIdEES2_IS4_SaIS4_EEEEEvT_S9_:
     #####:  171:    _Destroy(_ForwardIterator __first, _ForwardIterator __last)
         -:  172:    {
         -:  173:      typedef typename iterator_traits<_ForwardIterator>::value_type
@@ -251,7 +257,7 @@ _ZSt8_DestroyIPdEvT_S1_:
     #####:  186:    }
 ------------------
 _ZSt8_DestroyIPSt6vectorIdSaIdEEEvT_S4_:
-    #####:  171:    _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+       15:  171:    _Destroy(_ForwardIterator __first, _ForwardIterator __last)
         -:  172:    {
         -:  173:      typedef typename iterator_traits<_ForwardIterator>::value_type
         -:  174:                       _Value_type;
@@ -265,11 +271,11 @@ _ZSt8_DestroyIPSt6vectorIdSaIdEEEvT_S4_:
         -:  182:	return _Destroy_aux<false>::__destroy(__first, __last);
         -:  183:#endif
         -:  184:      std::_Destroy_aux<__has_trivial_destructor(_Value_type)>::
-    #####:  185:	__destroy(__first, __last);
-    #####:  186:    }
+       15:  185:	__destroy(__first, __last);
+       15:  186:    }
 ------------------
-_ZSt8_DestroyIPiEvT_S1_:
-      270:  171:    _Destroy(_ForwardIterator __first, _ForwardIterator __last)
+_ZSt8_DestroyIPdEvT_S1_:
+      348:  171:    _Destroy(_ForwardIterator __first, _ForwardIterator __last)
         -:  172:    {
         -:  173:      typedef typename iterator_traits<_ForwardIterator>::value_type
         -:  174:                       _Value_type;
@@ -283,26 +289,8 @@ _ZSt8_DestroyIPiEvT_S1_:
         -:  182:	return _Destroy_aux<false>::__destroy(__first, __last);
         -:  183:#endif
         -:  184:      std::_Destroy_aux<__has_trivial_destructor(_Value_type)>::
-      270:  185:	__destroy(__first, __last);
-      270:  186:    }
-------------------
-_ZSt8_DestroyIPSt6vectorIiSaIiEEEvT_S4_:
-        2:  171:    _Destroy(_ForwardIterator __first, _ForwardIterator __last)
-        -:  172:    {
-        -:  173:      typedef typename iterator_traits<_ForwardIterator>::value_type
-        -:  174:                       _Value_type;
-        -:  175:#if __cplusplus >= 201103L
-        -:  176:      // A deleted destructor is trivial, this ensures we reject such types:
-        -:  177:      static_assert(is_destructible<_Value_type>::value,
-        -:  178:		    "value type is destructible");
-        -:  179:#endif
-        -:  180:#if __cplusplus > 201703L && defined __cpp_lib_is_constant_evaluated
-        -:  181:      if (std::is_constant_evaluated())
-        -:  182:	return _Destroy_aux<false>::__destroy(__first, __last);
-        -:  183:#endif
-        -:  184:      std::_Destroy_aux<__has_trivial_destructor(_Value_type)>::
-        2:  185:	__destroy(__first, __last);
-        2:  186:    }
+      348:  185:	__destroy(__first, __last);
+      348:  186:    }
 ------------------
         -:  187:
         -:  188:  template<bool>

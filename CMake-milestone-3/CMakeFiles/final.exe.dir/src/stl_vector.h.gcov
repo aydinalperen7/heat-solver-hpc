@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/bits/stl_vector.h
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// Vector implementation -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2001-2021 Free Software Foundation, Inc.
@@ -98,105 +98,130 @@
         -:   94:	pointer _M_finish;
         -:   95:	pointer _M_end_of_storage;
         -:   96:
-     146*:   97:	_Vector_impl_data() _GLIBCXX_NOEXCEPT
-     146*:   98:	: _M_start(), _M_finish(), _M_end_of_storage()
-     146*:   99:	{ }
-------------------
-_ZNSt12_Vector_baseIdSaIdEE17_Vector_impl_dataC2Ev:
-    #####:   97:	_Vector_impl_data() _GLIBCXX_NOEXCEPT
-    #####:   98:	: _M_start(), _M_finish(), _M_end_of_storage()
-    #####:   99:	{ }
+      375:   97:	_Vector_impl_data() _GLIBCXX_NOEXCEPT
+      375:   98:	: _M_start(), _M_finish(), _M_end_of_storage()
+      375:   99:	{ }
 ------------------
 _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE17_Vector_impl_dataC2Ev:
-    #####:   97:	_Vector_impl_data() _GLIBCXX_NOEXCEPT
-    #####:   98:	: _M_start(), _M_finish(), _M_end_of_storage()
-    #####:   99:	{ }
+       21:   97:	_Vector_impl_data() _GLIBCXX_NOEXCEPT
+       21:   98:	: _M_start(), _M_finish(), _M_end_of_storage()
+       21:   99:	{ }
 ------------------
-_ZNSt12_Vector_baseIiSaIiEE17_Vector_impl_dataC2Ev:
-      144:   97:	_Vector_impl_data() _GLIBCXX_NOEXCEPT
-      144:   98:	: _M_start(), _M_finish(), _M_end_of_storage()
-      144:   99:	{ }
-------------------
-_ZNSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EE17_Vector_impl_dataC2Ev:
-        2:   97:	_Vector_impl_data() _GLIBCXX_NOEXCEPT
-        2:   98:	: _M_start(), _M_finish(), _M_end_of_storage()
-        2:   99:	{ }
+_ZNSt12_Vector_baseIdSaIdEE17_Vector_impl_dataC2Ev:
+      354:   97:	_Vector_impl_data() _GLIBCXX_NOEXCEPT
+      354:   98:	: _M_start(), _M_finish(), _M_end_of_storage()
+      354:   99:	{ }
 ------------------
         -:  100:
         -:  101:#if __cplusplus >= 201103L
-      126:  102:	_Vector_impl_data(_Vector_impl_data&& __x) noexcept
-      126:  103:	: _M_start(__x._M_start), _M_finish(__x._M_finish),
-      126:  104:	  _M_end_of_storage(__x._M_end_of_storage)
-      126:  105:	{ __x._M_start = __x._M_finish = __x._M_end_of_storage = pointer(); }
+    #####:  102:	_Vector_impl_data(_Vector_impl_data&& __x) noexcept
+    #####:  103:	: _M_start(__x._M_start), _M_finish(__x._M_finish),
+    #####:  104:	  _M_end_of_storage(__x._M_end_of_storage)
+    #####:  105:	{ __x._M_start = __x._M_finish = __x._M_end_of_storage = pointer(); }
         -:  106:#endif
         -:  107:
         -:  108:	void
-        -:  109:	_M_copy_data(_Vector_impl_data const& __x) _GLIBCXX_NOEXCEPT
+       36:  109:	_M_copy_data(_Vector_impl_data const& __x) _GLIBCXX_NOEXCEPT
         -:  110:	{
-        -:  111:	  _M_start = __x._M_start;
-        -:  112:	  _M_finish = __x._M_finish;
-        -:  113:	  _M_end_of_storage = __x._M_end_of_storage;
-        -:  114:	}
+       36:  111:	  _M_start = __x._M_start;
+       36:  112:	  _M_finish = __x._M_finish;
+       36:  113:	  _M_end_of_storage = __x._M_end_of_storage;
+       36:  114:	}
+------------------
+_ZNSt12_Vector_baseIdSaIdEE17_Vector_impl_data12_M_copy_dataERKS2_:
+       18:  109:	_M_copy_data(_Vector_impl_data const& __x) _GLIBCXX_NOEXCEPT
+        -:  110:	{
+       18:  111:	  _M_start = __x._M_start;
+       18:  112:	  _M_finish = __x._M_finish;
+       18:  113:	  _M_end_of_storage = __x._M_end_of_storage;
+       18:  114:	}
+------------------
+_ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE17_Vector_impl_data12_M_copy_dataERKS5_:
+       18:  109:	_M_copy_data(_Vector_impl_data const& __x) _GLIBCXX_NOEXCEPT
+        -:  110:	{
+       18:  111:	  _M_start = __x._M_start;
+       18:  112:	  _M_finish = __x._M_finish;
+       18:  113:	  _M_end_of_storage = __x._M_end_of_storage;
+       18:  114:	}
+------------------
         -:  115:
         -:  116:	void
-        -:  117:	_M_swap_data(_Vector_impl_data& __x) _GLIBCXX_NOEXCEPT
+       12:  117:	_M_swap_data(_Vector_impl_data& __x) _GLIBCXX_NOEXCEPT
         -:  118:	{
         -:  119:	  // Do not use std::swap(_M_start, __x._M_start), etc as it loses
         -:  120:	  // information used by TBAA.
-        -:  121:	  _Vector_impl_data __tmp;
-        -:  122:	  __tmp._M_copy_data(*this);
-        -:  123:	  _M_copy_data(__x);
-        -:  124:	  __x._M_copy_data(__tmp);
-        -:  125:	}
+       12:  121:	  _Vector_impl_data __tmp;
+       12:  122:	  __tmp._M_copy_data(*this);
+       12:  123:	  _M_copy_data(__x);
+       12:  124:	  __x._M_copy_data(__tmp);
+       12:  125:	}
+------------------
+_ZNSt12_Vector_baseIdSaIdEE17_Vector_impl_data12_M_swap_dataERS2_:
+        6:  117:	_M_swap_data(_Vector_impl_data& __x) _GLIBCXX_NOEXCEPT
+        -:  118:	{
+        -:  119:	  // Do not use std::swap(_M_start, __x._M_start), etc as it loses
+        -:  120:	  // information used by TBAA.
+        6:  121:	  _Vector_impl_data __tmp;
+        6:  122:	  __tmp._M_copy_data(*this);
+        6:  123:	  _M_copy_data(__x);
+        6:  124:	  __x._M_copy_data(__tmp);
+        6:  125:	}
+------------------
+_ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE17_Vector_impl_data12_M_swap_dataERS5_:
+        6:  117:	_M_swap_data(_Vector_impl_data& __x) _GLIBCXX_NOEXCEPT
+        -:  118:	{
+        -:  119:	  // Do not use std::swap(_M_start, __x._M_start), etc as it loses
+        -:  120:	  // information used by TBAA.
+        6:  121:	  _Vector_impl_data __tmp;
+        6:  122:	  __tmp._M_copy_data(*this);
+        6:  123:	  _M_copy_data(__x);
+        6:  124:	  __x._M_copy_data(__tmp);
+        6:  125:	}
+------------------
         -:  126:      };
         -:  127:
         -:  128:      struct _Vector_impl
         -:  129:	: public _Tp_alloc_type, public _Vector_impl_data
         -:  130:      {
-       74:  131:	_Vector_impl() _GLIBCXX_NOEXCEPT_IF(
+        9:  131:	_Vector_impl() _GLIBCXX_NOEXCEPT_IF(
         -:  132:	    is_nothrow_default_constructible<_Tp_alloc_type>::value)
-       74:  133:	: _Tp_alloc_type()
-       74:  134:	{ }
+        9:  133:	: _Tp_alloc_type()
+        9:  134:	{ }
 ------------------
-_ZNSt12_Vector_baseIiSaIiEE12_Vector_implC2Ev:
-       72:  131:	_Vector_impl() _GLIBCXX_NOEXCEPT_IF(
+_ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE12_Vector_implC2Ev:
+        3:  131:	_Vector_impl() _GLIBCXX_NOEXCEPT_IF(
         -:  132:	    is_nothrow_default_constructible<_Tp_alloc_type>::value)
-       72:  133:	: _Tp_alloc_type()
-       72:  134:	{ }
+        3:  133:	: _Tp_alloc_type()
+        3:  134:	{ }
 ------------------
-_ZNSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EE12_Vector_implC2Ev:
-        2:  131:	_Vector_impl() _GLIBCXX_NOEXCEPT_IF(
+_ZNSt12_Vector_baseIdSaIdEE12_Vector_implC2Ev:
+        6:  131:	_Vector_impl() _GLIBCXX_NOEXCEPT_IF(
         -:  132:	    is_nothrow_default_constructible<_Tp_alloc_type>::value)
-        2:  133:	: _Tp_alloc_type()
-        2:  134:	{ }
+        6:  133:	: _Tp_alloc_type()
+        6:  134:	{ }
 ------------------
         -:  135:
-      72*:  136:	_Vector_impl(_Tp_alloc_type const& __a) _GLIBCXX_NOEXCEPT
-      72*:  137:	: _Tp_alloc_type(__a)
-      72*:  138:	{ }
-------------------
-_ZNSt12_Vector_baseIiSaIiEE12_Vector_implC2ERKS0_:
-       72:  136:	_Vector_impl(_Tp_alloc_type const& __a) _GLIBCXX_NOEXCEPT
-       72:  137:	: _Tp_alloc_type(__a)
-       72:  138:	{ }
-------------------
-_ZNSt12_Vector_baseIdSaIdEE12_Vector_implC2ERKS0_:
-    #####:  136:	_Vector_impl(_Tp_alloc_type const& __a) _GLIBCXX_NOEXCEPT
-    #####:  137:	: _Tp_alloc_type(__a)
-    #####:  138:	{ }
+      354:  136:	_Vector_impl(_Tp_alloc_type const& __a) _GLIBCXX_NOEXCEPT
+      354:  137:	: _Tp_alloc_type(__a)
+      354:  138:	{ }
 ------------------
 _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE12_Vector_implC2ERKS3_:
-    #####:  136:	_Vector_impl(_Tp_alloc_type const& __a) _GLIBCXX_NOEXCEPT
-    #####:  137:	: _Tp_alloc_type(__a)
-    #####:  138:	{ }
+       12:  136:	_Vector_impl(_Tp_alloc_type const& __a) _GLIBCXX_NOEXCEPT
+       12:  137:	: _Tp_alloc_type(__a)
+       12:  138:	{ }
+------------------
+_ZNSt12_Vector_baseIdSaIdEE12_Vector_implC2ERKS0_:
+      342:  136:	_Vector_impl(_Tp_alloc_type const& __a) _GLIBCXX_NOEXCEPT
+      342:  137:	: _Tp_alloc_type(__a)
+      342:  138:	{ }
 ------------------
         -:  139:
         -:  140:#if __cplusplus >= 201103L
         -:  141:	// Not defaulted, to enforce noexcept(true) even when
         -:  142:	// !is_nothrow_move_constructible<_Tp_alloc_type>.
-      126:  143:	_Vector_impl(_Vector_impl&& __x) noexcept
-      126:  144:	: _Tp_alloc_type(std::move(__x)), _Vector_impl_data(std::move(__x))
-      126:  145:	{ }
+    #####:  143:	_Vector_impl(_Vector_impl&& __x) noexcept
+    #####:  144:	: _Tp_alloc_type(std::move(__x)), _Vector_impl_data(std::move(__x))
+    #####:  145:	{ }
         -:  146:
         -:  147:	_Vector_impl(_Tp_alloc_type&& __a) noexcept
         -:  148:	: _Tp_alloc_type(std::move(__a))
@@ -327,66 +352,68 @@ _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE12_Vector_implC2ERKS3_:
         -:  273:      typedef _Alloc allocator_type;
         -:  274:
         -:  275:      _Tp_alloc_type&
-     708*:  276:      _M_get_Tp_allocator() _GLIBCXX_NOEXCEPT
-     708*:  277:      { return this->_M_impl; }
-------------------
-_ZNSt12_Vector_baseIdSaIdEE19_M_get_Tp_allocatorEv:
-    #####:  276:      _M_get_Tp_allocator() _GLIBCXX_NOEXCEPT
-    #####:  277:      { return this->_M_impl; }
+      765:  276:      _M_get_Tp_allocator() _GLIBCXX_NOEXCEPT
+      765:  277:      { return this->_M_impl; }
 ------------------
 _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE19_M_get_Tp_allocatorEv:
-    #####:  276:      _M_get_Tp_allocator() _GLIBCXX_NOEXCEPT
-    #####:  277:      { return this->_M_impl; }
-------------------
-_ZNSt12_Vector_baseIiSaIiEE19_M_get_Tp_allocatorEv:
-      678:  276:      _M_get_Tp_allocator() _GLIBCXX_NOEXCEPT
-      678:  277:      { return this->_M_impl; }
-------------------
-_ZNSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EE19_M_get_Tp_allocatorEv:
        30:  276:      _M_get_Tp_allocator() _GLIBCXX_NOEXCEPT
        30:  277:      { return this->_M_impl; }
 ------------------
+_ZNSt12_Vector_baseIdSaIdEE19_M_get_Tp_allocatorEv:
+      735:  276:      _M_get_Tp_allocator() _GLIBCXX_NOEXCEPT
+      735:  277:      { return this->_M_impl; }
+------------------
         -:  278:
         -:  279:      const _Tp_alloc_type&
-     436*:  280:      _M_get_Tp_allocator() const _GLIBCXX_NOEXCEPT
-     436*:  281:      { return this->_M_impl; }
-------------------
-_ZNKSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EE19_M_get_Tp_allocatorEv:
-       28:  280:      _M_get_Tp_allocator() const _GLIBCXX_NOEXCEPT
-       28:  281:      { return this->_M_impl; }
-------------------
-_ZNKSt12_Vector_baseIiSaIiEE19_M_get_Tp_allocatorEv:
-      408:  280:      _M_get_Tp_allocator() const _GLIBCXX_NOEXCEPT
-      408:  281:      { return this->_M_impl; }
-------------------
-_ZNKSt12_Vector_baseIdSaIdEE19_M_get_Tp_allocatorEv:
-    #####:  280:      _M_get_Tp_allocator() const _GLIBCXX_NOEXCEPT
-    #####:  281:      { return this->_M_impl; }
+      387:  280:      _M_get_Tp_allocator() const _GLIBCXX_NOEXCEPT
+      387:  281:      { return this->_M_impl; }
 ------------------
 _ZNKSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE19_M_get_Tp_allocatorEv:
-    #####:  280:      _M_get_Tp_allocator() const _GLIBCXX_NOEXCEPT
-    #####:  281:      { return this->_M_impl; }
+        9:  280:      _M_get_Tp_allocator() const _GLIBCXX_NOEXCEPT
+        9:  281:      { return this->_M_impl; }
+------------------
+_ZNKSt12_Vector_baseIdSaIdEE19_M_get_Tp_allocatorEv:
+      378:  280:      _M_get_Tp_allocator() const _GLIBCXX_NOEXCEPT
+      378:  281:      { return this->_M_impl; }
 ------------------
         -:  282:
         -:  283:      allocator_type
-        -:  284:      get_allocator() const _GLIBCXX_NOEXCEPT
-        -:  285:      { return allocator_type(_M_get_Tp_allocator()); }
+        6:  284:      get_allocator() const _GLIBCXX_NOEXCEPT
+        6:  285:      { return allocator_type(_M_get_Tp_allocator()); }
+------------------
+_ZNKSt12_Vector_baseIdSaIdEE13get_allocatorEv:
+        3:  284:      get_allocator() const _GLIBCXX_NOEXCEPT
+        3:  285:      { return allocator_type(_M_get_Tp_allocator()); }
+------------------
+_ZNKSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE13get_allocatorEv:
+        3:  284:      get_allocator() const _GLIBCXX_NOEXCEPT
+        3:  285:      { return allocator_type(_M_get_Tp_allocator()); }
+------------------
         -:  286:
         -:  287:#if __cplusplus >= 201103L
-       74:  288:      _Vector_base() = default;
+        9:  288:      _Vector_base() = default;
 ------------------
-_ZNSt12_Vector_baseIiSaIiEEC2Ev:
-       72:  288:      _Vector_base() = default;
+_ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EEC2Ev:
+        3:  288:      _Vector_base() = default;
 ------------------
-_ZNSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EEC2Ev:
-        2:  288:      _Vector_base() = default;
+_ZNSt12_Vector_baseIdSaIdEEC2Ev:
+        6:  288:      _Vector_base() = default;
 ------------------
         -:  289:#else
         -:  290:      _Vector_base() { }
         -:  291:#endif
         -:  292:
-        -:  293:      _Vector_base(const allocator_type& __a) _GLIBCXX_NOEXCEPT
-        -:  294:      : _M_impl(__a) { }
+        6:  293:      _Vector_base(const allocator_type& __a) _GLIBCXX_NOEXCEPT
+        6:  294:      : _M_impl(__a) { }
+------------------
+_ZNSt12_Vector_baseIdSaIdEEC2ERKS0_:
+        3:  293:      _Vector_base(const allocator_type& __a) _GLIBCXX_NOEXCEPT
+        3:  294:      : _M_impl(__a) { }
+------------------
+_ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EEC2ERKS3_:
+        3:  293:      _Vector_base(const allocator_type& __a) _GLIBCXX_NOEXCEPT
+        3:  294:      : _M_impl(__a) { }
+------------------
         -:  295:
         -:  296:      // Kept for ABI compatibility.
         -:  297:#if !_GLIBCXX_INLINE_VERSION
@@ -395,28 +422,23 @@ _ZNSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EEC2Ev:
         -:  300:      { _M_create_storage(__n); }
         -:  301:#endif
         -:  302:
-      72*:  303:      _Vector_base(size_t __n, const allocator_type& __a)
-      72*:  304:      : _M_impl(__a)
-      72*:  305:      { _M_create_storage(__n); }
-------------------
-_ZNSt12_Vector_baseIiSaIiEEC2EmRKS0_:
-       72:  303:      _Vector_base(size_t __n, const allocator_type& __a)
-       72:  304:      : _M_impl(__a)
-       72:  305:      { _M_create_storage(__n); }
-------------------
-_ZNSt12_Vector_baseIdSaIdEEC2EmRKS0_:
-    #####:  303:      _Vector_base(size_t __n, const allocator_type& __a)
-    #####:  304:      : _M_impl(__a)
-    #####:  305:      { _M_create_storage(__n); }
+      348:  303:      _Vector_base(size_t __n, const allocator_type& __a)
+      348:  304:      : _M_impl(__a)
+      348:  305:      { _M_create_storage(__n); }
 ------------------
 _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EEC2EmRKS3_:
-    #####:  303:      _Vector_base(size_t __n, const allocator_type& __a)
-    #####:  304:      : _M_impl(__a)
-    #####:  305:      { _M_create_storage(__n); }
+        9:  303:      _Vector_base(size_t __n, const allocator_type& __a)
+        9:  304:      : _M_impl(__a)
+        9:  305:      { _M_create_storage(__n); }
+------------------
+_ZNSt12_Vector_baseIdSaIdEEC2EmRKS0_:
+      339:  303:      _Vector_base(size_t __n, const allocator_type& __a)
+      339:  304:      : _M_impl(__a)
+      339:  305:      { _M_create_storage(__n); }
 ------------------
         -:  306:
         -:  307:#if __cplusplus >= 201103L
-      126:  308:      _Vector_base(_Vector_base&&) = default;
+    #####:  308:      _Vector_base(_Vector_base&&) = default;
         -:  309:
         -:  310:      // Kept for ABI compatibility.
         -:  311:# if !_GLIBCXX_INLINE_VERSION
@@ -441,153 +463,101 @@ _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EEC2EmRKS3_:
         -:  330:      { }
         -:  331:#endif
         -:  332:
-     272*:  333:      ~_Vector_base() _GLIBCXX_NOEXCEPT
+      363:  333:      ~_Vector_base() _GLIBCXX_NOEXCEPT
         -:  334:      {
-     272*:  335:	_M_deallocate(_M_impl._M_start,
-     272*:  336:		      _M_impl._M_end_of_storage - _M_impl._M_start);
-     272*:  337:      }
-------------------
-_ZNSt12_Vector_baseIdSaIdEED2Ev:
-    #####:  333:      ~_Vector_base() _GLIBCXX_NOEXCEPT
-        -:  334:      {
-    #####:  335:	_M_deallocate(_M_impl._M_start,
-    #####:  336:		      _M_impl._M_end_of_storage - _M_impl._M_start);
-    #####:  337:      }
+      363:  335:	_M_deallocate(_M_impl._M_start,
+      363:  336:		      _M_impl._M_end_of_storage - _M_impl._M_start);
+      363:  337:      }
 ------------------
 _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EED2Ev:
-    #####:  333:      ~_Vector_base() _GLIBCXX_NOEXCEPT
+       15:  333:      ~_Vector_base() _GLIBCXX_NOEXCEPT
         -:  334:      {
-    #####:  335:	_M_deallocate(_M_impl._M_start,
-    #####:  336:		      _M_impl._M_end_of_storage - _M_impl._M_start);
-    #####:  337:      }
+       15:  335:	_M_deallocate(_M_impl._M_start,
+       15:  336:		      _M_impl._M_end_of_storage - _M_impl._M_start);
+       15:  337:      }
 ------------------
-_ZNSt12_Vector_baseIiSaIiEED2Ev:
-      270:  333:      ~_Vector_base() _GLIBCXX_NOEXCEPT
+_ZNSt12_Vector_baseIdSaIdEED2Ev:
+      348:  333:      ~_Vector_base() _GLIBCXX_NOEXCEPT
         -:  334:      {
-      270:  335:	_M_deallocate(_M_impl._M_start,
-      270:  336:		      _M_impl._M_end_of_storage - _M_impl._M_start);
-      270:  337:      }
-------------------
-_ZNSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EED2Ev:
-        2:  333:      ~_Vector_base() _GLIBCXX_NOEXCEPT
-        -:  334:      {
-        2:  335:	_M_deallocate(_M_impl._M_start,
-        2:  336:		      _M_impl._M_end_of_storage - _M_impl._M_start);
-        2:  337:      }
+      348:  335:	_M_deallocate(_M_impl._M_start,
+      348:  336:		      _M_impl._M_end_of_storage - _M_impl._M_start);
+      348:  337:      }
 ------------------
         -:  338:
         -:  339:    public:
         -:  340:      _Vector_impl _M_impl;
         -:  341:
         -:  342:      pointer
-     254*:  343:      _M_allocate(size_t __n)
+      369:  343:      _M_allocate(size_t __n)
         -:  344:      {
         -:  345:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-     254*:  346:	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
-        -:  347:      }
-------------------
-_ZNSt12_Vector_baseIdSaIdEE11_M_allocateEm:
-    #####:  343:      _M_allocate(size_t __n)
-        -:  344:      {
-        -:  345:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-    #####:  346:	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+     369*:  346:	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
         -:  347:      }
 ------------------
 _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE11_M_allocateEm:
-    #####:  343:      _M_allocate(size_t __n)
+        9:  343:      _M_allocate(size_t __n)
         -:  344:      {
         -:  345:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-    #####:  346:	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+       9*:  346:	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
         -:  347:      }
 ------------------
-_ZNSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EE11_M_allocateEm:
-       14:  343:      _M_allocate(size_t __n)
+_ZNSt12_Vector_baseIdSaIdEE11_M_allocateEm:
+      360:  343:      _M_allocate(size_t __n)
         -:  344:      {
         -:  345:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-      14*:  346:	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
-        -:  347:      }
-------------------
-_ZNSt12_Vector_baseIiSaIiEE11_M_allocateEm:
-      240:  343:      _M_allocate(size_t __n)
-        -:  344:      {
-        -:  345:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-     240*:  346:	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+     360*:  346:	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
         -:  347:      }
 ------------------
         -:  348:
         -:  349:      void
-     454*:  350:      _M_deallocate(pointer __p, size_t __n)
+      384:  350:      _M_deallocate(pointer __p, size_t __n)
         -:  351:      {
         -:  352:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-     454*:  353:	if (__p)
-     254*:  354:	  _Tr::deallocate(_M_impl, __p, __n);
-     454*:  355:      }
-------------------
-_ZNSt12_Vector_baseIdSaIdEE13_M_deallocateEPdm:
-    #####:  350:      _M_deallocate(pointer __p, size_t __n)
-        -:  351:      {
-        -:  352:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-    #####:  353:	if (__p)
-    #####:  354:	  _Tr::deallocate(_M_impl, __p, __n);
-    #####:  355:      }
+      384:  353:	if (__p)
+      369:  354:	  _Tr::deallocate(_M_impl, __p, __n);
+      384:  355:      }
 ------------------
 _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE13_M_deallocateEPS2_m:
-    #####:  350:      _M_deallocate(pointer __p, size_t __n)
+       15:  350:      _M_deallocate(pointer __p, size_t __n)
         -:  351:      {
         -:  352:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-    #####:  353:	if (__p)
-    #####:  354:	  _Tr::deallocate(_M_impl, __p, __n);
-    #####:  355:      }
+       15:  353:	if (__p)
+        9:  354:	  _Tr::deallocate(_M_impl, __p, __n);
+       15:  355:      }
 ------------------
-_ZNSt12_Vector_baseIiSaIiEE13_M_deallocateEPim:
-      438:  350:      _M_deallocate(pointer __p, size_t __n)
+_ZNSt12_Vector_baseIdSaIdEE13_M_deallocateEPdm:
+      369:  350:      _M_deallocate(pointer __p, size_t __n)
         -:  351:      {
         -:  352:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-      438:  353:	if (__p)
-      240:  354:	  _Tr::deallocate(_M_impl, __p, __n);
-      438:  355:      }
-------------------
-_ZNSt12_Vector_baseISt6vectorIiSaIiEESaIS2_EE13_M_deallocateEPS2_m:
-       16:  350:      _M_deallocate(pointer __p, size_t __n)
-        -:  351:      {
-        -:  352:	typedef __gnu_cxx::__alloc_traits<_Tp_alloc_type> _Tr;
-       16:  353:	if (__p)
-       14:  354:	  _Tr::deallocate(_M_impl, __p, __n);
-       16:  355:      }
+      369:  353:	if (__p)
+      360:  354:	  _Tr::deallocate(_M_impl, __p, __n);
+      369:  355:      }
 ------------------
         -:  356:
         -:  357:    protected:
         -:  358:      void
-      72*:  359:      _M_create_storage(size_t __n)
+      348:  359:      _M_create_storage(size_t __n)
         -:  360:      {
-      72*:  361:	this->_M_impl._M_start = this->_M_allocate(__n);
-      72*:  362:	this->_M_impl._M_finish = this->_M_impl._M_start;
-      72*:  363:	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
-      72*:  364:      }
-------------------
-_ZNSt12_Vector_baseIiSaIiEE17_M_create_storageEm:
-       72:  359:      _M_create_storage(size_t __n)
-        -:  360:      {
-       72:  361:	this->_M_impl._M_start = this->_M_allocate(__n);
-       72:  362:	this->_M_impl._M_finish = this->_M_impl._M_start;
-       72:  363:	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
-       72:  364:      }
-------------------
-_ZNSt12_Vector_baseIdSaIdEE17_M_create_storageEm:
-    #####:  359:      _M_create_storage(size_t __n)
-        -:  360:      {
-    #####:  361:	this->_M_impl._M_start = this->_M_allocate(__n);
-    #####:  362:	this->_M_impl._M_finish = this->_M_impl._M_start;
-    #####:  363:	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
-    #####:  364:      }
+      348:  361:	this->_M_impl._M_start = this->_M_allocate(__n);
+      348:  362:	this->_M_impl._M_finish = this->_M_impl._M_start;
+      348:  363:	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+      348:  364:      }
 ------------------
 _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE17_M_create_storageEm:
-    #####:  359:      _M_create_storage(size_t __n)
+        9:  359:      _M_create_storage(size_t __n)
         -:  360:      {
-    #####:  361:	this->_M_impl._M_start = this->_M_allocate(__n);
-    #####:  362:	this->_M_impl._M_finish = this->_M_impl._M_start;
-    #####:  363:	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
-    #####:  364:      }
+        9:  361:	this->_M_impl._M_start = this->_M_allocate(__n);
+        9:  362:	this->_M_impl._M_finish = this->_M_impl._M_start;
+        9:  363:	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+        9:  364:      }
+------------------
+_ZNSt12_Vector_baseIdSaIdEE17_M_create_storageEm:
+      339:  359:      _M_create_storage(size_t __n)
+        -:  360:      {
+      339:  361:	this->_M_impl._M_start = this->_M_allocate(__n);
+      339:  362:	this->_M_impl._M_finish = this->_M_impl._M_start;
+      339:  363:	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+      339:  364:      }
 ------------------
         -:  365:    };
         -:  366:
@@ -677,24 +647,24 @@ _ZNSt12_Vector_baseISt6vectorIdSaIdEESaIS2_EE17_M_create_storageEm:
         -:  450:      }
         -:  451:
         -:  452:      static pointer
-      364:  453:      _S_do_relocate(pointer __first, pointer __last, pointer __result,
+      42*:  453:      _S_do_relocate(pointer __first, pointer __last, pointer __result,
         -:  454:		     _Tp_alloc_type& __alloc, true_type) noexcept
         -:  455:      {
-      364:  456:	return std::__relocate_a(__first, __last, __result, __alloc);
+      42*:  456:	return std::__relocate_a(__first, __last, __result, __alloc);
         -:  457:      }
 ------------------
-_ZNSt6vectorIS_IiSaIiEESaIS1_EE14_S_do_relocateEPS1_S4_S4_RS2_St17integral_constantIbLb1EE:
-       28:  453:      _S_do_relocate(pointer __first, pointer __last, pointer __result,
+_ZNSt6vectorIS_IdSaIdEESaIS1_EE14_S_do_relocateEPS1_S4_S4_RS2_St17integral_constantIbLb1EE:
+    #####:  453:      _S_do_relocate(pointer __first, pointer __last, pointer __result,
         -:  454:		     _Tp_alloc_type& __alloc, true_type) noexcept
         -:  455:      {
-       28:  456:	return std::__relocate_a(__first, __last, __result, __alloc);
+    #####:  456:	return std::__relocate_a(__first, __last, __result, __alloc);
         -:  457:      }
 ------------------
-_ZNSt6vectorIiSaIiEE14_S_do_relocateEPiS2_S2_RS0_St17integral_constantIbLb1EE:
-      336:  453:      _S_do_relocate(pointer __first, pointer __last, pointer __result,
+_ZNSt6vectorIdSaIdEE14_S_do_relocateEPdS2_S2_RS0_St17integral_constantIbLb1EE:
+       42:  453:      _S_do_relocate(pointer __first, pointer __last, pointer __result,
         -:  454:		     _Tp_alloc_type& __alloc, true_type) noexcept
         -:  455:      {
-      336:  456:	return std::__relocate_a(__first, __last, __result, __alloc);
+       42:  456:	return std::__relocate_a(__first, __last, __result, __alloc);
         -:  457:      }
 ------------------
         -:  458:
@@ -704,27 +674,27 @@ _ZNSt6vectorIiSaIiEE14_S_do_relocateEPiS2_S2_RS0_St17integral_constantIbLb1EE:
         -:  462:      { return __result; }
         -:  463:
         -:  464:      static pointer
-      364:  465:      _S_relocate(pointer __first, pointer __last, pointer __result,
+      42*:  465:      _S_relocate(pointer __first, pointer __last, pointer __result,
         -:  466:		  _Tp_alloc_type& __alloc) noexcept
         -:  467:      {
         -:  468:	using __do_it = __bool_constant<_S_use_relocate()>;
-      364:  469:	return _S_do_relocate(__first, __last, __result, __alloc, __do_it{});
+      42*:  469:	return _S_do_relocate(__first, __last, __result, __alloc, __do_it{});
         -:  470:      }
 ------------------
-_ZNSt6vectorIS_IiSaIiEESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_:
-       28:  465:      _S_relocate(pointer __first, pointer __last, pointer __result,
+_ZNSt6vectorIS_IdSaIdEESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_:
+    #####:  465:      _S_relocate(pointer __first, pointer __last, pointer __result,
         -:  466:		  _Tp_alloc_type& __alloc) noexcept
         -:  467:      {
         -:  468:	using __do_it = __bool_constant<_S_use_relocate()>;
-       28:  469:	return _S_do_relocate(__first, __last, __result, __alloc, __do_it{});
+    #####:  469:	return _S_do_relocate(__first, __last, __result, __alloc, __do_it{});
         -:  470:      }
 ------------------
-_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_:
-      336:  465:      _S_relocate(pointer __first, pointer __last, pointer __result,
+_ZNSt6vectorIdSaIdEE11_S_relocateEPdS2_S2_RS0_:
+       42:  465:      _S_relocate(pointer __first, pointer __last, pointer __result,
         -:  466:		  _Tp_alloc_type& __alloc) noexcept
         -:  467:      {
         -:  468:	using __do_it = __bool_constant<_S_use_relocate()>;
-      336:  469:	return _S_do_relocate(__first, __last, __result, __alloc, __do_it{});
+       42:  469:	return _S_do_relocate(__first, __last, __result, __alloc, __do_it{});
         -:  470:      }
 ------------------
         -:  471:#endif // C++11
@@ -743,13 +713,13 @@ _ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_:
         -:  484:       *  @brief  Creates a %vector with no elements.
         -:  485:       */
         -:  486:#if __cplusplus >= 201103L
-       74:  487:      vector() = default;
+        9:  487:      vector() = default;
 ------------------
-_ZNSt6vectorIiSaIiEEC2Ev:
-       72:  487:      vector() = default;
+_ZNSt6vectorIS_IdSaIdEESaIS1_EEC2Ev:
+        3:  487:      vector() = default;
 ------------------
-_ZNSt6vectorIS_IiSaIiEESaIS1_EEC2Ev:
-        2:  487:      vector() = default;
+_ZNSt6vectorIdSaIdEEC2Ev:
+        6:  487:      vector() = default;
 ------------------
         -:  488:#else
         -:  489:      vector() { }
@@ -760,8 +730,17 @@ _ZNSt6vectorIS_IiSaIiEESaIS1_EEC2Ev:
         -:  494:       *  @param  __a  An allocator object.
         -:  495:       */
         -:  496:      explicit
-        -:  497:      vector(const allocator_type& __a) _GLIBCXX_NOEXCEPT
-        -:  498:      : _Base(__a) { }
+        6:  497:      vector(const allocator_type& __a) _GLIBCXX_NOEXCEPT
+        6:  498:      : _Base(__a) { }
+------------------
+_ZNSt6vectorIdSaIdEEC2ERKS0_:
+        3:  497:      vector(const allocator_type& __a) _GLIBCXX_NOEXCEPT
+        3:  498:      : _Base(__a) { }
+------------------
+_ZNSt6vectorIS_IdSaIdEESaIS1_EEC2ERKS2_:
+        3:  497:      vector(const allocator_type& __a) _GLIBCXX_NOEXCEPT
+        3:  498:      : _Base(__a) { }
+------------------
         -:  499:
         -:  500:#if __cplusplus >= 201103L
         -:  501:      /**
@@ -816,48 +795,37 @@ _ZNSt6vectorIS_IiSaIiEESaIS1_EEC2Ev:
         -:  550:       *  The newly-created %vector uses a copy of the allocator object used
         -:  551:       *  by @a __x (unless the allocator traits dictate a different object).
         -:  552:       */
-      72*:  553:      vector(const vector& __x)
+      339:  553:      vector(const vector& __x)
         -:  554:      : _Base(__x.size(),
-      72*:  555:	_Alloc_traits::_S_select_on_copy(__x._M_get_Tp_allocator()))
+      339:  555:	_Alloc_traits::_S_select_on_copy(__x._M_get_Tp_allocator()))
         -:  556:      {
-      72*:  557:	this->_M_impl._M_finish =
-      72*:  558:	  std::__uninitialized_copy_a(__x.begin(), __x.end(),
+      339:  557:	this->_M_impl._M_finish =
+      339:  558:	  std::__uninitialized_copy_a(__x.begin(), __x.end(),
         -:  559:				      this->_M_impl._M_start,
-      72*:  560:				      _M_get_Tp_allocator());
-      72*:  561:      }
-------------------
-_ZNSt6vectorIiSaIiEEC2ERKS1_:
-       72:  553:      vector(const vector& __x)
-        -:  554:      : _Base(__x.size(),
-       72:  555:	_Alloc_traits::_S_select_on_copy(__x._M_get_Tp_allocator()))
-        -:  556:      {
-       72:  557:	this->_M_impl._M_finish =
-       72:  558:	  std::__uninitialized_copy_a(__x.begin(), __x.end(),
-        -:  559:				      this->_M_impl._M_start,
-       72:  560:				      _M_get_Tp_allocator());
-       72:  561:      }
-------------------
-_ZNSt6vectorIdSaIdEEC2ERKS1_:
-    #####:  553:      vector(const vector& __x)
-        -:  554:      : _Base(__x.size(),
-    #####:  555:	_Alloc_traits::_S_select_on_copy(__x._M_get_Tp_allocator()))
-        -:  556:      {
-    #####:  557:	this->_M_impl._M_finish =
-    #####:  558:	  std::__uninitialized_copy_a(__x.begin(), __x.end(),
-        -:  559:				      this->_M_impl._M_start,
-    #####:  560:				      _M_get_Tp_allocator());
-    #####:  561:      }
+      339:  560:				      _M_get_Tp_allocator());
+      339:  561:      }
 ------------------
 _ZNSt6vectorIS_IdSaIdEESaIS1_EEC2ERKS3_:
-    #####:  553:      vector(const vector& __x)
+        6:  553:      vector(const vector& __x)
         -:  554:      : _Base(__x.size(),
-    #####:  555:	_Alloc_traits::_S_select_on_copy(__x._M_get_Tp_allocator()))
+        6:  555:	_Alloc_traits::_S_select_on_copy(__x._M_get_Tp_allocator()))
         -:  556:      {
-    #####:  557:	this->_M_impl._M_finish =
-    #####:  558:	  std::__uninitialized_copy_a(__x.begin(), __x.end(),
+        6:  557:	this->_M_impl._M_finish =
+        6:  558:	  std::__uninitialized_copy_a(__x.begin(), __x.end(),
         -:  559:				      this->_M_impl._M_start,
-    #####:  560:				      _M_get_Tp_allocator());
-    #####:  561:      }
+        6:  560:				      _M_get_Tp_allocator());
+        6:  561:      }
+------------------
+_ZNSt6vectorIdSaIdEEC2ERKS1_:
+      333:  553:      vector(const vector& __x)
+        -:  554:      : _Base(__x.size(),
+      333:  555:	_Alloc_traits::_S_select_on_copy(__x._M_get_Tp_allocator()))
+        -:  556:      {
+      333:  557:	this->_M_impl._M_finish =
+      333:  558:	  std::__uninitialized_copy_a(__x.begin(), __x.end(),
+        -:  559:				      this->_M_impl._M_start,
+      333:  560:				      _M_get_Tp_allocator());
+      333:  561:      }
 ------------------
         -:  562:
         -:  563:#if __cplusplus >= 201103L
@@ -869,7 +837,7 @@ _ZNSt6vectorIS_IdSaIdEESaIS1_EEC2ERKS3_:
         -:  569:       *  The contents of the moved instance are a valid, but unspecified
         -:  570:       *  %vector.
         -:  571:       */
-      126:  572:      vector(vector&&) noexcept = default;
+    #####:  572:      vector(vector&&) noexcept = default;
         -:  573:
         -:  574:      /// Copy constructor with alternative allocator
         -:  575:      vector(const vector& __x, const allocator_type& __a)
@@ -975,44 +943,28 @@ _ZNSt6vectorIS_IdSaIdEESaIS1_EEC2ERKS3_:
         -:  675:       *  not touched in any way.  Managing the pointer is the user's
         -:  676:       *  responsibility.
         -:  677:       */
-     272*:  678:      ~vector() _GLIBCXX_NOEXCEPT
+      363:  678:      ~vector() _GLIBCXX_NOEXCEPT
         -:  679:      {
-     272*:  680:	std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish,
-     272*:  681:		      _M_get_Tp_allocator());
+      363:  680:	std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish,
+      363:  681:		      _M_get_Tp_allocator());
         -:  682:	_GLIBCXX_ASAN_ANNOTATE_BEFORE_DEALLOC;
-     272*:  683:      }
-------------------
-_ZNSt6vectorIdSaIdEED2Ev:
-    #####:  678:      ~vector() _GLIBCXX_NOEXCEPT
-        -:  679:      {
-    #####:  680:	std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish,
-    #####:  681:		      _M_get_Tp_allocator());
-        -:  682:	_GLIBCXX_ASAN_ANNOTATE_BEFORE_DEALLOC;
-    #####:  683:      }
+      363:  683:      }
 ------------------
 _ZNSt6vectorIS_IdSaIdEESaIS1_EED2Ev:
-    #####:  678:      ~vector() _GLIBCXX_NOEXCEPT
+       15:  678:      ~vector() _GLIBCXX_NOEXCEPT
         -:  679:      {
-    #####:  680:	std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish,
-    #####:  681:		      _M_get_Tp_allocator());
+       15:  680:	std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish,
+       15:  681:		      _M_get_Tp_allocator());
         -:  682:	_GLIBCXX_ASAN_ANNOTATE_BEFORE_DEALLOC;
-    #####:  683:      }
+       15:  683:      }
 ------------------
-_ZNSt6vectorIiSaIiEED2Ev:
-      270:  678:      ~vector() _GLIBCXX_NOEXCEPT
+_ZNSt6vectorIdSaIdEED2Ev:
+      348:  678:      ~vector() _GLIBCXX_NOEXCEPT
         -:  679:      {
-      270:  680:	std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish,
-      270:  681:		      _M_get_Tp_allocator());
+      348:  680:	std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish,
+      348:  681:		      _M_get_Tp_allocator());
         -:  682:	_GLIBCXX_ASAN_ANNOTATE_BEFORE_DEALLOC;
-      270:  683:      }
-------------------
-_ZNSt6vectorIS_IiSaIiEESaIS1_EED2Ev:
-        2:  678:      ~vector() _GLIBCXX_NOEXCEPT
-        -:  679:      {
-        2:  680:	std::_Destroy(this->_M_impl._M_start, this->_M_impl._M_finish,
-        2:  681:		      _M_get_Tp_allocator());
-        -:  682:	_GLIBCXX_ASAN_ANNOTATE_BEFORE_DEALLOC;
-        2:  683:      }
+      348:  683:      }
 ------------------
         -:  684:
         -:  685:      /**
@@ -1039,14 +991,35 @@ _ZNSt6vectorIS_IiSaIiEESaIS1_EED2Ev:
         -:  706:       *  Whether the allocator is moved depends on the allocator traits.
         -:  707:       */
         -:  708:      vector&
-        -:  709:      operator=(vector&& __x) noexcept(_Alloc_traits::_S_nothrow_move())
+        6:  709:      operator=(vector&& __x) noexcept(_Alloc_traits::_S_nothrow_move())
         -:  710:      {
-        -:  711:	constexpr bool __move_storage =
+        6:  711:	constexpr bool __move_storage =
         -:  712:	  _Alloc_traits::_S_propagate_on_move_assign()
         -:  713:	  || _Alloc_traits::_S_always_equal();
-        -:  714:	_M_move_assign(std::move(__x), __bool_constant<__move_storage>());
-        -:  715:	return *this;
+        6:  714:	_M_move_assign(std::move(__x), __bool_constant<__move_storage>());
+        6:  715:	return *this;
         -:  716:      }
+------------------
+_ZNSt6vectorIdSaIdEEaSEOS1_:
+        3:  709:      operator=(vector&& __x) noexcept(_Alloc_traits::_S_nothrow_move())
+        -:  710:      {
+        3:  711:	constexpr bool __move_storage =
+        -:  712:	  _Alloc_traits::_S_propagate_on_move_assign()
+        -:  713:	  || _Alloc_traits::_S_always_equal();
+        3:  714:	_M_move_assign(std::move(__x), __bool_constant<__move_storage>());
+        3:  715:	return *this;
+        -:  716:      }
+------------------
+_ZNSt6vectorIS_IdSaIdEESaIS1_EEaSEOS3_:
+        3:  709:      operator=(vector&& __x) noexcept(_Alloc_traits::_S_nothrow_move())
+        -:  710:      {
+        3:  711:	constexpr bool __move_storage =
+        -:  712:	  _Alloc_traits::_S_propagate_on_move_assign()
+        -:  713:	  || _Alloc_traits::_S_always_equal();
+        3:  714:	_M_move_assign(std::move(__x), __bool_constant<__move_storage>());
+        3:  715:	return *this;
+        -:  716:      }
+------------------
         -:  717:
         -:  718:      /**
         -:  719:       *  @brief  %Vector list assignment operator.
@@ -1141,16 +1114,16 @@ _ZNSt6vectorIS_IiSaIiEESaIS1_EED2Ev:
         -:  808:       *  element order.
         -:  809:       */
         -:  810:      iterator
-      182:  811:      begin() _GLIBCXX_NOEXCEPT
-      182:  812:      { return iterator(this->_M_impl._M_start); }
+      21*:  811:      begin() _GLIBCXX_NOEXCEPT
+      21*:  812:      { return iterator(this->_M_impl._M_start); }
 ------------------
-_ZNSt6vectorIS_IiSaIiEESaIS1_EE5beginEv:
-       14:  811:      begin() _GLIBCXX_NOEXCEPT
-       14:  812:      { return iterator(this->_M_impl._M_start); }
+_ZNSt6vectorIdSaIdEE5beginEv:
+       21:  811:      begin() _GLIBCXX_NOEXCEPT
+       21:  812:      { return iterator(this->_M_impl._M_start); }
 ------------------
-_ZNSt6vectorIiSaIiEE5beginEv:
-      168:  811:      begin() _GLIBCXX_NOEXCEPT
-      168:  812:      { return iterator(this->_M_impl._M_start); }
+_ZNSt6vectorIS_IdSaIdEESaIS1_EE5beginEv:
+    #####:  811:      begin() _GLIBCXX_NOEXCEPT
+    #####:  812:      { return iterator(this->_M_impl._M_start); }
 ------------------
         -:  813:
         -:  814:      /**
@@ -1159,20 +1132,16 @@ _ZNSt6vectorIiSaIiEE5beginEv:
         -:  817:       *  element order.
         -:  818:       */
         -:  819:      const_iterator
-      72*:  820:      begin() const _GLIBCXX_NOEXCEPT
-      72*:  821:      { return const_iterator(this->_M_impl._M_start); }
-------------------
-_ZNKSt6vectorIiSaIiEE5beginEv:
-       72:  820:      begin() const _GLIBCXX_NOEXCEPT
-       72:  821:      { return const_iterator(this->_M_impl._M_start); }
-------------------
-_ZNKSt6vectorIdSaIdEE5beginEv:
-    #####:  820:      begin() const _GLIBCXX_NOEXCEPT
-    #####:  821:      { return const_iterator(this->_M_impl._M_start); }
+      339:  820:      begin() const _GLIBCXX_NOEXCEPT
+      339:  821:      { return const_iterator(this->_M_impl._M_start); }
 ------------------
 _ZNKSt6vectorIS_IdSaIdEESaIS1_EE5beginEv:
-    #####:  820:      begin() const _GLIBCXX_NOEXCEPT
-    #####:  821:      { return const_iterator(this->_M_impl._M_start); }
+        6:  820:      begin() const _GLIBCXX_NOEXCEPT
+        6:  821:      { return const_iterator(this->_M_impl._M_start); }
+------------------
+_ZNKSt6vectorIdSaIdEE5beginEv:
+      333:  820:      begin() const _GLIBCXX_NOEXCEPT
+      333:  821:      { return const_iterator(this->_M_impl._M_start); }
 ------------------
         -:  822:
         -:  823:      /**
@@ -1181,16 +1150,16 @@ _ZNKSt6vectorIS_IdSaIdEESaIS1_EE5beginEv:
         -:  826:       *  element order.
         -:  827:       */
         -:  828:      iterator
-      182:  829:      end() _GLIBCXX_NOEXCEPT
-      182:  830:      { return iterator(this->_M_impl._M_finish); }
+      21*:  829:      end() _GLIBCXX_NOEXCEPT
+      21*:  830:      { return iterator(this->_M_impl._M_finish); }
 ------------------
-_ZNSt6vectorIS_IiSaIiEESaIS1_EE3endEv:
-       14:  829:      end() _GLIBCXX_NOEXCEPT
-       14:  830:      { return iterator(this->_M_impl._M_finish); }
+_ZNSt6vectorIS_IdSaIdEESaIS1_EE3endEv:
+    #####:  829:      end() _GLIBCXX_NOEXCEPT
+    #####:  830:      { return iterator(this->_M_impl._M_finish); }
 ------------------
-_ZNSt6vectorIiSaIiEE3endEv:
-      168:  829:      end() _GLIBCXX_NOEXCEPT
-      168:  830:      { return iterator(this->_M_impl._M_finish); }
+_ZNSt6vectorIdSaIdEE3endEv:
+       21:  829:      end() _GLIBCXX_NOEXCEPT
+       21:  830:      { return iterator(this->_M_impl._M_finish); }
 ------------------
         -:  831:
         -:  832:      /**
@@ -1199,20 +1168,16 @@ _ZNSt6vectorIiSaIiEE3endEv:
         -:  835:       *  ordinary element order.
         -:  836:       */
         -:  837:      const_iterator
-      72*:  838:      end() const _GLIBCXX_NOEXCEPT
-      72*:  839:      { return const_iterator(this->_M_impl._M_finish); }
-------------------
-_ZNKSt6vectorIiSaIiEE3endEv:
-       72:  838:      end() const _GLIBCXX_NOEXCEPT
-       72:  839:      { return const_iterator(this->_M_impl._M_finish); }
-------------------
-_ZNKSt6vectorIdSaIdEE3endEv:
-    #####:  838:      end() const _GLIBCXX_NOEXCEPT
-    #####:  839:      { return const_iterator(this->_M_impl._M_finish); }
+      339:  838:      end() const _GLIBCXX_NOEXCEPT
+      339:  839:      { return const_iterator(this->_M_impl._M_finish); }
 ------------------
 _ZNKSt6vectorIS_IdSaIdEESaIS1_EE3endEv:
-    #####:  838:      end() const _GLIBCXX_NOEXCEPT
-    #####:  839:      { return const_iterator(this->_M_impl._M_finish); }
+        6:  838:      end() const _GLIBCXX_NOEXCEPT
+        6:  839:      { return const_iterator(this->_M_impl._M_finish); }
+------------------
+_ZNKSt6vectorIdSaIdEE3endEv:
+      333:  838:      end() const _GLIBCXX_NOEXCEPT
+      333:  839:      { return const_iterator(this->_M_impl._M_finish); }
 ------------------
         -:  840:
         -:  841:      /**
@@ -1292,38 +1257,30 @@ _ZNKSt6vectorIS_IdSaIdEESaIS1_EE3endEv:
         -:  915:      // [23.2.4.2] capacity
         -:  916:      /**  Returns the number of elements in the %vector.  */
         -:  917:      size_type
-   21200*:  918:      size() const _GLIBCXX_NOEXCEPT
-   21200*:  919:      { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
-------------------
-_ZNKSt6vectorIS_IiSaIiEESaIS1_EE4sizeEv:
-       56:  918:      size() const _GLIBCXX_NOEXCEPT
-       56:  919:      { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
-------------------
-_ZNKSt6vectorIdSaIdEE4sizeEv:
-    #####:  918:      size() const _GLIBCXX_NOEXCEPT
-    #####:  919:      { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
+      423:  918:      size() const _GLIBCXX_NOEXCEPT
+      423:  919:      { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
 ------------------
 _ZNKSt6vectorIS_IdSaIdEESaIS1_EE4sizeEv:
-    #####:  918:      size() const _GLIBCXX_NOEXCEPT
-    #####:  919:      { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
+        6:  918:      size() const _GLIBCXX_NOEXCEPT
+        6:  919:      { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
 ------------------
-_ZNKSt6vectorIiSaIiEE4sizeEv:
-    21144:  918:      size() const _GLIBCXX_NOEXCEPT
-    21144:  919:      { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
+_ZNKSt6vectorIdSaIdEE4sizeEv:
+      417:  918:      size() const _GLIBCXX_NOEXCEPT
+      417:  919:      { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
 ------------------
         -:  920:
         -:  921:      /**  Returns the size() of the largest possible %vector.  */
         -:  922:      size_type
-      364:  923:      max_size() const _GLIBCXX_NOEXCEPT
-      364:  924:      { return _S_max_size(_M_get_Tp_allocator()); }
+      42*:  923:      max_size() const _GLIBCXX_NOEXCEPT
+      42*:  924:      { return _S_max_size(_M_get_Tp_allocator()); }
 ------------------
-_ZNKSt6vectorIS_IiSaIiEESaIS1_EE8max_sizeEv:
-       28:  923:      max_size() const _GLIBCXX_NOEXCEPT
-       28:  924:      { return _S_max_size(_M_get_Tp_allocator()); }
+_ZNKSt6vectorIS_IdSaIdEESaIS1_EE8max_sizeEv:
+    #####:  923:      max_size() const _GLIBCXX_NOEXCEPT
+    #####:  924:      { return _S_max_size(_M_get_Tp_allocator()); }
 ------------------
-_ZNKSt6vectorIiSaIiEE8max_sizeEv:
-      336:  923:      max_size() const _GLIBCXX_NOEXCEPT
-      336:  924:      { return _S_max_size(_M_get_Tp_allocator()); }
+_ZNKSt6vectorIdSaIdEE8max_sizeEv:
+       42:  923:      max_size() const _GLIBCXX_NOEXCEPT
+       42:  924:      { return _S_max_size(_M_get_Tp_allocator()); }
 ------------------
         -:  925:
         -:  926:#if __cplusplus >= 201103L
@@ -1398,9 +1355,20 @@ _ZNKSt6vectorIiSaIiEE8max_sizeEv:
         -:  995:       *  hold before needing to allocate more memory.
         -:  996:       */
         -:  997:      size_type
-        -:  998:      capacity() const _GLIBCXX_NOEXCEPT
-        -:  999:      { return size_type(this->_M_impl._M_end_of_storage
-        -: 1000:			 - this->_M_impl._M_start); }
+    #####:  998:      capacity() const _GLIBCXX_NOEXCEPT
+    #####:  999:      { return size_type(this->_M_impl._M_end_of_storage
+    #####: 1000:			 - this->_M_impl._M_start); }
+------------------
+_ZNKSt6vectorIdSaIdEE8capacityEv:
+    #####:  998:      capacity() const _GLIBCXX_NOEXCEPT
+    #####:  999:      { return size_type(this->_M_impl._M_end_of_storage
+    #####: 1000:			 - this->_M_impl._M_start); }
+------------------
+_ZNKSt6vectorIS_IdSaIdEESaIS1_EE8capacityEv:
+    #####:  998:      capacity() const _GLIBCXX_NOEXCEPT
+    #####:  999:      { return size_type(this->_M_impl._M_end_of_storage
+    #####: 1000:			 - this->_M_impl._M_start); }
+------------------
         -: 1001:
         -: 1002:      /**
         -: 1003:       *  Returns true if the %vector is empty.  (Thus begin() would
@@ -1443,38 +1411,24 @@ _ZNKSt6vectorIiSaIiEE8max_sizeEv:
         -: 1040:       *  see at().)
         -: 1041:       */
         -: 1042:      reference
-   88800*: 1043:      operator[](size_type __n) _GLIBCXX_NOEXCEPT
+    69519: 1043:      operator[](size_type __n) _GLIBCXX_NOEXCEPT
         -: 1044:      {
         -: 1045:	__glibcxx_requires_subscript(__n);
-   88800*: 1046:	return *(this->_M_impl._M_start + __n);
-        -: 1047:      }
-------------------
-_ZNSt6vectorIiSaIiEEixEm:
-    34200: 1043:      operator[](size_type __n) _GLIBCXX_NOEXCEPT
-        -: 1044:      {
-        -: 1045:	__glibcxx_requires_subscript(__n);
-    34200: 1046:	return *(this->_M_impl._M_start + __n);
-        -: 1047:      }
-------------------
-_ZNSt6vectorIS_IiSaIiEESaIS1_EEixEm:
-    54600: 1043:      operator[](size_type __n) _GLIBCXX_NOEXCEPT
-        -: 1044:      {
-        -: 1045:	__glibcxx_requires_subscript(__n);
-    54600: 1046:	return *(this->_M_impl._M_start + __n);
-        -: 1047:      }
-------------------
-_ZNSt6vectorIdSaIdEEixEm:
-    #####: 1043:      operator[](size_type __n) _GLIBCXX_NOEXCEPT
-        -: 1044:      {
-        -: 1045:	__glibcxx_requires_subscript(__n);
-    #####: 1046:	return *(this->_M_impl._M_start + __n);
+    69519: 1046:	return *(this->_M_impl._M_start + __n);
         -: 1047:      }
 ------------------
 _ZNSt6vectorIS_IdSaIdEESaIS1_EEixEm:
-    #####: 1043:      operator[](size_type __n) _GLIBCXX_NOEXCEPT
+    30576: 1043:      operator[](size_type __n) _GLIBCXX_NOEXCEPT
         -: 1044:      {
         -: 1045:	__glibcxx_requires_subscript(__n);
-    #####: 1046:	return *(this->_M_impl._M_start + __n);
+    30576: 1046:	return *(this->_M_impl._M_start + __n);
+        -: 1047:      }
+------------------
+_ZNSt6vectorIdSaIdEEixEm:
+    38943: 1043:      operator[](size_type __n) _GLIBCXX_NOEXCEPT
+        -: 1044:      {
+        -: 1045:	__glibcxx_requires_subscript(__n);
+    38943: 1046:	return *(this->_M_impl._M_start + __n);
         -: 1047:      }
 ------------------
         -: 1048:
@@ -1572,10 +1526,10 @@ _ZNSt6vectorIS_IdSaIdEESaIS1_EEixEm:
         -: 1140:       *  element of the %vector.
         -: 1141:       */
         -: 1142:      reference
-        -: 1143:      back() _GLIBCXX_NOEXCEPT
+    #####: 1143:      back() _GLIBCXX_NOEXCEPT
         -: 1144:      {
         -: 1145:	__glibcxx_requires_nonempty();
-        -: 1146:	return *(end() - 1);
+    #####: 1146:	return *(end() - 1);
         -: 1147:      }
         -: 1148:
         -: 1149:      /**
@@ -1616,55 +1570,24 @@ _ZNSt6vectorIS_IdSaIdEESaIS1_EEixEm:
         -: 1184:       *  available.
         -: 1185:       */
         -: 1186:      void
-      272: 1187:      push_back(const value_type& __x)
+      108: 1187:      push_back(const value_type& __x)
         -: 1188:      {
-      272: 1189:	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+      108: 1189:	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
         -: 1190:	  {
         -: 1191:	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
-       90: 1192:	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
+       87: 1192:	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
         -: 1193:				     __x);
-       90: 1194:	    ++this->_M_impl._M_finish;
+       87: 1194:	    ++this->_M_impl._M_finish;
         -: 1195:	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
         -: 1196:	  }
         -: 1197:	else
-      182: 1198:	  _M_realloc_insert(end(), __x);
-      272: 1199:      }
-------------------
-_ZNSt6vectorIS_IiSaIiEESaIS1_EE9push_backERKS1_:
-       72: 1187:      push_back(const value_type& __x)
-        -: 1188:      {
-       72: 1189:	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
-        -: 1190:	  {
-        -: 1191:	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
-       58: 1192:	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
-        -: 1193:				     __x);
-       58: 1194:	    ++this->_M_impl._M_finish;
-        -: 1195:	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
-        -: 1196:	  }
-        -: 1197:	else
-       14: 1198:	  _M_realloc_insert(end(), __x);
-       72: 1199:      }
-------------------
-_ZNSt6vectorIiSaIiEE9push_backERKi:
-      200: 1187:      push_back(const value_type& __x)
-        -: 1188:      {
-      200: 1189:	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
-        -: 1190:	  {
-        -: 1191:	    _GLIBCXX_ASAN_ANNOTATE_GROW(1);
-       32: 1192:	    _Alloc_traits::construct(this->_M_impl, this->_M_impl._M_finish,
-        -: 1193:				     __x);
-       32: 1194:	    ++this->_M_impl._M_finish;
-        -: 1195:	    _GLIBCXX_ASAN_ANNOTATE_GREW(1);
-        -: 1196:	  }
-        -: 1197:	else
-      168: 1198:	  _M_realloc_insert(end(), __x);
-      200: 1199:      }
-------------------
+       21: 1198:	  _M_realloc_insert(end(), __x);
+      108: 1199:      }
         -: 1200:
         -: 1201:#if __cplusplus >= 201103L
         -: 1202:      void
-        -: 1203:      push_back(value_type&& __x)
-        -: 1204:      { emplace_back(std::move(__x)); }
+    #####: 1203:      push_back(value_type&& __x)
+    #####: 1204:      { emplace_back(std::move(__x)); }
         -: 1205:
         -: 1206:      template<typename... _Args>
         -: 1207:#if __cplusplus > 201402L
@@ -1958,8 +1881,17 @@ _ZNSt6vectorIiSaIiEE9push_backERKi:
         -: 1495:       *  the user's responsibility.
         -: 1496:       */
         -: 1497:      void
-        -: 1498:      clear() _GLIBCXX_NOEXCEPT
-        -: 1499:      { _M_erase_at_end(this->_M_impl._M_start); }
+    #####: 1498:      clear() _GLIBCXX_NOEXCEPT
+    #####: 1499:      { _M_erase_at_end(this->_M_impl._M_start); }
+------------------
+_ZNSt6vectorIdSaIdEE5clearEv:
+    #####: 1498:      clear() _GLIBCXX_NOEXCEPT
+    #####: 1499:      { _M_erase_at_end(this->_M_impl._M_start); }
+------------------
+_ZNSt6vectorIS_IdSaIdEESaIS1_EE5clearEv:
+    #####: 1498:      clear() _GLIBCXX_NOEXCEPT
+    #####: 1499:      { _M_erase_at_end(this->_M_impl._M_start); }
+------------------
         -: 1500:
         -: 1501:    protected:
         -: 1502:      /**
@@ -1968,22 +1900,59 @@ _ZNSt6vectorIiSaIiEE9push_backERKi:
         -: 1505:       */
         -: 1506:      template<typename _ForwardIterator>
         -: 1507:	pointer
-        -: 1508:	_M_allocate_and_copy(size_type __n,
+    #####: 1508:	_M_allocate_and_copy(size_type __n,
         -: 1509:			     _ForwardIterator __first, _ForwardIterator __last)
         -: 1510:	{
-        -: 1511:	  pointer __result = this->_M_allocate(__n);
+    #####: 1511:	  pointer __result = this->_M_allocate(__n);
         -: 1512:	  __try
         -: 1513:	    {
-        -: 1514:	      std::__uninitialized_copy_a(__first, __last, __result,
-        -: 1515:					  _M_get_Tp_allocator());
-        -: 1516:	      return __result;
+    #####: 1514:	      std::__uninitialized_copy_a(__first, __last, __result,
+    #####: 1515:					  _M_get_Tp_allocator());
+    #####: 1516:	      return __result;
         -: 1517:	    }
-        -: 1518:	  __catch(...)
+    =====: 1518:	  __catch(...)
         -: 1519:	    {
-        -: 1520:	      _M_deallocate(__result, __n);
-        -: 1521:	      __throw_exception_again;
+    =====: 1520:	      _M_deallocate(__result, __n);
+    =====: 1521:	      __throw_exception_again;
         -: 1522:	    }
         -: 1523:	}
+------------------
+_ZNSt6vectorIdSaIdEE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKdS1_EEEEPdmT_S9_:
+    #####: 1508:	_M_allocate_and_copy(size_type __n,
+        -: 1509:			     _ForwardIterator __first, _ForwardIterator __last)
+        -: 1510:	{
+    #####: 1511:	  pointer __result = this->_M_allocate(__n);
+        -: 1512:	  __try
+        -: 1513:	    {
+    #####: 1514:	      std::__uninitialized_copy_a(__first, __last, __result,
+    #####: 1515:					  _M_get_Tp_allocator());
+    #####: 1516:	      return __result;
+        -: 1517:	    }
+    =====: 1518:	  __catch(...)
+        -: 1519:	    {
+    =====: 1520:	      _M_deallocate(__result, __n);
+    =====: 1521:	      __throw_exception_again;
+        -: 1522:	    }
+        -: 1523:	}
+------------------
+_ZNSt6vectorIS_IdSaIdEESaIS1_EE20_M_allocate_and_copyIN9__gnu_cxx17__normal_iteratorIPKS1_S3_EEEEPS1_mT_SB_:
+    #####: 1508:	_M_allocate_and_copy(size_type __n,
+        -: 1509:			     _ForwardIterator __first, _ForwardIterator __last)
+        -: 1510:	{
+    #####: 1511:	  pointer __result = this->_M_allocate(__n);
+        -: 1512:	  __try
+        -: 1513:	    {
+    #####: 1514:	      std::__uninitialized_copy_a(__first, __last, __result,
+    #####: 1515:					  _M_get_Tp_allocator());
+    #####: 1516:	      return __result;
+        -: 1517:	    }
+    =====: 1518:	  __catch(...)
+        -: 1519:	    {
+    =====: 1520:	      _M_deallocate(__result, __n);
+    =====: 1521:	      __throw_exception_again;
+        -: 1522:	    }
+        -: 1523:	}
+------------------
         -: 1524:
         -: 1525:
         -: 1526:      // Internal constructor functions follow.
@@ -2216,33 +2185,33 @@ _ZNSt6vectorIiSaIiEE9push_backERKi:
         -: 1753:
         -: 1754:      // Called by _M_fill_insert, _M_insert_aux etc.
         -: 1755:      size_type
-      182: 1756:      _M_check_len(size_type __n, const char* __s) const
+      21*: 1756:      _M_check_len(size_type __n, const char* __s) const
         -: 1757:      {
-      182: 1758:	if (max_size() - size() < __n)
+      21*: 1758:	if (max_size() - size() < __n)
     #####: 1759:	  __throw_length_error(__N(__s));
         -: 1760:
-      182: 1761:	const size_type __len = size() + (std::max)(size(), __n);
-     182*: 1762:	return (__len < size() || __len > max_size()) ? max_size() : __len;
+      21*: 1761:	const size_type __len = size() + (std::max)(size(), __n);
+      21*: 1762:	return (__len < size() || __len > max_size()) ? max_size() : __len;
         -: 1763:      }
 ------------------
-_ZNKSt6vectorIS_IiSaIiEESaIS1_EE12_M_check_lenEmPKc:
-       14: 1756:      _M_check_len(size_type __n, const char* __s) const
+_ZNKSt6vectorIS_IdSaIdEESaIS1_EE12_M_check_lenEmPKc:
+    #####: 1756:      _M_check_len(size_type __n, const char* __s) const
         -: 1757:      {
-       14: 1758:	if (max_size() - size() < __n)
+    #####: 1758:	if (max_size() - size() < __n)
     #####: 1759:	  __throw_length_error(__N(__s));
         -: 1760:
-       14: 1761:	const size_type __len = size() + (std::max)(size(), __n);
-      14*: 1762:	return (__len < size() || __len > max_size()) ? max_size() : __len;
+    #####: 1761:	const size_type __len = size() + (std::max)(size(), __n);
+    #####: 1762:	return (__len < size() || __len > max_size()) ? max_size() : __len;
         -: 1763:      }
 ------------------
-_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc:
-      168: 1756:      _M_check_len(size_type __n, const char* __s) const
+_ZNKSt6vectorIdSaIdEE12_M_check_lenEmPKc:
+       21: 1756:      _M_check_len(size_type __n, const char* __s) const
         -: 1757:      {
-      168: 1758:	if (max_size() - size() < __n)
+       21: 1758:	if (max_size() - size() < __n)
     #####: 1759:	  __throw_length_error(__N(__s));
         -: 1760:
-      168: 1761:	const size_type __len = size() + (std::max)(size(), __n);
-     168*: 1762:	return (__len < size() || __len > max_size()) ? max_size() : __len;
+       21: 1761:	const size_type __len = size() + (std::max)(size(), __n);
+      21*: 1762:	return (__len < size() || __len > max_size()) ? max_size() : __len;
         -: 1763:      }
 ------------------
         -: 1764:
@@ -2257,32 +2226,82 @@ _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc:
         -: 1773:      }
         -: 1774:
         -: 1775:      static size_type
-      364: 1776:      _S_max_size(const _Tp_alloc_type& __a) _GLIBCXX_NOEXCEPT
+       51: 1776:      _S_max_size(const _Tp_alloc_type& __a) _GLIBCXX_NOEXCEPT
         -: 1777:      {
         -: 1778:	// std::distance(begin(), end()) cannot be greater than PTRDIFF_MAX,
         -: 1779:	// and realistically we can't store more than PTRDIFF_MAX/sizeof(T)
         -: 1780:	// (even if std::allocator_traits::max_size says we can).
-      364: 1781:	const size_t __diffmax
+       51: 1781:	const size_t __diffmax
         -: 1782:	  = __gnu_cxx::__numeric_traits<ptrdiff_t>::__max / sizeof(_Tp);
-      364: 1783:	const size_t __allocmax = _Alloc_traits::max_size(__a);
-      364: 1784:	return (std::min)(__diffmax, __allocmax);
+       51: 1783:	const size_t __allocmax = _Alloc_traits::max_size(__a);
+       51: 1784:	return (std::min)(__diffmax, __allocmax);
         -: 1785:      }
+------------------
+_ZNSt6vectorIS_IdSaIdEESaIS1_EE11_S_max_sizeERKS2_:
+        3: 1776:      _S_max_size(const _Tp_alloc_type& __a) _GLIBCXX_NOEXCEPT
+        -: 1777:      {
+        -: 1778:	// std::distance(begin(), end()) cannot be greater than PTRDIFF_MAX,
+        -: 1779:	// and realistically we can't store more than PTRDIFF_MAX/sizeof(T)
+        -: 1780:	// (even if std::allocator_traits::max_size says we can).
+        3: 1781:	const size_t __diffmax
+        -: 1782:	  = __gnu_cxx::__numeric_traits<ptrdiff_t>::__max / sizeof(_Tp);
+        3: 1783:	const size_t __allocmax = _Alloc_traits::max_size(__a);
+        3: 1784:	return (std::min)(__diffmax, __allocmax);
+        -: 1785:      }
+------------------
+_ZNSt6vectorIdSaIdEE11_S_max_sizeERKS0_:
+       48: 1776:      _S_max_size(const _Tp_alloc_type& __a) _GLIBCXX_NOEXCEPT
+        -: 1777:      {
+        -: 1778:	// std::distance(begin(), end()) cannot be greater than PTRDIFF_MAX,
+        -: 1779:	// and realistically we can't store more than PTRDIFF_MAX/sizeof(T)
+        -: 1780:	// (even if std::allocator_traits::max_size says we can).
+       48: 1781:	const size_t __diffmax
+        -: 1782:	  = __gnu_cxx::__numeric_traits<ptrdiff_t>::__max / sizeof(_Tp);
+       48: 1783:	const size_t __allocmax = _Alloc_traits::max_size(__a);
+       48: 1784:	return (std::min)(__diffmax, __allocmax);
+        -: 1785:      }
+------------------
         -: 1786:
         -: 1787:      // Internal erase functions follow.
         -: 1788:
         -: 1789:      // Called by erase(q1,q2), clear(), resize(), _M_fill_assign,
         -: 1790:      // _M_assign_aux.
         -: 1791:      void
-        -: 1792:      _M_erase_at_end(pointer __pos) _GLIBCXX_NOEXCEPT
+    #####: 1792:      _M_erase_at_end(pointer __pos) _GLIBCXX_NOEXCEPT
         -: 1793:      {
-        -: 1794:	if (size_type __n = this->_M_impl._M_finish - __pos)
+    #####: 1794:	if (size_type __n = this->_M_impl._M_finish - __pos)
         -: 1795:	  {
-        -: 1796:	    std::_Destroy(__pos, this->_M_impl._M_finish,
-        -: 1797:			  _M_get_Tp_allocator());
-        -: 1798:	    this->_M_impl._M_finish = __pos;
+    #####: 1796:	    std::_Destroy(__pos, this->_M_impl._M_finish,
+    #####: 1797:			  _M_get_Tp_allocator());
+    #####: 1798:	    this->_M_impl._M_finish = __pos;
         -: 1799:	    _GLIBCXX_ASAN_ANNOTATE_SHRINK(__n);
         -: 1800:	  }
-        -: 1801:      }
+    #####: 1801:      }
+------------------
+_ZNSt6vectorIdSaIdEE15_M_erase_at_endEPd:
+    #####: 1792:      _M_erase_at_end(pointer __pos) _GLIBCXX_NOEXCEPT
+        -: 1793:      {
+    #####: 1794:	if (size_type __n = this->_M_impl._M_finish - __pos)
+        -: 1795:	  {
+    #####: 1796:	    std::_Destroy(__pos, this->_M_impl._M_finish,
+    #####: 1797:			  _M_get_Tp_allocator());
+    #####: 1798:	    this->_M_impl._M_finish = __pos;
+        -: 1799:	    _GLIBCXX_ASAN_ANNOTATE_SHRINK(__n);
+        -: 1800:	  }
+    #####: 1801:      }
+------------------
+_ZNSt6vectorIS_IdSaIdEESaIS1_EE15_M_erase_at_endEPS1_:
+    #####: 1792:      _M_erase_at_end(pointer __pos) _GLIBCXX_NOEXCEPT
+        -: 1793:      {
+    #####: 1794:	if (size_type __n = this->_M_impl._M_finish - __pos)
+        -: 1795:	  {
+    #####: 1796:	    std::_Destroy(__pos, this->_M_impl._M_finish,
+    #####: 1797:			  _M_get_Tp_allocator());
+    #####: 1798:	    this->_M_impl._M_finish = __pos;
+        -: 1799:	    _GLIBCXX_ASAN_ANNOTATE_SHRINK(__n);
+        -: 1800:	  }
+    #####: 1801:      }
+------------------
         -: 1802:
         -: 1803:      iterator
         -: 1804:      _M_erase(iterator __position);
@@ -2296,13 +2315,32 @@ _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc:
         -: 1812:      // moved, either because the source's allocator will move too
         -: 1813:      // or because the allocators are equal.
         -: 1814:      void
-        -: 1815:      _M_move_assign(vector&& __x, true_type) noexcept
+        6: 1815:      _M_move_assign(vector&& __x, true_type) noexcept
         -: 1816:      {
-        -: 1817:	vector __tmp(get_allocator());
-        -: 1818:	this->_M_impl._M_swap_data(__x._M_impl);
-        -: 1819:	__tmp._M_impl._M_swap_data(__x._M_impl);
-        -: 1820:	std::__alloc_on_move(_M_get_Tp_allocator(), __x._M_get_Tp_allocator());
-        -: 1821:      }
+        6: 1817:	vector __tmp(get_allocator());
+        6: 1818:	this->_M_impl._M_swap_data(__x._M_impl);
+        6: 1819:	__tmp._M_impl._M_swap_data(__x._M_impl);
+        6: 1820:	std::__alloc_on_move(_M_get_Tp_allocator(), __x._M_get_Tp_allocator());
+        6: 1821:      }
+------------------
+_ZNSt6vectorIdSaIdEE14_M_move_assignEOS1_St17integral_constantIbLb1EE:
+        3: 1815:      _M_move_assign(vector&& __x, true_type) noexcept
+        -: 1816:      {
+        3: 1817:	vector __tmp(get_allocator());
+        3: 1818:	this->_M_impl._M_swap_data(__x._M_impl);
+        3: 1819:	__tmp._M_impl._M_swap_data(__x._M_impl);
+        3: 1820:	std::__alloc_on_move(_M_get_Tp_allocator(), __x._M_get_Tp_allocator());
+        3: 1821:      }
+------------------
+_ZNSt6vectorIS_IdSaIdEESaIS1_EE14_M_move_assignEOS3_St17integral_constantIbLb1EE:
+        3: 1815:      _M_move_assign(vector&& __x, true_type) noexcept
+        -: 1816:      {
+        3: 1817:	vector __tmp(get_allocator());
+        3: 1818:	this->_M_impl._M_swap_data(__x._M_impl);
+        3: 1819:	__tmp._M_impl._M_swap_data(__x._M_impl);
+        3: 1820:	std::__alloc_on_move(_M_get_Tp_allocator(), __x._M_get_Tp_allocator());
+        3: 1821:      }
+------------------
         -: 1822:
         -: 1823:      // Do move assignment when it might not be possible to move source
         -: 1824:      // object's memory, resulting in a linear-time operation.

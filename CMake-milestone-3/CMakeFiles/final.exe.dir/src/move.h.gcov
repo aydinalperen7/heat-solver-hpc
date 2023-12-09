@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/bits/move.h
-        -:    0:Graph:iterative_methods.cpp.gcno
-        -:    0:Data:iterative_methods.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Graph:hdf-main.cpp.gcno
+        -:    0:Data:hdf-main.cpp.gcda
+        -:    0:Runs:3
         -:    1:// Move, forward and identity for C++11 + swap -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2007-2021 Free Software Foundation, Inc.
@@ -50,17 +50,8 @@
         -:   46:   */
         -:   47:  template<typename _Tp>
         -:   48:    inline _GLIBCXX_CONSTEXPR _Tp*
-     450*:   49:    __addressof(_Tp& __r) _GLIBCXX_NOEXCEPT
-     450*:   50:    { return __builtin_addressof(__r); }
-------------------
-_ZSt11__addressofISt6vectorIdSaIdEEEPT_RS3_:
-    #####:   49:    __addressof(_Tp& __r) _GLIBCXX_NOEXCEPT
-    #####:   50:    { return __builtin_addressof(__r); }
-------------------
-_ZSt11__addressofISt6vectorIiSaIiEEEPT_RS3_:
-      450:   49:    __addressof(_Tp& __r) _GLIBCXX_NOEXCEPT
-      450:   50:    { return __builtin_addressof(__r); }
-------------------
+      648:   49:    __addressof(_Tp& __r) _GLIBCXX_NOEXCEPT
+      648:   50:    { return __builtin_addressof(__r); }
         -:   51:
         -:   52:#if __cplusplus >= 201103L
         -:   53:
@@ -87,24 +78,24 @@ _ZSt11__addressofISt6vectorIiSaIiEEEPT_RS3_:
         -:   74:  template<typename _Tp>
         -:   75:    _GLIBCXX_NODISCARD
         -:   76:    constexpr _Tp&&
-     978*:   77:    forward(typename std::remove_reference<_Tp>::type& __t) noexcept
-     978*:   78:    { return static_cast<_Tp&&>(__t); }
-------------------
-_ZSt7forwardISt6vectorIiSaIiEEEOT_RNSt16remove_referenceIS3_E4typeE:
-      252:   77:    forward(typename std::remove_reference<_Tp>::type& __t) noexcept
-      252:   78:    { return static_cast<_Tp&&>(__t); }
+     561*:   77:    forward(typename std::remove_reference<_Tp>::type& __t) noexcept
+     561*:   78:    { return static_cast<_Tp&&>(__t); }
 ------------------
 _ZSt7forwardIRKSt6vectorIdSaIdEEEOT_RNSt16remove_referenceIS5_E4typeE:
+      324:   77:    forward(typename std::remove_reference<_Tp>::type& __t) noexcept
+      324:   78:    { return static_cast<_Tp&&>(__t); }
+------------------
+_ZSt7forwardIRSt6vectorIdSaIdEEEOT_RNSt16remove_referenceIS4_E4typeE:
     #####:   77:    forward(typename std::remove_reference<_Tp>::type& __t) noexcept
     #####:   78:    { return static_cast<_Tp&&>(__t); }
 ------------------
-_ZSt7forwardIRKSt6vectorIiSaIiEEEOT_RNSt16remove_referenceIS5_E4typeE:
-      158:   77:    forward(typename std::remove_reference<_Tp>::type& __t) noexcept
-      158:   78:    { return static_cast<_Tp&&>(__t); }
+_ZSt7forwardISt6vectorIdSaIdEEEOT_RNSt16remove_referenceIS3_E4typeE:
+    #####:   77:    forward(typename std::remove_reference<_Tp>::type& __t) noexcept
+    #####:   78:    { return static_cast<_Tp&&>(__t); }
 ------------------
-_ZSt7forwardIRKiEOT_RNSt16remove_referenceIS2_E4typeE:
-      568:   77:    forward(typename std::remove_reference<_Tp>::type& __t) noexcept
-      568:   78:    { return static_cast<_Tp&&>(__t); }
+_ZSt7forwardIRKdEOT_RNSt16remove_referenceIS2_E4typeE:
+      237:   77:    forward(typename std::remove_reference<_Tp>::type& __t) noexcept
+      237:   78:    { return static_cast<_Tp&&>(__t); }
 ------------------
         -:   79:
         -:   80:  /**
@@ -131,16 +122,28 @@ _ZSt7forwardIRKiEOT_RNSt16remove_referenceIS2_E4typeE:
         -:  101:  template<typename _Tp>
         -:  102:    _GLIBCXX_NODISCARD
         -:  103:    constexpr typename std::remove_reference<_Tp>::type&&
-     378*:  104:    move(_Tp&& __t) noexcept
-     378*:  105:    { return static_cast<typename std::remove_reference<_Tp>::type&&>(__t); }
+      12*:  104:    move(_Tp&& __t) noexcept
+      12*:  105:    { return static_cast<typename std::remove_reference<_Tp>::type&&>(__t); }
 ------------------
-_ZSt4moveIRNSt12_Vector_baseIiSaIiEE12_Vector_implEEONSt16remove_referenceIT_E4typeEOS6_:
-      252:  104:    move(_Tp&& __t) noexcept
-      252:  105:    { return static_cast<typename std::remove_reference<_Tp>::type&&>(__t); }
+_ZSt4moveIRNSt12_Vector_baseIdSaIdEE12_Vector_implEEONSt16remove_referenceIT_E4typeEOS6_:
+    #####:  104:    move(_Tp&& __t) noexcept
+    #####:  105:    { return static_cast<typename std::remove_reference<_Tp>::type&&>(__t); }
 ------------------
-_ZSt4moveIRSt6vectorIiSaIiEEEONSt16remove_referenceIT_E4typeEOS5_:
-      126:  104:    move(_Tp&& __t) noexcept
-      126:  105:    { return static_cast<typename std::remove_reference<_Tp>::type&&>(__t); }
+_ZSt4moveIRSaIdEEONSt16remove_referenceIT_E4typeEOS3_:
+        3:  104:    move(_Tp&& __t) noexcept
+        3:  105:    { return static_cast<typename std::remove_reference<_Tp>::type&&>(__t); }
+------------------
+_ZSt4moveIRSaISt6vectorIdSaIdEEEEONSt16remove_referenceIT_E4typeEOS6_:
+        3:  104:    move(_Tp&& __t) noexcept
+        3:  105:    { return static_cast<typename std::remove_reference<_Tp>::type&&>(__t); }
+------------------
+_ZSt4moveIRSt6vectorIS0_IdSaIdEESaIS2_EEEONSt16remove_referenceIT_E4typeEOS7_:
+        3:  104:    move(_Tp&& __t) noexcept
+        3:  105:    { return static_cast<typename std::remove_reference<_Tp>::type&&>(__t); }
+------------------
+_ZSt4moveIRSt6vectorIdSaIdEEEONSt16remove_referenceIT_E4typeEOS5_:
+        3:  104:    move(_Tp&& __t) noexcept
+        3:  105:    { return static_cast<typename std::remove_reference<_Tp>::type&&>(__t); }
 ------------------
 _ZSt4moveIRSaIcEEONSt16remove_referenceIT_E4typeEOS3_:
     #####:  104:    move(_Tp&& __t) noexcept

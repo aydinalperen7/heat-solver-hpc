@@ -1,7 +1,7 @@
         -:    0:Source:/opt/apps/gcc/11.2.0/include/c++/11.2.0/ext/string_conversions.h
         -:    0:Graph:hdf-main.cpp.gcno
         -:    0:Data:hdf-main.cpp.gcda
-        -:    0:Runs:2
+        -:    0:Runs:3
         -:    1:// String Conversions -*- C++ -*-
         -:    2:
         -:    3:// Copyright (C) 2008-2021 Free Software Foundation, Inc.
@@ -55,7 +55,7 @@
         -:   51:  template<typename _TRet, typename _Ret = _TRet, typename _CharT,
         -:   52:	   typename... _Base>
         -:   53:    _Ret
-       16:   54:    __stoa(_TRet (*__convf) (const _CharT*, _CharT**, _Base...),
+       24:   54:    __stoa(_TRet (*__convf) (const _CharT*, _CharT**, _Base...),
         -:   55:	   const char* __name, const _CharT* __str, std::size_t* __idx,
         -:   56:	   _Base... __base)
         -:   57:    {
@@ -64,41 +64,41 @@
         -:   60:      _CharT* __endptr;
         -:   61:
         -:   62:      struct _Save_errno {
-       16:   63:	_Save_errno() : _M_errno(errno) { errno = 0; }
-       16:   64:	~_Save_errno() { if (errno == 0) errno = _M_errno; }
+       24:   63:	_Save_errno() : _M_errno(errno) { errno = 0; }
+       24:   64:	~_Save_errno() { if (errno == 0) errno = _M_errno; }
         -:   65:	int _M_errno;
-       16:   66:      } const __save_errno;
+       24:   66:      } const __save_errno;
         -:   67:
         -:   68:      struct _Range_chk {
         -:   69:	  static bool
-        8:   70:	  _S_chk(_TRet, std::false_type) { return false; }
+       12:   70:	  _S_chk(_TRet, std::false_type) { return false; }
         -:   71:
         -:   72:	  static bool
-        8:   73:	  _S_chk(_TRet __val, std::true_type) // only called when _Ret is int
+       12:   73:	  _S_chk(_TRet __val, std::true_type) // only called when _Ret is int
         -:   74:	  {
         -:   75:	    return __val < _TRet(__numeric_traits<int>::__min)
-       8*:   76:	      || __val > _TRet(__numeric_traits<int>::__max);
+      12*:   76:	      || __val > _TRet(__numeric_traits<int>::__max);
         -:   77:	  }
         -:   78:      };
         -:   79:
-       16:   80:      const _TRet __tmp = __convf(__str, &__endptr, __base...);
+       24:   80:      const _TRet __tmp = __convf(__str, &__endptr, __base...);
         -:   81:
-       16:   82:      if (__endptr == __str)
+       24:   82:      if (__endptr == __str)
     #####:   83:	std::__throw_invalid_argument(__name);
-       32:   84:      else if (errno == ERANGE
-      16*:   85:	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
+       48:   84:      else if (errno == ERANGE
+      24*:   85:	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
     #####:   86:	std::__throw_out_of_range(__name);
         -:   87:      else
-       16:   88:	__ret = __tmp;
+       24:   88:	__ret = __tmp;
         -:   89:
-       16:   90:      if (__idx)
+       24:   90:      if (__idx)
     #####:   91:	*__idx = __endptr - __str;
         -:   92:
-       16:   93:      return __ret;
-       16:   94:    }
+       24:   93:      return __ret;
+       24:   94:    }
 ------------------
 _ZN9__gnu_cxx6__stoaIddcJEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_:
-        8:   54:    __stoa(_TRet (*__convf) (const _CharT*, _CharT**, _Base...),
+       12:   54:    __stoa(_TRet (*__convf) (const _CharT*, _CharT**, _Base...),
         -:   55:	   const char* __name, const _CharT* __str, std::size_t* __idx,
         -:   56:	   _Base... __base)
         -:   57:    {
@@ -110,7 +110,7 @@ _ZN9__gnu_cxx6__stoaIddcJEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_:
         -:   63:	_Save_errno() : _M_errno(errno) { errno = 0; }
         -:   64:	~_Save_errno() { if (errno == 0) errno = _M_errno; }
         -:   65:	int _M_errno;
-        8:   66:      } const __save_errno;
+       12:   66:      } const __save_errno;
         -:   67:
         -:   68:      struct _Range_chk {
         -:   69:	  static bool
@@ -124,24 +124,24 @@ _ZN9__gnu_cxx6__stoaIddcJEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_:
         -:   77:	  }
         -:   78:      };
         -:   79:
-        8:   80:      const _TRet __tmp = __convf(__str, &__endptr, __base...);
+       12:   80:      const _TRet __tmp = __convf(__str, &__endptr, __base...);
         -:   81:
-        8:   82:      if (__endptr == __str)
+       12:   82:      if (__endptr == __str)
     #####:   83:	std::__throw_invalid_argument(__name);
-       16:   84:      else if (errno == ERANGE
-       8*:   85:	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
+       24:   84:      else if (errno == ERANGE
+      12*:   85:	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
     #####:   86:	std::__throw_out_of_range(__name);
         -:   87:      else
-        8:   88:	__ret = __tmp;
+       12:   88:	__ret = __tmp;
         -:   89:
-        8:   90:      if (__idx)
+       12:   90:      if (__idx)
     #####:   91:	*__idx = __endptr - __str;
         -:   92:
-        8:   93:      return __ret;
-        8:   94:    }
+       12:   93:      return __ret;
+       12:   94:    }
 ------------------
 _ZN9__gnu_cxx6__stoaIlicJiEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_:
-        8:   54:    __stoa(_TRet (*__convf) (const _CharT*, _CharT**, _Base...),
+       12:   54:    __stoa(_TRet (*__convf) (const _CharT*, _CharT**, _Base...),
         -:   55:	   const char* __name, const _CharT* __str, std::size_t* __idx,
         -:   56:	   _Base... __base)
         -:   57:    {
@@ -153,7 +153,7 @@ _ZN9__gnu_cxx6__stoaIlicJiEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_:
         -:   63:	_Save_errno() : _M_errno(errno) { errno = 0; }
         -:   64:	~_Save_errno() { if (errno == 0) errno = _M_errno; }
         -:   65:	int _M_errno;
-        8:   66:      } const __save_errno;
+       12:   66:      } const __save_errno;
         -:   67:
         -:   68:      struct _Range_chk {
         -:   69:	  static bool
@@ -167,21 +167,21 @@ _ZN9__gnu_cxx6__stoaIlicJiEEET0_PFT_PKT1_PPS3_DpT2_EPKcS5_PmS9_:
         -:   77:	  }
         -:   78:      };
         -:   79:
-        8:   80:      const _TRet __tmp = __convf(__str, &__endptr, __base...);
+       12:   80:      const _TRet __tmp = __convf(__str, &__endptr, __base...);
         -:   81:
-        8:   82:      if (__endptr == __str)
+       12:   82:      if (__endptr == __str)
     #####:   83:	std::__throw_invalid_argument(__name);
-       16:   84:      else if (errno == ERANGE
-       8*:   85:	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
+       24:   84:      else if (errno == ERANGE
+      12*:   85:	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
     #####:   86:	std::__throw_out_of_range(__name);
         -:   87:      else
-        8:   88:	__ret = __tmp;
+       12:   88:	__ret = __tmp;
         -:   89:
-        8:   90:      if (__idx)
+       12:   90:      if (__idx)
     #####:   91:	*__idx = __endptr - __str;
         -:   92:
-        8:   93:      return __ret;
-        8:   94:    }
+       12:   93:      return __ret;
+       12:   94:    }
 ------------------
         -:   95:
         -:   96:  // Helper for the to_string / to_wstring functions.
