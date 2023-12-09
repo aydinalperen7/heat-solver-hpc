@@ -1,1 +1,23 @@
+name: Check Heat Solver
 
+on: [push, pull_request]
+
+jobs:
+  check_heat_solver:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Run heat_solver.sh
+      run: |
+        chmod +x heat_solver.sh
+        ./heat_solver.sh
+        exit_code=$?
+        if [ $exit_code -eq 0 ]; then
+          echo "Heat solver executed successfully."
+        else
+          echo "Heat solver failed with exit code $exit_code."
+          exit 1
+        fi
