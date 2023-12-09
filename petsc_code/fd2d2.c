@@ -416,7 +416,8 @@ int main(int argc,char **args)
   
   //displayVector(b, "b");
   //displayMatrix(A, "A");
-
+  PetscLogDouble startTime, endTime;
+  PetscTime(&startTime);
   /* solve linear system */
   ierr = KSPCreate(PETSC_COMM_WORLD,&ksp);CHKERRQ(ierr);
   ierr = KSPSetOperators(ksp,A,A);CHKERRQ(ierr);
@@ -425,6 +426,8 @@ int main(int argc,char **args)
   ierr = KSPSetFromOptions(ksp);CHKERRQ(ierr);
   ierr = KSPSolve(ksp,b,x);CHKERRQ(ierr);
 
+  PetscTime(&endTime);
+	
   PetscErrorCode reason;
   PetscInt nits;
   PetscReal rnorm;
@@ -436,7 +439,8 @@ int main(int argc,char **args)
     printf("Converged after %i iterations with a norm of the residual residual equal to %g\n", nits, rnorm);
   else
     printf("Did not converge after %i iterations\n", nits);
-
+  
+  printf("Solver runtime: %f seconds\n", (double)(endTime - startTime));
 
   /* output solution */
   ierr = OutputSolution(n,&x);CHKERRQ(ierr);
